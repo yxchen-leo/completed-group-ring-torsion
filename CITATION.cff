@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://citation-file-format.github.io/1.2.0/schema.json
+cff-version: 1.2.0
+message: Cite the manuscript for the mathematics. Cite this software version for the formal proofs and
+  computations. See NOTICE for license scope and attribution.
+title: Torsion in algebraic tensor products of completed group rings (Lean proofs and replication materials)
+type: software
+authors:
+  - family-names: Chen
+    given-names: Yanxi
+version: 1.0.0
+date-released: '2026-12-18'
+abstract: The algebraic tensor square of a completed group ring over a dense subgroup ring can have additive
+  torsion. We give prescribed orders, compute the torsion in the p-adic plane, and construct fixed
+  torsion-free ambient groups admitting two-generator examples.
+keywords:
+  - completed group rings
+  - algebraic tensor products
+  - torsion
+  - pro-p groups
+  - Lean 4
+license: Apache-2.0
+repository-code: https://github.com/yxchen-leo/completed-group-ring-torsion
+preferred-citation:
+  type: unpublished
+  title: Torsion in algebraic tensor products of completed group rings
+  authors:
+    - family-names: Chen
+      given-names: Yanxi
+  year: 2026
+  notes: Manuscript, 18 December 2026, version 1.0.0. All rights reserved.
+  url: https://github.com/yxchen-leo/completed-group-ring-torsion/blob/v1.0.0/output/pdf/GroupRingTorsion.pdf

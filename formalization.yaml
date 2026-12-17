@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Torsion in algebraic tensor products of completed group rings
+  description: The algebraic tensor square of a completed group ring over a dense subgroup ring can have
+    additive torsion. We give prescribed orders, compute the torsion in the p-adic plane, and construct fixed
+    torsion-free ambient groups admitting two-generator examples.
+  authors:
+    - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+    - Chen Yanxi
+sources:
+  - title: Torsion in algebraic tensor products of completed group rings
+    authors:
+      - Chen Yanxi
+    id: output/pdf/GroupRingTorsion.pdf
+    type: paper
+    relationship: formalizes
+    location: The negative answer in Section 1 for p = 2 and the independent family at order two in Section 7.
+    note: The manuscript is excluded from the software license. See the alignment and scope limitations.
+  - title: Torsion in a tensor product over a group ring
+    authors:
+      - Andrei Jaikin
+    id: https://mathoverflow.net/questions/300445
+    type: web discussion
+    relationship: adapts
+    note: The tensor product is algebraic, over the ordinary dense subgroup ring.
+related_formalizations:
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/141155
+    relationship: adapts
+    note: Statement by romechenko, with narrowed imports and an unasserted target in this project.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/254589
+    relationship: other
+    note: A separate reduction by para1lel.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/307328
+    relationship: adapts
+    note: Earlier public Lean proof by the same contributor at the commit recorded in HISTORY.md.
+classification:
+  arxiv:
+    - math.RA
+    - math.AC
+    - math.GR
+  msc2020:
+    - 16S34
+    - 13D45
+    - '20E18'
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models:
+        - gpt-6.3-astra
+        - GPT-6
+      tool_setup: Lean 4.33.1, Mathlib, leanchecker, Python and TeX.
+  notes: The earlier project record identifies gpt-6.3-astra. The standalone edition used OpenAI Codex
+    (GPT-6). AI assistance was extensive in research, proof development, computation, writing and
+    verification. See docs/contributions.md.
+status:
+  scope: The negative answer in Section 1 for p = 2 and the independent family at order two in Section 7. The
+    separate specification placeholders are outside the proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  main_results:
+    - declaration: GroupRingTorsionClaim.counterexample
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Quot.sound
+        - Classical.choice
+fidelity:
+  divergences: The Lean result refutes the original universal claim and proves independence modulo two in one
+    construction. It does not formalize the full all-prime theorem, the exterior-square classification,
+    minimal rank or the two-generator theorem.
+review:
+  status: agent-reviewed
+  notes: The proof sources, compiled theorem types, axiom lists and manuscript correspondence were reviewed
+    with Codex. No independent peer review or priority determination is asserted.
+alignment:
+  challenge: lean/Challenge.lean
+  solution: lean/Solution.lean
+  comparator: lean/comparator.json
+  statements:
+    - source: Introduction and Section 7, negation of the universal torsion-free assertion
+      lean: GroupRingTorsionClaim.counterexample
+      module: lean/Solution.lean
+      status: proved
+acknowledgements: Andrei Jaikin posed the problem. The statement was formalized by romechenko. Earlier
+  reductions by isaiahadams7 and para1lel and a descending-field idea of Piotr Kowalski are credited
+  separately.
+repository:
+  role: substantive-development

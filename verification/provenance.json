@@ -1,0 +1,20 @@
+{
+  "statement": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/712f7b324d705448e383d299ee7af41ca10daa93/statements/mo-300445.lean",
+    "sha256": "b03d5ea901315dc5a1ad2a68c5a19c61229272eec22e648e105ef4fa4678d2b1",
+    "git_blob": "2d5407a5beb94dab58c961b6d0238b18b97aa5d5",
+    "pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/141155",
+    "corresponding_file": "lean/TorsionSpec.lean",
+    "comparison": "The source agrees after the opening documentation block, with theorem main changed to def Target : Prop := and the placeholder proof removed. The introductory documentation is adapted. The import of Mathlib is narrowed to explicit modules.",
+    "normalized_body_sha256_LF": "6949cd17e2460a31369d5a02181f61288a9679d321f85d310563601bd180442e"
+  },
+  "proof": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/712f7b324d705448e383d299ee7af41ca10daa93/proofs/mo-300445.lean",
+    "sha256": "235ea2182740f2d522c90aa69726516fa863435c5b88da823f1f4527a55635c1",
+    "git_blob": "66d0c9dd83a629384fcff55a29a592960c2a9200",
+    "pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/307328",
+    "corresponding_file": "lean/TorsionPlane.lean",
+    "comparison": "The text agrees up to the local statement import, the adaptation comment, and replacing the type_of% reference by Target. TensorProduct is opened explicitly.",
+    "normalized_source_sha256_LF": "a39c3d0dfa7192f9aee3b129d72489a10ca7ead4b9a6527f8caf28a2d90eebcc"
+  }
+}

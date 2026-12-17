@@ -1,0 +1,62 @@
+\section{Introduction}\label{sec:intro}
+Let $D=\Z_p$ and let $\G$ be a finitely generated dense subgroup of a pro-$p$
+group $G$. In 2018 Andrei Jaikin asked whether
+\[
+             M(G,\G)=D[[G]]\otimes_{D[\G]}D[[G]]
+\]
+is torsion-free as an abelian group \cite{MO}. The tensor product here is
+algebraic. The answer is negative even for a torsion-free abelian group $G$.
+
+\begin{thm}\label{th:exist}
+For every prime $p$ and every $m=p^e$ with $e\ge1$, there is a dense
+$\G\simeq\Z^6$ in $G=\Z_p^2$ such that $M(G,\G)$ contains a direct sum
+of countably many cyclic groups of order $m$.
+\end{thm}
+
+\noindent
+The first argument, in Section~\ref{sec:direct}, uses power series,
+countable avoidance and a coefficient comparison. To see the structure
+behind the example we then compute the full torsion module in the
+plane (Theorem~\ref{th:formula}). The finite invariant is the torsion
+of a lattice quotient. Each line containing at least three independent
+elements of $\G$ can contribute a relation. Two such lines already
+yield the rank-six examples, and Section~\ref{sec:examples} gives
+explicit algebraic parameters.
+
+If one allows the ambient group to vary, two generators suffice.
+Theorem~\ref{th:two} obtains all prescribed orders, with a varying
+dense subgroup in one fixed torsion-free group for each $p$. Its proof
+uses the direct construction and an open-subgroup argument. It can
+be read independently of the classification.
+
+\head{The role of the tensor product}
+The balancing relations are imposed by finite sums. In particular
+elements divisible by every power of a coordinate can survive in the
+algebraic tensor product. In the first construction such elements give
+a grid $(T_{jk})_{j,k\ge1}$ in the balanced quotient, with
+\[
+ xT_{j+1,k}=T_{jk},\qquad yT_{j,k+1}=T_{jk},\qquad
+ xT_{1,k}=yT_{j,1}=0.
+\]
+One nonvanishing coefficient test at its corner suffices for independence
+of the entire grid. In the classification the same pattern occurs as
+the negative monomials in a second local cohomology module.
+
+\head{Prior work and verification}
+The problem was posed by Jaikin \cite{MO}. Its formal statement and
+the earlier reduction to testing multiplication by $p$ are recorded
+in \cite{OMA,Reduction}. We construct an explicit obstruction to
+torsion-freeness. A separate argument over a formal curve adapts a
+descending-field idea of Kowalski \cite{Kowalski} for the classification.
+The Lean development \cite{Lean} treats the negative answer at $p=2$.
+Section~\ref{sec:verification} describes exactly which extensions are
+also formalized.
+
+\head{Notation}
+A subscript $f$ on a module denotes localization by powers of $f$.
+All tensor products of two group algebras in the argument are ordinary
+algebraic tensors. The variables of a localization or a Koszul
+support calculation act on the left copy unless specified otherwise.
+The symbol $\mu$ always denotes multiplication on the two copies of
+a commutative ring. The terms \emph{integral} and \emph{reduction}
+refer to $D$ and $D/p^aD$, respectively.

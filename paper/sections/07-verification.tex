@@ -1,0 +1,68 @@
+\section{Scope of the formal proof}\label{sec:verification}
+\label{ss:24}
+The linked source \cite{Lean} proves the negation of the exact Lean
+statement \cite{OMA}. There the completed group algebra is the inverse
+limit over open normal subgroups. In the tensor over $D$, membership
+in the span of the balancing relations means precisely vanishing in
+the algebraic tensor over $D[\G]$. The Lean proof gives a representative
+outside that span whose double belongs to it.
+
+\head{How the proof is organized}
+The following guide uses the line numbers at the pinned commit
+in \cite{Lean}. The standalone edition splits the statement, the
+counterexample and the extension into separate modules.
+The main construction is existential for $p=2$. The roles of the
+coordinates and the cancellation tests are the same as in Section~\ref{sec:direct}.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}rl@{}}
+\toprule
+Lines & Contents of the checked argument\\
+\midrule
+25--251 & Cancellation, the coefficient obstruction and doubling\\
+252--504 & Finite spanning sets, eigenvalues and exceptional choices\\
+505--685 & The simultaneous choices on the required quotients\\
+686--935 & Character powers and separation for $2$-adic exponents\\
+936--1021 & The quotient over two-variable series in characteristic two\\
+1022--1220 & Tensor maps and survival of the integral expression\\
+1221--1417 & The dense subgroup and divisibility by compactness\\
+1418--1603 & Continuous finite quotients and a map to power series\\
+1604--1730 & The original balanced span, the witness and the negation\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The countability step in the file groups finite tensor relations by
+the kernels of the linear combination maps of their right columns.
+Equal kernels permit transfer by extending a linear map on a subspace.
+On the left a finite spanning family over a Noetherian ring bounds
+the exceptional choices by eigenvalue separation. This avoids needing
+a formal account of the full filtered-colimit argument in Section~\ref{ss:4}.
+
+\head{Comparing formulations}
+Map the elementary tensor $a\otimes b$ to its class in the quotient
+by the balancing span. This map is balanced for every $[\gamma]$
+with $\gamma\in\Gamma$, and bilinearity makes it balanced for their
+finite $D$-linear combinations. Conversely the algebraic balanced
+tensor kills each defining relation of that span. The induced maps
+are inverse on elementary tensors, so the stated witness is also a
+counterexample in the notation of Theorem~\ref{th:exist}.
+
+\head{Scope}
+The local theorem
+\texttt{PadicBalance.infinite\_binary\_torsion} produces classes
+indexed by $\N^2$ killed by two, such that no nonempty finite subsum
+becomes zero even modulo two. It uses compactness for simultaneous
+Taylor coefficients and a remainder, and the maximal index test in
+Section~\ref{ss:2}. The extension is in \texttt{TorsionGrid.lean}, separate from the
+original submission. The classification
+and Theorem~\ref{th:two} have no accompanying formal proof.
+
+
+\head{Finite checks}
+The supplementary Python program \texttt{finite\_action.py} uses an
+integral cyclotomic basis to check the position projections,
+congruences and commutator computations for eight pairs $(p,b)$.
+These finite tests complement the proof for general primes in
+Section~\ref{sec:two}.
