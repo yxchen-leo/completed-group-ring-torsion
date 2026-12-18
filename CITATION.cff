@@ -7,7 +7,7 @@ type: software
 authors:
   - family-names: Chen
     given-names: Yanxi
-version: 1.0.0
+version: 1.0.1
 date-released: '2026-12-18'
 abstract: The algebraic tensor square of a completed group ring over a dense subgroup ring can have additive
   torsion. We give prescribed orders, compute the torsion in the p-adic plane, and construct fixed
@@ -28,4 +28,4 @@ preferred-citation:
       given-names: Yanxi
   year: 2026
   notes: Manuscript, 18 December 2026, version 1.0.0. All rights reserved.
-  url: https://github.com/yxchen-leo/completed-group-ring-torsion/blob/v1.0.0/output/pdf/GroupRingTorsion.pdf
+  url: https://github.com/yxchen-leo/completed-group-ring-torsion/blob/v1.0.1/output/pdf/GroupRingTorsion.pdf

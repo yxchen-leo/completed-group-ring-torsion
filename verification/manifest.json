@@ -1,9 +1,9 @@
 {
   "title": "Torsion in algebraic tensor products of completed group rings",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "date": "2026-12-18",
   "repository": "https://github.com/yxchen-leo/completed-group-ring-torsion",
-  "tag": "v1.0.0",
+  "tag": "v1.0.1",
   "paper": "output/pdf/GroupRingTorsion.pdf",
   "pages": 18,
   "pdf_sha256": "7a9df7dcf599ae32b397172b32cf093b36b50fc1de0a4fb517b6d4edc1106735",
@@ -45,5 +45,6 @@
   ],
   "integrity": "verification/SHA256SUMS",
   "ci": "Python quick checks only",
-  "review": "Agent-reviewed. No independent peer review claimed."
+  "review": "Agent-reviewed. No independent peer review claimed.",
+  "manuscript_version": "1.0.0"
 }

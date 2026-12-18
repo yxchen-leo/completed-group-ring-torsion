@@ -1,5 +1,9 @@
 # Version history
 
+## Repository release v1.0.1 · 18 December 2026
+
+Clarify the dense subgroup assumption and the algebraic tensor product. Repair the inline prime notation on GitHub. The manuscript and proof sources are unchanged from v1.0.0.
+
 ## 1.0.0 · 18 December 2026
 
 First standalone edition of *Torsion in algebraic tensor products of completed group rings*.
