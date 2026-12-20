@@ -65,5 +65,5 @@ if __name__ == "__main__":
         raise SystemExit("Run with Python assertions enabled")
     grid()
     families()
-    for case in [(2, 3), (2, 4), (3, 2), (3, 3), (5, 2), (7, 1), (11, 1), (13, 1)]:
+    for case in finite_action.PAIRS:
         finite_action.check(*case)

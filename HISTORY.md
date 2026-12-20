@@ -1,5 +1,11 @@
 # Version history
 
+## Repository release v1.1.0 · 20 December 2026
+
+The [paper](output/pdf/GroupRingTorsion.pdf) clarifies the order test, the maps on homology with support, the choice of parameters for different orders and the integral factor in the two-generator construction. The computation now traces the signed commutator to the scaled vectors in every basis position.
+
+The formal proof moves to Lean 4.35.0. The new [theorem map](docs/theorem-map.md) distinguishes the 16 separately compared statements from the 181 auxiliary proofs and the paper arguments. The earlier [catalogue submission](https://github.com/lefttosolve2/open-math-agents/pull/307328) was merged on 19 December 2026.
+
 ## Repository release v1.0.1 · 18 December 2026
 
 Clarify the dense subgroup assumption and the algebraic tensor product. Repair the inline prime notation on GitHub. The manuscript and proof sources are unchanged from v1.0.0.
@@ -12,4 +18,4 @@ The algebraic tensor square of a completed group ring over a dense subgroup ring
 
 The earlier formal solution to [MathOverflow 300445](https://mathoverflow.net/questions/300445) was submitted on 2026-12-17 UTC in [Left to Solve pull request #307328](https://github.com/lefttosolve2/open-math-agents/pull/307328) by [yxchen-leo](https://github.com/yxchen-leo). The reference revision is [`712f7b324d70`](https://github.com/lefttosolve2/open-math-agents/blob/712f7b324d705448e383d299ee7af41ca10daa93/proofs/mo-300445.lean). This standalone edition builds on that public submission. The link records provenance and carries no assertion about merger, external review or credit allocation.
 
-The [tagged release](https://github.com/yxchen-leo/completed-group-ring-torsion/releases/tag/v1.0.0) includes the PDF and a TeX archive. The [verification manifest](verification/manifest.json) identifies the checked files, toolchain and scope. The release date follows the author's local calendar.
+The [tagged release](https://github.com/yxchen-leo/completed-group-ring-torsion/releases/tag/v1.0.0) includes the PDF and a TeX archive. The [verification manifest](https://github.com/yxchen-leo/completed-group-ring-torsion/blob/v1.0.0/verification/manifest.json) identifies the checked files, toolchain and scope. The release date follows the author's local calendar.

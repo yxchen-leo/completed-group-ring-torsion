@@ -1,12 +1,17 @@
-import TorsionSpec
+module
+
+public import TorsionSpec
+
+@[expose] public section
 
 open scoped TensorProduct
 
 -- Problem: Torsion in a tensor product over a group ring
--- Upstream: formal-conjectures statements/mo-300445.lean (declaration OMA.S_mo_300445.main)
+-- Upstream statement at lefttosolve2/open-math-agents, statements/mo-300445.lean
 -- Credit: @yxchen-leo
 -- Model: gpt-6.3-astra
--- Adaptation: imports and target name adjusted for the standalone project.
+-- Adapted imports and target name in the standalone project. Here we also port
+-- to Lean 4.35 and exclude countably many integral dependencies in find_picks.
 
 /-!
 The answer is negative. Take G to be the additive group of two copies of the
@@ -645,17 +650,20 @@ theorem find_picks [Algebra k2 A] [IsNoetherianRing A] [Uncountable ι]
     (hr : Vary q (leftT A X) r)
     (hl : Vary q (leftT A Y) (fun b => -l b))
     (hh : Vary q (leftT A X*leftT A Y) (fun a => (r a)^2))
-    (hs : ∀ a, Vary q (leftT A X*leftT A Y) (fun b => r a-l b)) :
-    ∃ a b c d, Picks (q (leftT A X)) (q (leftT A Y)) r l a b c d := by
-  obtain ⟨c,hc⟩ := present (axis_canc hq h0 Y hr)
+    (hs : ∀ a, Vary q (leftT A X*leftT A Y) (fun b => r a-l b))
+    (P : ι → Prop) (Q : ι → ι → Prop) (hp : Usual P) (hq' : ∀ x, Usual (Q x)) :
+    ∃ a b c d, P c ∧ P d ∧ Q c a ∧ Q d b ∧ Picks (q (leftT A X)) (q (leftT A Y)) r l a b c d := by
+  obtain ⟨c,pc,hc⟩ := present (both hp (axis_canc hq h0 Y hr))
   have hH := ready_aug hq h0 (vary_entry hh c)
-  obtain ⟨d,hd,hd'⟩ := present (both (axis_canc hq h0 X hl) (vary_canc hq hH (hs c)))
+  obtain ⟨d,pd,hd,hd'⟩ := present (both hp
+    (both (axis_canc hq h0 X hl) (vary_canc hq hH (hs c))))
   have hH' := ready_aug hq hH (vary_entry (hs c) d)
-  obtain ⟨a,ha,ha'⟩ := present (both (axes_canc hq h0 Y hr c) (vary_canc hq hH' hh))
+  obtain ⟨a,pa,ha,ha'⟩ := present (both (hq' c)
+    (both (axes_canc hq h0 Y hr c) (vary_canc hq hH' hh)))
   have hH'' := ready_aug hq hH' (vary_entry hh a)
-  obtain ⟨b,hb,hb',hb''⟩ := present (both (axes_canc hq h0 X hl d)
-    (both (vary_canc hq hH' (hs a)) (vary_canc hq hH'' (hs a))))
-  refine ⟨a,b,c,d,fun n => canc_swap (hc n) (ha n),fun n => canc_swap (hd n) (hb n),?_,?_⟩
+  obtain ⟨b,pb,hb,hb',hb''⟩ := present (both (hq' d) (both (axes_canc hq h0 X hl d)
+    (both (vary_canc hq hH' (hs a)) (vary_canc hq hH'' (hs a)))))
+  refine ⟨a,b,c,d,pc,pd,pa,pb,fun n => canc_swap (hc n) (ha n),fun n => canc_swap (hd n) (hb n),?_,?_⟩
   · unfold trio
     rw [aug_swap _ (r a-l b) (r c-l d), ← map_mul]
     exact canc_swap ha' hb''
@@ -689,6 +697,30 @@ end PadicBalance
 namespace PadicBalance
 
 abbrev D2 := ℤ_[2]
+
+/-- No integer relation on 1, c, a with nonzero last coefficient. -/
+def Avoid (c a : D2) : Prop :=
+  ∀ i j k : ℤ, (i : D2) + j * c + k * a = 0 → k = 0
+
+theorem usual_avoid (c : D2) : Usual (Avoid c) := by
+  let bad := fun i j k : ℤ => {a : D2 | (i : D2) + j * c + k * a = 0 ∧ k ≠ 0}
+  have small (i j k : ℤ) : (bad i j k).Subsingleton :=
+    fun _ hx _ hy => mul_left_cancel₀ (Int.cast_ne_zero.mpr hx.2)
+      (add_left_cancel (hx.1.trans hy.1.symm))
+  have count : (⋃ i, ⋃ j, ⋃ k, bad i j k).Countable :=
+    Set.countable_iUnion fun i => Set.countable_iUnion fun j =>
+      Set.countable_iUnion fun k => (small i j k).countable
+  exact count.mono fun a h => by_contra fun hbad =>
+    h fun i j k hk => by_contra fun hn =>
+      hbad (Set.mem_iUnion.mpr ⟨i, Set.mem_iUnion.mpr ⟨j,
+        Set.mem_iUnion.mpr ⟨k, show a ∈ bad i j k from ⟨hk, hn⟩⟩⟩⟩)
+
+theorem no_relation {c a : D2} (hc : Avoid 0 c) (ha : Avoid c a)
+    {i j k : ℤ} (h : (i : D2) + j * c + k * a = 0) : i = 0 ∧ j = 0 ∧ k = 0 := by
+  have hk := ha i j k h
+  have hj : j = 0 := hc i 0 j (by simpa [hk] using h)
+  simpa [hk, hj] using h
+
 abbrev Series2 := MvPowerSeries Bool k2
 noncomputable def vr (b : Bool) : Series2 := MvPowerSeries.X b
 
@@ -1004,19 +1036,20 @@ noncomputable def core (r l : D2 → E2) (a b c d : D2) : Ideal E2 :=
   aug (trio ((r c)^2) (r a-l b) (r c-l d)) ((r a)^2)
 
 theorem exists_parameters {f g : D2 → Series2} (hf : Axis false f) (hg : Axis true g) :
-    ∃ a b c d, ∀ B C D F : E2, L2 (vr false)*B = dip L2 R2 f a →
+    ∃ a b c d, Avoid 0 c ∧ Avoid 0 d ∧ Avoid c a ∧ Avoid d b ∧
+      ∀ B C D F : E2, L2 (vr false)*B = dip L2 R2 f a →
       L2 (vr true)*C = dip L2 R2 g b → L2 (vr false)*D = dip L2 R2 f c →
       L2 (vr true)*F = dip L2 R2 g d →
       L2 (vr false) * (B^2*F-D^2*C) ∉ core (dip L2 R2 f) (dip L2 R2 g) a b c d := by
   have := many_pads
-  obtain ⟨a,b,c,d,h⟩ := find_picks π2 Ideal.Quotient.mk_surjective qready
+  obtain ⟨a,b,c,d,pc,pd,pa,pb,h⟩ := find_picks π2 Ideal.Quotient.mk_surjective qready
     (vr false) (vr true) (dip L2 R2 f) (dip L2 R2 g)
     (axis_vary π2 hf) (neg_vary π2 (axis_vary π2 hg)) (square_vary π2 hf)
-    (mixed_vary π2 hf hg)
+    (mixed_vary π2 hf hg) (Avoid 0) Avoid (usual_avoid 0) usual_avoid
   have gg : Gap (mu2 (L2 (vr false))) (mu2 (L2 (vr true))) := by
     rw [mu_left,mu_left]
     exact series_gap
-  exact ⟨a,b,c,d,use_picks mu2 h gg (mu_dip hf.law) (mu_dip hg.law)
+  exact ⟨a,b,c,d,pc,pd,pa,pb,use_picks mu2 h gg (mu_dip hf.law) (mu_dip hg.law)
     (dip_all hf) (dip_all hg)⟩
 
 end PadicBalance
@@ -1192,7 +1225,7 @@ theorem core_survives [Algebra D2 S] {f g : D2 → S} (hf : IntegralAxis f) (hg 
         Binds (F.comp (lf S)) (F.comp (rt S)) f g a b c d → 2 * F z = 0) := by
   have hf' := reduce_axis hf ρ he
   have hg' := reduce_axis hg ρ hk
-  obtain ⟨a,b,c,d,hn⟩ := exists_parameters hf' hg'
+  obtain ⟨a,b,c,d,_,_,_,_,hn⟩ := exists_parameters hf' hg'
   obtain ⟨u,hu⟩ := hf.divides a
   obtain ⟨v,hv⟩ := hg.divides b
   obtain ⟨w,hw⟩ := hf.divides c
@@ -1634,8 +1667,7 @@ set_option synthInstance.maxSize 512 in
 theorem inside_delta {H : Subgroup G2} {x : G2} (hx : x ∈ H) :
     lf S2 (ge x)-rt S2 (ge x) ∈ inside H := by
   intro w
-  induction w using TensorProduct.induction_on with
-  | zero => rw [mul_zero]; exact (bal H).zero_mem
+  induction w using TensorProduct.inductionOn with
   | tmul a b =>
     rw [balanced_mul a b (ge x)]
     exact Submodule.subset_span ⟨a,b,⟨x,hx⟩,rfl⟩

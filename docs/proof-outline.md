@@ -8,11 +8,11 @@ Work in a two-variable power series ring. Elements in the balanced quotient obey
 
 ## 2. Locate all additive torsion in the plane
 
-Extend $\Gamma$ over $D=\mathbb Z_p$ and let $V$ be the kernel of its map to $D^2$. Each line $\ell$ through the origin gives a submodule $W_\ell$ of relations supported on that line. Put $A=D[[x,y]]$ and $I=(x,y)$. Theorem 3.1 gives
+Extend $\Gamma$ over $D=\mathbb{Z}_p$ and let $V$ be the kernel of its map to $D^2$. Each line $\ell$ through the origin gives a submodule $W_\ell$ of relations supported on that line. Put $A=D[[x,y]]$ and $I=(x,y)$. Theorem 3.1 gives
 
 $$
- M_{\rm tor}\simeq H_I^2(A)\otimes_D
- \left(\bigwedge^2 V\big/\sum_\ell\bigwedge^2 W_\ell\right)_{\rm tor}.
+ M_{\mathrm{tor}}\simeq H_I^2(A)\otimes_D
+ \left(\bigwedge^2 V\big/\sum_\ell\bigwedge^2 W_\ell\right)_{\mathrm{tor}}.
 $$
 
 A Koszul complex presents the balancing relations. Sections 3 and 4 compute the image from support at $I$, determine its kernel modulo every $p^a$ from the line contributions and lift degree-one classes on the punctured spectrum. The lifting shows that the quotient by the image has no residual additive torsion.
@@ -23,8 +23,8 @@ Two distinct lines contributing nonzero exterior squares require at least three 
 
 ## 4. Read the formal result
 
-At $p=2$ the counterexample is checked directly in the inverse-limit model. The separate grid argument proves independence over the two-element field. Section 7 gives a line-by-line entry guide to the earlier proof.
+At $p=2$ the counterexample is checked directly in the inverse-limit model. The direct sum embeds in the tensor over the subgroup ring, and its image stays independent after reduction modulo two. The [conditional argument](../lean/IntegralGrid.lean) separates the integral identities from the order assumption on the corner. Section 7 gives a line-by-line entry guide to the earlier proof.
 
 ## Numerical and finite checks
 
-The tests cover 12,727 finite grid isolations, 4,080 lattice cases and eight finite cyclotomic checks. They exercise the recurrences, elementary divisors and finite actions. The infinite constructions also require the arguments in the paper. See [the code](../computations/check.py) and [the recorded output](../verification/computations.log).
+The tests cover 12,727 finite grid isolations, 4,080 lattice cases and eight finite cyclotomic examples including 19,008 comparisons after applying the integral operators. They exercise the recurrences, elementary divisors and finite actions. The infinite constructions also require the arguments in the paper. See [the code](../computations/check.py) and [the recorded output](../verification/computations.log).

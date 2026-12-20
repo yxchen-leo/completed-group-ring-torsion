@@ -10,6 +10,8 @@ from math import gcd
 
 
 def check(p, b):
+    if not __debug__:
+        raise SystemExit("Run with Python assertions enabled")
     assert p >= 2 and all(p % z for z in range(2, p))
     c = 2 if p == 2 else 1
     q, r, n = p ** (b + c), 1 + p**c, p**b
@@ -43,15 +45,25 @@ def check(p, b):
         assert act(v, q) == v and act(v, 0, n) == v
         assert act(act(v, 1), 0, 1) == act(act(v, 0, 1), r)
 
-    # Check projections on each of the six input positions.
+    # Check the factor N on each of the six input positions.
     for i, t in product(range(6), repeat=2):
         actual = vector((a * (t - i), 1) for a in orbit)
         assert actual == mono(0, n if t == i else 0)
 
     # Multiply the polynomial sum of geometric quotients by 1-T^s.
+    factors = []
     for s in [1, r]:
         quot = vector((s * t, 1) for j in range(p) for t in range(step * j))
         assert tuple(x - y for x, y in zip(quot, act(quot, s))) == mono(0, p)
+
+        factors.append(quot)
+
+    def multiply(v, w):
+        return vector((i+j, x*y) for i, x in enumerate(v) if x
+                      for j, y in enumerate(w) if y)
+
+    def integral_sum(vectors):
+        return tuple(map(sum, zip(*vectors)))
 
     # Check the extra coordinate congruence for every element of P.
     z = tuple(pow(r, -i, q) for i in range(n))
@@ -99,11 +111,29 @@ def check(p, b):
         assert w[0] == vector([(t, 1), (t+r, -1)]) and w[3:] == (0, 0)
         wi = tuple(-u for u in w[0]), tuple((-u) % q for u in w[1]), 0, 0, 0
         expected = vector([(t+1, 1), (t+r+1, -1), (t, -1), (t+r, 1)])
-        assert word(x, w, xi, wi) == (expected, blank, 0, 0, 0)
+        comm = word(x, w, xi, wi)
+        assert comm == (expected, blank, 0, 0, 0)
+
+        # [X, W] has the factor (A-1)(1-A^r), so negate before applying
+        # the two geometric quotients. Work with the actual word output.
+        u = tuple(-c0 for c0 in comm[0])
+        for factor in factors:
+            u = multiply(u, factor)
+        assert u == mono(t, p*p)
+
+        # Apply C_i term by term, then A^k for every basis position.
+        for i in range(6):
+            scaled = integral_sum(act(u, -i*a, j) for j, a in enumerate(orbit))
+            for k in range(d):
+                assert act(scaled, k) == mono(k, p*p*n if i == t else 0)
     cost = 6 * d * (b + 2)
-    print(f"p={p:2}, b={b}, q={q:4}, N={n:3}, d={d:4}, index exponent <= {cost:5}, OK")
+    print(f"p={p:2}, b={b}, q={q:4}, N={n:3}, d={d:4}, index exponent <= {cost:5}, "
+          f"scaled outputs {36*d}, OK")
+
+
+PAIRS = [(2, 3), (2, 4), (3, 2), (3, 3), (5, 2), (7, 1), (11, 1), (13, 1)]
 
 
 if __name__ == "__main__":
-    for pair in [(2, 3), (2, 4), (3, 2), (3, 3), (5, 2), (7, 1), (11, 1), (13, 1)]:
+    for pair in PAIRS:
         check(*pair)

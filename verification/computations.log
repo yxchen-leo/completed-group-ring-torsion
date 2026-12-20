@@ -1,11 +1,11 @@
 Formal two-by-two grid isolations 12727
 Exterior-square lattice checks 4080, example divisors 2, 2, 4
-p= 2, b=3, q=  32, N=  8, d=  16, index exponent <=   480, OK
-p= 2, b=4, q=  64, N= 16, d=  32, index exponent <=  1152, OK
-p= 3, b=2, q=  27, N=  9, d=  18, index exponent <=   432, OK
-p= 3, b=3, q=  81, N= 27, d=  54, index exponent <=  1620, OK
-p= 5, b=2, q= 125, N= 25, d= 100, index exponent <=  2400, OK
-p= 7, b=1, q=  49, N=  7, d=  42, index exponent <=   756, OK
-p=11, b=1, q= 121, N= 11, d= 110, index exponent <=  1980, OK
-p=13, b=1, q= 169, N= 13, d= 156, index exponent <=  2808, OK
-PASS computation output agrees with the checked-in values
+p= 2, b=3, q=  32, N=  8, d=  16, index exponent <=   480, scaled outputs 576, OK
+p= 2, b=4, q=  64, N= 16, d=  32, index exponent <=  1152, scaled outputs 1152, OK
+p= 3, b=2, q=  27, N=  9, d=  18, index exponent <=   432, scaled outputs 648, OK
+p= 3, b=3, q=  81, N= 27, d=  54, index exponent <=  1620, scaled outputs 1944, OK
+p= 5, b=2, q= 125, N= 25, d= 100, index exponent <=  2400, scaled outputs 3600, OK
+p= 7, b=1, q=  49, N=  7, d=  42, index exponent <=   756, scaled outputs 1512, OK
+p=11, b=1, q= 121, N= 11, d= 110, index exponent <=  1980, scaled outputs 3960, OK
+p=13, b=1, q= 169, N= 13, d= 156, index exponent <=  2808, scaled outputs 5616, OK
+PASS exact checks and numerical examples

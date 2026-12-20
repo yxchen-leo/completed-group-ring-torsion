@@ -1,10 +1,15 @@
-import TorsionPlane
+module
+
+public import RankSix
+
+@[expose] public section
 
 open scoped TensorProduct
 
 /-!
 For the plane over the 2-adic integers, lift division by every power of one
 coordinate. The coefficients and the last remainder are chosen simultaneously.
+Ported to Lean 4.35 with the additional rank conditions carried through the grid.
 -/
 namespace PadicBalance
 open OMA.S_mo_300445 TensorProduct
@@ -235,6 +240,7 @@ theorem grid_survives {f g : D2 → S} (hf : IntegralAxis f) (hg : IntegralAxis 
     (jf : JetAxis f) (jg : JetAxis g) (ρ : S →+* Series2)
     (he : ρ (f 1) = 1 + vr false) (hk : ρ (g 1) = 1 + vr true) :
     ∃ (a b c d : D2) (I : Ideal E2) (P : S ⊗[D2] S →+* (E2 ⧸ I)),
+      Avoid 0 c ∧ Avoid 0 d ∧ Avoid c a ∧ Avoid d b ∧
       Binds (P.comp (lf S)) (P.comp (rt S)) f g a b c d ∧
       ∀ i j : ℕ, ∃ z : S ⊗[D2] S,
         P (lf S (f 1-1))^i * P (lf S (g 1-1))^j * P z ≠ 0 ∧
@@ -244,12 +250,12 @@ theorem grid_survives {f g : D2 → S} (hf : IntegralAxis f) (hg : IntegralAxis 
             F (lf S (g 1-1))^(j+1)*F z = 0) := by
   have hf' := reduce_axis hf ρ he
   have hg' := reduce_axis hg ρ hk
-  obtain ⟨a,b,c,d,hn⟩ := exists_parameters hf' hg'
+  obtain ⟨a,b,c,d,pc,pd,pa,pb,hn⟩ := exists_parameters hf' hg'
   obtain ⟨P,hL,hR⟩ := tensor_map_exists (L2.comp ρ) (R2.comp ρ)
     (agree_base _ _ (cp_map L2))
   let I := core (dip L2 R2 (fun i => ρ (f i))) (dip L2 R2 (fun i => ρ (g i))) a b c d
   let Q := Ideal.Quotient.mk I
-  refine ⟨a,b,c,d,I,Q.comp P,?_,?_⟩
+  refine ⟨a,b,c,d,I,Q.comp P,pc,pd,pa,pb,?_,?_⟩
   · rw [RingHom.comp_assoc,RingHom.comp_assoc,hL,hR]
     have h := core_binds hf' hg' a b c d
     simp only [Binds,RingHom.comp_apply,map_mul] at h ⊢
@@ -317,19 +323,21 @@ theorem remove_even {S E : Type} [CommRing S] [CommRing E]
 balanced quotient modulo two no nonempty finite subsum vanishes. -/
 set_option maxHeartbeats 720000 in
 set_option synthInstance.maxSize 512 in
-theorem infinite_binary_torsion :
+theorem rank_six_grid :
     ∃ (Γ : Subgroup G2) (_ : Group.FG Γ), Dense (Γ : Set G2) ∧
+      Nonempty (Zsix ≃* Γ) ∧
       ∃ z : ℕ × ℕ → ST,
         (∀ t, (2 : ℕ) • z t ∈ balancedRelations D2 Γ) ∧
         ∀ s : Finset (ℕ × ℕ), s.Nonempty → ∀ w : ST,
           (∑ t ∈ s, z t) - (2 : ℕ) • w ∉ balancedRelations D2 Γ := by
-  obtain ⟨a,b,c,d,I,P,hb,hs⟩ :=
+  obtain ⟨a,b,c,d,I,P,pc,pd,pa,pb,hb,hs⟩ :=
     grid_survives int_hor int_ver jets_hor jets_ver rho rho_hor rho_ver
   choose u hu using hs
   let z : ℕ × ℕ → ST := fun t => u t.1 t.2
   let x := P (lf S2 (ge (hor 1)-1))
   let y := P (lf S2 (ge (ver 1)-1))
-  refine ⟨gamma a b c d,gamma_fg a b c d,gamma_dense a b c d,z,?_,?_⟩
+  refine ⟨gamma a b c d,gamma_fg a b c d,gamma_dense a b c d,
+    gamma_rank pc pd pa pb,z,?_,?_⟩
   · rintro ⟨i,j⟩
     apply inside_le
     apply two_inside _ _ (inside_binds a b c d)
@@ -345,5 +353,15 @@ theorem infinite_binary_torsion :
     (fun i j => ((hu i j).2 (E2 ⧸ I) P hb).2.1)
     (fun i j => ((hu i j).2 (E2 ⧸ I) P hb).2.2)
     s hs hn
+
+/-- The independent-family statement of the release, with the rank datum forgotten. -/
+theorem infinite_binary_torsion :
+    ∃ (Γ : Subgroup G2) (_ : Group.FG Γ), Dense (Γ : Set G2) ∧
+      ∃ z : ℕ × ℕ → ST,
+        (∀ t, (2 : ℕ) • z t ∈ balancedRelations D2 Γ) ∧
+        ∀ s : Finset (ℕ × ℕ), s.Nonempty → ∀ w : ST,
+          (∑ t ∈ s, z t) - (2 : ℕ) • w ∉ balancedRelations D2 Γ := by
+  obtain ⟨Γ,hfg,hd,_,hz⟩ := rank_six_grid
+  exact ⟨Γ,hfg,hd,hz⟩
 
 end PadicBalance

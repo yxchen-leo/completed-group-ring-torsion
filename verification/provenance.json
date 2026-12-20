@@ -5,8 +5,18 @@
     "git_blob": "2d5407a5beb94dab58c961b6d0238b18b97aa5d5",
     "pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/141155",
     "corresponding_file": "lean/TorsionSpec.lean",
-    "comparison": "The source agrees after the opening documentation block, with theorem main changed to def Target : Prop := and the placeholder proof removed. The introductory documentation is adapted. The import of Mathlib is narrowed to explicit modules.",
-    "normalized_body_sha256_LF": "6949cd17e2460a31369d5a02181f61288a9679d321f85d310563601bd180442e"
+    "merge_commit": "8b6af260bc0b2862361023e7ad3caf50ec30249e",
+    "merged_at": "2026-12-03T09:00:17Z",
+    "baseline": {
+      "commit": "f45ff5163820652bd79a4419dae5285fef8aba80",
+      "sha256": "bb3a902286ad751926d0b36cd45c500991a6401102697403d8bffbc39bd3dfc8",
+      "comparison": "The source agrees after the opening documentation block, with theorem main changed to def Target : Prop := and the placeholder proof removed. The introductory documentation is adapted. The import of Mathlib is narrowed to explicit modules.",
+      "normalized_body_sha256_LF": "6949cd17e2460a31369d5a02181f61288a9679d321f85d310563601bd180442e"
+    },
+    "revised_sha256": "2b91e0e65605eba0d7883014f7c0106abb6a4c18eaf527e3f5586a9aa5de7571",
+    "comparison": "The quantified statement is unchanged and is named Target. The five definitions agree after normalizing the proof syntax for groupElement. The challenge independently restates the same definitions. The appended definitions in TorsionSpec give the presentation over the group ring and the original proposition. Imports are narrowed, the module system is enabled and comments are added.",
+    "normalized_declarations_sha256": "9158cd3bfd1d5f4d31f0435c9b9ff6da44d294e4ee69afd3974ae61608a9684b",
+    "statement_body_sha256": "f6cc8ac23d580a129fafe5a6118b4242f87bd901b3e3bad910986a00746a298d"
   },
   "proof": {
     "url": "https://github.com/lefttosolve2/open-math-agents/blob/712f7b324d705448e383d299ee7af41ca10daa93/proofs/mo-300445.lean",
@@ -14,7 +24,15 @@
     "git_blob": "66d0c9dd83a629384fcff55a29a592960c2a9200",
     "pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/307328",
     "corresponding_file": "lean/TorsionPlane.lean",
-    "comparison": "The text agrees up to the local statement import, the adaptation comment, and replacing the type_of% reference by Target. TensorProduct is opened explicitly.",
-    "normalized_source_sha256_LF": "a39c3d0dfa7192f9aee3b129d72489a10ca7ead4b9a6527f8caf28a2d90eebcc"
+    "merge_commit": "38b44680a24f910aac5c898cf572a2348171e810",
+    "merged_at": "2026-12-19T21:17:46Z",
+    "baseline": {
+      "commit": "f45ff5163820652bd79a4419dae5285fef8aba80",
+      "sha256": "06a0184fd4d16d9f2d8f7e3dcd77609e4dc714e316f96673bb0accf25138e754",
+      "comparison": "The text agrees up to the local statement import, the adaptation comment, and replacing the type_of% reference by Target. TensorProduct is opened explicitly.",
+      "normalized_source_sha256_LF": "a39c3d0dfa7192f9aee3b129d72489a10ca7ead4b9a6527f8caf28a2d90eebcc"
+    },
+    "revised_sha256": "8945a7e79c175770496cdce51112138ca26d5653bf134d5a710d55b71a3adca9",
+    "comparison": "The witness argument has been ported to Lean 4.35.0, including module headers, names, imports and proof syntax. The choice of parameters excludes integral dependencies. The separate RankSix and TorsionGrid modules supply the rank-six grid. The submitted negation remains OMA.disproof."
   }
 }

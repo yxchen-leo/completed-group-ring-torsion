@@ -1,26 +1,40 @@
 \section{An exterior-square invariant for the plane}\label{sec:formula}
+We now compute the full torsion subgroup. The construction in
+Section~\ref{sec:direct} suggests looking at classes annihilated by
+powers of both coordinates. We first identify the module in which
+their representatives lie and then determine the relations among them.
 \subsection{The torsion formula}\label{ss:5}
 Let $\G\subset D^2$ now be \emph{any} finitely generated dense subgroup,
-of rank $n$. It is free abelian. Put
+of rank $n$. It is free abelian. Define
 \[
- L=D\otimes_{\Z}\G,\qquad V=\ker(L\longrightarrow D^2).
+ L=D\otimes_{\Z}\G,\qquad
+ \pi:L\longrightarrow D^2,\qquad a\otimes\g\longmapsto a\g,\qquad
+ V=\ker\pi.
 \]
-Density makes the map onto, since the vectors span modulo $p$.
-The map is given by scalar extension of the inclusion. Choose two members of a $\Z$-basis of
-$\G$ independent modulo $p$, and take them as the coordinates of $D^2$.
+Since $\G$ is dense, its image spans modulo $p$. Two elements of
+a $\Z$-basis of $\G$ are therefore independent modulo $p$. We use
+these two elements as the coordinate basis $e_1,e_2$ of $D^2$.
+In particular $\pi$ is onto.
 Thus $V$ is free of rank $n-2$.
 
-For each line $\ell$ in $\Q_p^2$ through the origin, put
+To describe relations among the classes at the origin we use the
+intersections of $\G$ with lines.
+\begin{defn}\label{def:lines}
+For each one-dimensional $\Q_p$-subspace $\ell$ of $\Q_p^2$, put
 \[
  \G_\ell=\G\cap\ell,\qquad
  W_\ell=V\cap(D\otimes_{\Z}\G_\ell),\qquad
  B=\sum_\ell\ex2 W_\ell\ \subset\ \ex2 V.
 \]
-The subgroup $\G_\ell$ is saturated, so $W_\ell$ is a direct summand
-of $V$. If $\G_\ell$ has positive rank $k$, then $W_\ell$ has rank
-$k-1$, even if the image of $D\otimes\G_\ell$ in $D^2$ is divisible by
-$p$. Only lines with $k\ge3$ contribute. The sum means the submodule
-of finite sums, automatically finitely generated over $D$.
+\end{defn}
+The quotient $\G/\G_\ell$ is torsion-free, so $V/W_\ell$ embeds
+in a free $D$-module. Hence $W_\ell$ is a direct summand of $V$.
+If $\rk_{\Z}\G_\ell=k>0$, the image of $D\otimes_{\Z}\G_\ell$
+under $\pi$ has rank one even if it lies in $pD^2$. Thus
+$\rk_D W_\ell=k-1$. Only lines with $k\ge3$ contribute to $B$.
+The sum consists of finite sums and is finitely generated over $D$.
+We now express the torsion as a module over the left copy of
+$A=D[[x,y]]$.
 
 \begin{thm}\label{th:formula}
 For $A=D[[x,y]]$, $I=(x,y)$ and $G=D^2$, there is an isomorphism of
@@ -36,16 +50,18 @@ in either variable.
 \end{thm}
 
 \head{Strategy}
-The balanced quotient is degree zero of a Koszul complex. Its part
-with support at $I$ maps to $M$ with source $H^2_I(A)\otimes_D\ex2 V$.
-We calculate the kernel modulo every $p^a$ by looking on the punctured
-spectrum. We then lift the degree-one classes on that open set to $D$.
-This last step proves that the quotient outside the displayed image
-has no additive torsion. All other primes are units in $D$.
+We realize $M$ as the homology $H_0(\Kz_D)$ of the Koszul complex on the balancing relations
+for a basis of $\G$ and study the map $\psi:H_0^I(\Kz_D)\to M$ from homology with
+support in $V(I)$. Its source is $H^2_I(A)\otimes_D\ex2 V$.
+To compute $\ker\psi$ we first work modulo $p^a$ on the complement
+$U_I$ of $V(I)$. Lifting the degree-one classes from that open set
+will also show that $H_0(U_I,\Kz_D)$ is torsion-free. By
+\eqref{eq:row} below, $M/\im\psi$ embeds in this last module.
 
 \subsection{A Koszul complex and two coordinates}\label{ss:6}
-In this subsection and the next the coefficient ring $R$ denotes $D$ or $D/p^aD$
-for any $a\ge1$. Set
+To keep track of the changes of coefficients we construct the complex
+simultaneously for $R=D$ and $R=D/p^aD$ with $a\ge1$.
+In this subsection and the next we write
 \[
  S=R[[x,y]],\qquad T=S\otimes_R S,\qquad
  \Kz=K_T(d_\g:\g\text{ in a basis of }\G).
@@ -53,14 +69,16 @@ for any $a\ge1$. Set
 Here $d_\g=[\g]\otimes[-\g]-1$ in $T$, before balancing.
 The subscript on $K_T$ denotes its coefficient ring. For the
 coordinates $e_1,e_2$ in the chosen basis, $[e_1]=X$ and $[e_2]=Y$.
-The complex is homological with one generator in degree one per basis
-element and differential that sends the generator to $d_\g$.
-We have $H_0(\Kz)=M\otimes_D R$. Its terms are flat over the left $S$,
-since $S$ is flat over $R$ by polynomial completion.
+We use homological grading. The degree-one generator $E_\g$ has
+differential $d_\g$. By balancing, $H_0(\Kz)=M\otimes_D R$.
+All terms are flat over the left $S$ since $S$ is flat over $R$
+by polynomial completion.
 
-Multiplication $\mu:T\to S$ induces a chain map to
-$S\otimes_D\ex{\bullet}L$ with zero differential. The map is compatible
-with changes of basis. For example, replacing $\g$ by $\g+\eta$ sends
+Multiplication $\mu:T\to S$ induces a chain map
+$\Kz\to S\otimes_D\ex{\bullet}L$ with zero differential on the
+target. On generators it is $E_\g\mapsto1\otimes(1\otimes\g)$.
+We also write $E_\g$ for $1\otimes\g\in L$.
+This map respects changes of basis. For example, when we replace $\g$ by $\g+\eta$, we map
 the new generator to $E_\g+(1+d_\g)E_\eta$ in the old complex.
 Inversion uses $-(1+d_\g)^{-1}E_\g$. These changes are invertible and
 give the ordinary integral basis changes after applying $\mu$.
@@ -74,9 +92,10 @@ this subgroup and take inverse limits using open subgroups inside it.
 In particular $S$ is flat over $R[f,h]$, by completion.
 
 The elements $d_\alpha,d_\beta$ differ by units from the differences of
-the two copies of $f,h$. They are a regular sequence in $T$ by flat base
-change of the polynomial diagonal sequence on both sides. The Koszul
-complex on the pair therefore resolves
+the two copies of $f,h$. The polynomial diagonal sequence is regular,
+and both extensions to $S$ are flat. Hence $d_\alpha,d_\beta$ form
+a regular sequence in $T$, and their Koszul complex resolves
+the quotient \cite[Tags \stag{0621} and \stag{062D}]{Stacks}
 \[
                      E'=S\otimes_{R[f,h]}S.
 \]
@@ -86,11 +105,15 @@ also works after localization on the left. We use the full complex to
 compare different pairs, and the shorter one for local calculations.
 
 \subsection{Cohomology with support and the thickened diagonal}\label{ss:7}
-Write $J=(f,h)$ for a pair as in Section~\ref{ss:6}, allowing $J=I$. Let $U_J$
-be the complement of $V(J)$ in $\Spec S$. Use the two-open \v Cech
-complex $\Kz_f\oplus\Kz_h\to\Kz_{fh}$ in cohomological degrees $0,1$.
-Write $H_i(U_J,\Kz)$ for the homology of its total complex, with
-total index equal to Koszul degree minus \v Cech degree.
+Eliminating two generators changes the coordinates in which we
+compute support. For a pair as in Section~\ref{ss:6}, let $J=(f,h)$,
+possibly $I$, and let $U_J=\Spec S\setminus V(J)$.
+On $U_J$ we use the two-open \v Cech complex
+$\Kz_f\oplus\Kz_h\to\Kz_{fh}$ in cohomological degrees $0,1$,
+with difference in the order $h$ minus $f$. Its total differential
+in \v Cech degree $r$ is the \v Cech differential plus $(-1)^r\partial$,
+where $\partial$ is the Koszul differential. We write $H_i(U_J,\Kz)$
+for homology in total degree $i$, the Koszul degree minus the \v Cech degree.
 
 For $H_i^J(\Kz)$ use the augmented complex starting with $\Kz$ in
 \v Cech degree zero, followed by the two terms above in degrees $1,2$.
@@ -99,9 +122,17 @@ In particular there is an exact sequence
  H_1(\Kz)\to H_1(U_J,\Kz)\xrightarrow{\delta_J} H_0^J(\Kz)
        \longrightarrow H_0(\Kz)\longrightarrow H_0(U_J,\Kz).
 \end{equation}
-We use the usual naturality under restriction to smaller opens and
-enlargement of the closed support \cite{Stacks}. Equivalently one can
-compare the two covers by their common affine refinement.
+For $J\subset I$ we have $V(I)\subset V(J)$ and $U_J\subset U_I$.
+In \eqref{eq:row} we use restriction on the opens and the map from
+support in $V(I)$ to support in $V(J)$. Indeed the augmented complexes
+compute the right adjoints for these supports
+\cite[Tag \stag{0A6R}]{Stacks}. The map to $\Kz$ from the complex
+supported in $V(I)$ therefore factors through the one supported in
+$V(J)$. Comparing the two covers on their common refinement gives
+the same map and commutes with reduction of coefficients.
+
+We next compute the supported term before mapping to $M$.
+We put $\ex{r}L=\ex{r}V=0$ for $r<0$.
 
 \begin{lem}\label{lem:support}
 Put $\Sh_J(S)=S_{fh}/(S_f+S_h)$. The map induced by $\mu$ embeds
@@ -114,9 +145,13 @@ enlargement of support.
 \end{lem}
 
 \begin{proof}
-As $f,h$ are a regular sequence of coordinates of a finite free base
-and the terms of $\Kz$ are $S$-flat, the augmented \v Cech cohomology
-of each term is concentrated in degree two. Taking it first gives
+We calculate the homology by first passing to finite quotients on
+the left, then reducing to the diagonal in those quotients.
+
+\head{Step 1. Reduction on the left}
+Since $S$ is finite free over $R[[f,h]]$, the pair $f,h$ is regular.
+The terms of $\Kz$ are $S$-flat, so their augmented \v Cech cohomology
+is concentrated in degree two. Taking it first gives
 \[
  H_i^J(\Kz)=\varinjlim_N H_{i+2}\big(\Kz/(f^N,h^N)\Kz\big),
 \]
@@ -126,8 +161,9 @@ $f^N h^N$ and filtered colimits are exact. The quotient acts on the
 \emph{left} factor. We calculate each of these homology groups next.
 
 
-Let $P=S/(f^N,h^N)$. The coefficient ring in the last formula is
-$P\otimes_R S$. In this ring the two differences for the actual
+\head{Step 2. The diagonal quotient}
+Put $P=S/(f^N,h^N)$. The coefficient ring of
+$\Kz/(f^N,h^N)\Kz$ is $P\otimes_R S$. In this ring the differences for the
 coordinates $e_1,e_2$ form a regular sequence with quotient $P$.
 For regularity, start with the two monic differences in the right
 polynomial variables over $P$, then use flatness of the right $S$ over
@@ -136,17 +172,21 @@ $R[x,y]$. For the quotient we need $P\otimes_{R[x,y]} S=P$.
 To verify this, choose $b$ with $p^bG\subset D\alpha+D\beta$.
 Both $X^{p^b}-1$ and $Y^{p^b}-1$ lie in $J$, since they are products
 of powers of $1+f,1+h$ minus one. Their respective $2N$-th powers
-annihilate $P$. The quotient by those two monic polynomials is the same
-in $R[x,y]$ and $S$. For instance before raising to powers, the separate
-variables are distinguished by reduction modulo $p$. For the powers as
-well, polynomial division reduces to bounded degree, with convergence
-$p$-adically because each reduction of a sufficiently high power adds
-a factor $p$. Equivalently use Weierstrass division successively.
-More explicitly, put $B_0=R[x,y]$ and let $J_0$ be the ideal there
-of the two powers. Since $J_0 P=0$, tensoring $P$ over $B_0$ with
-$S$ amounts to tensoring over $B_0/J_0$ with $S/J_0S=B_0/J_0$.
+annihilate $P$. Write $B_0=R[x,y]$ and let $J_0\subset B_0$ be
+generated by the two powers. The quotient $B_0/J_0$ is finite free
+over $R$ since the polynomials are monic in separate variables.
+Modulo $p$ they are powers of $x$ and $y$, so $(x,y)^c\subset
+p(B_0/J_0)$ for some $c$ in this quotient. Thus $B_0/J_0$ is
+$(x,y)$-adically complete. Indeed it is $p$-adically complete and
+every $(x,y)^j$ is a closed $R$-submodule. Completing and using
+$J_0P=0$ gives
+\[
+ S/J_0S=B_0/J_0,\qquad
+ P\otimes_{B_0} S=P\otimes_{B_0/J_0}(S/J_0S)=P.
+\]
 
-Every other $d_\g$ in $P\otimes_R S$ is thus a combination
+\head{Step 3. The surviving generators}
+Every remaining $d_\g$ maps to zero in $P$, so it is a combination
 $c_1d_{e_1}+c_2d_{e_2}$. For $\g=(a,b')$, differentiate with respect
 to the right variables, and then apply multiplication to $P$. The
 logarithmic derivatives $X\partial_X,Y\partial_Y$ give
@@ -156,12 +196,12 @@ logarithmic derivatives $X\partial_X,Y\partial_Y$ give
 \]
 Indeed the right derivatives of $d_\g$ on the diagonal are $-a,-b'$.
 Formal differentiation of the binomial series is valid over $D$
-and after reduction of its coefficients. Only the right copy is
-differentiated, in $P\otimes_R S$, before applying $\mu$. There is no
-need for differentiation to preserve the ideal $(f^N,h^N)$. Replacing each remaining degree-one generator
-by $E_\g-c_1 E_{e_1}-c_2E_{e_2}$ makes its differential zero. The
-regular pair then leaves the exterior algebra on these generators over
-$P$, with image under $\mu$ exactly $P\otimes_D\ex{\bullet}V$.
+and after reduction. Only the right copy is differentiated, before
+applying $\mu$. Thus $E_\g-c_1 E_{e_1}-c_2E_{e_2}$ has zero
+differential and maps to $E_\g-aE_{e_1}-b'E_{e_2}$ under $\mu$.
+These images form a basis of $P\otimes_D V$. Since the first pair
+is regular, the resulting homology is the exterior algebra over $P$
+on the remaining generators, with image $P\otimes_D\ex{\bullet}V$.
 
 Taking the direct limit gives the lemma. Naturality follows from the
 single chain map $\mu$ on the full complex and the split inclusion
@@ -169,10 +209,12 @@ $V\subset L$.
 \end{proof}
 
 \subsection{A descending-field estimate over a formal curve}\label{ss:9}
-We need to locate the possible positive Koszul homology on a punctured
-plane in characteristic $p$. The following descending-field argument
-is inspired by Kowalski \cite[Proposition 3.2]{Kowalski}. We include it
-to handle a finite extension of the residue field.
+To determine the kernel of the map from supported homology we
+must locate positive Koszul homology off the origin. At a curve on
+which no nontrivial group element equals $1$, we need a bound on
+the number of algebraic relations among the group elements.
+We adapt the descending sequence of fields in
+\cite[Proposition~3.2, proof]{Kowalski} to a finite residue field.
 
 \begin{lem}\label{lem:curve}
 Let $k=\F_p$, $K=k'((s))$ for $k'$ finite and let
@@ -182,9 +224,20 @@ powers, has rank at most two. Then
 $\trdeg_k k(h_1,\ldots,h_n)\ge n-1$.
 \end{lem}
 \begin{proof}
-Take $F=k(h_1,\ldots,h_n)$, $d=\trdeg_k F$ and $C=F\cap k'$.
-The $p$-saturation of the subgroup generated by the $h_i$ inside
-$F^\times$ consists of principal units. It is free of rank $n$.
+We first prove independence of logarithmic differentials over the
+constant field. We then construct common elements of their span
+over a decreasing sequence of subfields and compare dimensions.
+
+\head{Step 1. Saturation and differentials}
+Let $F=k(h_1,\ldots,h_n)$, $d=\trdeg_k F$ and $C=F\cap k'$.
+For any field $E$ over $k$, the differentials of a $p$-basis form
+a basis of $\Omega_{E/k}$ \cite[Tag \stag{07P2}]{Stacks}.
+In particular $\ker(\dd:E\to\Omega_{E/k})=E^p$, since each
+$u\notin E^p$ extends to a $p$-basis.
+Let $H=\langle h_1,\ldots,h_n\rangle$. Its $p$-saturation
+$\{z\in F^\times:z^{p^u}\in H\text{ for some }u\ge0\}$
+consists of principal units, by valuation and Frobenius on the residue
+field. It is free abelian of rank $n$.
 Indeed, on a normal projective model of $F$ the divisors of these
 elements are supported on the finite union of the supports of the
 $\operatorname{div}(h_i)$. The kernel of the divisor map consists of
@@ -194,21 +247,23 @@ $p$-power of it lies in the original group.
 
 Choose a basis $z_1,\ldots,z_n$ of the saturation. The forms
 $\dl z_i=\dd z_i/z_i$ in $\Omega_{F/k}$ are independent over $k$.
-Indeed a relation forces the corresponding monomial to lie in $F^p$
-because $\ker(\dd)=F^p$. Saturation then forces all exponents to
-vanish modulo $p$. More explicitly, for a monomial $z=\prod_i z_i^{a_i}$
-with $z=y^p$ in $F$, some $p^u$-th power of $z$ belongs to the
+A relation with coefficients in $\F_p$ would give a monomial
+$z=\prod_i z_i^{a_i}$ with $\dd z=0$, by lifting the coefficients
+to integers $a_i$. Thus $z=y^p$ in $F$. Some $p^u$-th power of
+$z$ belongs to the
 original group. The $p^{u+1}$-st power of $y$ then does too, so $y$
-has integral coordinates in the chosen basis.
+has integral coordinates in the chosen basis. Comparing exponents
+gives $p\mid a_i$ for all $i$.
 
-Here $C$ is the constant field of $F$ over $k$. Indeed every element
+\head{Step 2. Extension of the constants}
+The constant field of $F$ over $k$ is $C$. Indeed every element
 of $K$ algebraic over $k$ lies in $k'$, as follows by applying a
 suitable power of Frobenius to its Laurent expansion. The forms
 are also independent over $C$. For a partial derivative $\partial$
 from a $p$-basis of $F$ one has
-\[
-      \partial^{p-1}\big(\partial z/z\big)=-(\partial z/z)^p .
-\]
+\begin{equation}\label{eq:logdiff}
+       \partial^{p-1}\big(\partial z/z\big)=-(\partial z/z)^p .
+\end{equation}
 Write $z$ as a polynomial of degree below $p$ in that basis variable,
 over the field generated by $F^p$ and the other variables. Factor the
 polynomial over an algebraic closure and differentiate its logarithmic
@@ -216,35 +271,48 @@ derivative as a rational function before evaluation. Each term uses
 $(p-1)!=-1$ in $k$, and the evaluation has no pole since $z\ne0$.
 
 
-Evaluating a $C$-linear relation on each $\partial$ and applying this
-identity shows that taking $p$-th roots of the coefficients preserves
-the relation. A shortest relation normalized to have one coefficient $1$
+If $\sum_i c_i\dl z_i=0$ with $c_i\in C$, evaluation on each
+$\partial$ and \eqref{eq:logdiff} give $\sum_i c_i(\partial z_i/z_i)^p=0$.
+Since $C$ is perfect, $\sum_i c_i^{1/p}\dl z_i=0$.
+A shortest relation normalized to have one coefficient $1$
 would be fixed by this operation, by subtraction. Its coefficients
 would be in $k$, a contradiction.
 
-The kernel of the continuous map
+\head{Step 3. Forms over the descending fields}
+For $n\le2$ the result follows since a nonconstant principal unit
+is transcendental over $k$. Suppose $n\ge3$. The kernel of the continuous map
 \[
  \Z_p^n\longrightarrow 1+sk'[[s]],\qquad
        c\longmapsto\prod_i z_i^{c_i}
 \]
-has rank at least $n-2$ by the fixed $p$-power observation above. It
-is saturated because principal units have no $p$-torsion. Select $n-2$
-vectors in the kernel independent modulo $p$ (the cases $n\le2$ are
-immediate). For every $m\ge1$ truncate their coordinates modulo $p^m$.
+has rank at least $n-2$. Indeed a common $p$-power takes all $z_i$
+into the subgroup generated by the $h_i$, whose $D$-span has rank
+at most two. The kernel is saturated since the principal units have
+no $p$-torsion. Choose $n-2$ vectors in it independent modulo $p$.
+For every $m\ge1$ truncate their coordinates modulo $p^m$.
 The resulting monomials belong to
 \[
                      F_m=F\cap K^{p^m}.
 \]
-Indeed the omitted exponents are all divisible by $p^m$. The logarithmic
-differentials of these monomials in $\Omega_{F/k}$ are the same $n-2$
-forms for every $m$, and are independent over $C$ by the first part.
+Indeed the omitted exponents are all divisible by $p^m$.
+The logarithmic differentials of these monomials in $\Omega_{F/k}$
+are independent of $m$, since the exponents occur as scalars modulo $p$.
+The $n-2$ forms are independent over $C$ by independence of the
+coefficient vectors modulo $p$ and of the $\dl z_i$ over $C$.
 
-Because $F^{p^m}\subset F_m\subset F$, the field $F_m$ is finitely
-generated of transcendence degree $d$ over the perfect field $k$.
-Thus $\dim_{F_m}\Omega_{F_m/k}=d$ by the $p$-basis theorem
-\cite{Stacks}. The $F_m$-linear map to $\Omega_{F/k}$ has rank at most
-$d-1$. In fact, if $h_i\notin K^p$, then
-$h_i^{p^m}\in F_m\setminus F_m^p$ and its differential maps to zero.
+\head{Step 4. Dimension and descent}
+Since $F^{p^m}\subset F_m\subset F$, each $F_m$ is finitely
+generated of transcendence degree $d$. For a transcendence basis
+$\mathcal T$ of $F_m$ over $k$, Frobenius gives
+\[
+ [F_m:k(\mathcal T)]=[F_m^p:k(\mathcal T)^p],\qquad
+ [F_m:F_m^p]=[k(\mathcal T):k(\mathcal T)^p]=p^d .
+\]
+Thus a $p$-basis has $d$ elements, and
+$\dim_{F_m}\Omega_{F_m/k}=d$ by \cite[Tag \stag{07P2}]{Stacks}.
+The $F_m$-linear map to $\Omega_{F/k}$ has rank at most $d-1$.
+In fact, for $h_i\notin K^p$ we have
+$h_i^{p^m}\in F_m\setminus F_m^p$, and its nonzero differential maps to zero.
 
 To check the asserted nonmembership, a $p$th root of $h_i^{p^m}$
 would have to equal $h_i^{p^{m-1}}$ by injectivity of Frobenius,
@@ -257,11 +325,6 @@ no smaller support occurs. Any two of these normalized relations for
 large indices coincide by subtraction in the field for the smaller
 index. The common coefficients belong to $\bigcap_m F_m=C$, since the
 exponents of a Laurent series in all $K^{p^m}$ are divisible by
-every $p^m$. This is a contradiction. This proves the estimate.
+every $p^m$. This contradicts independence over $C$ and gives
+$d\ge n-1$.
 \end{proof}
-
-\head{Where it is used}
-The loss of one dimension in this argument bounds the height of
-the contraction of every curve on which no nontrivial group element
-becomes $1$. The remaining curves are accounted for by the lines
-$\ell$ of Section~\ref{ss:5}.

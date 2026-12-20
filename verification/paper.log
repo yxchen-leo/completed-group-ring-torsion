@@ -1,5 +1,31 @@
-Tectonic 0.17.0+20260731
-PASS tectonic GroupRingTorsion.pdf (177755 bytes)
+PASS tectonic GroupRingTorsion.pdf (202969 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-Inspected rendered pages: 18
-PDF SHA-256: 7a9df7dcf599ae32b397172b32cf093b36b50fc1de0a4fb517b6d4edc1106735
+PASS tectonic GroupRingTorsion.pdf (202969 bytes)
+No missing characters, overfull boxes or unresolved references in final log.
+PASS rebuilt the manuscript from a fresh ZIP extraction
+ZIP GroupRingTorsion-arXiv.zip 40 files SHA256 7704952a958ec45a75c4646f8815355829fdfaef3cb3b2b97b3c1373ba431b75
+
+Layout check using Poppler
+US Letter, 21 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  28.75  28.40  48.15  25.40
+02  28.58  28.40  27.69  36.16
+03  28.75  28.40  27.69  43.92
+04  28.58  28.40  27.69  34.75
+05  28.58  28.40  27.69  49.57
+06  28.58  28.40  27.69  34.40
+07  28.58  28.40  27.69  35.63
+08  28.75  28.40  27.69  38.45
+09  28.58  28.40  27.69  46.74
+10  28.58  28.40  27.69  34.04
+11  28.75  28.40  27.69  43.04
+12  28.75  28.40  27.69  40.75
+13  28.58  28.40  27.69  40.57
+14  28.58  28.40  27.69  37.39
+15  28.58  28.40  27.69  39.33
+16  28.58  28.40  27.69  42.33
+17  28.58  28.75  27.69  49.57
+18  28.58  28.40  27.69  37.75
+19  28.58  28.40  27.69  32.63
+20  28.58  28.40  27.69  33.87
+21  29.10  29.10  27.69  190.15
+All page margins passed, including the running heads and page numbers.

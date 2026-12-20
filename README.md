@@ -1,10 +1,10 @@
 # Torsion in algebraic tensor products of completed group rings
 
-**Chen Yanxi** · Research paper and companion software · Repository v1.0.1 · 18 pages · 18 December 2026
+**Chen Yanxi** · Research paper and companion software · Version 1.1.0 · 21 pages · 20 December 2026
 
 [Read the paper](output/pdf/GroupRingTorsion.pdf) · [TeX source](paper/main.tex) · [Lean statements](lean/Challenge.lean) · [Proofs](lean/Solution.lean) · [Releases](https://github.com/yxchen-leo/completed-group-ring-torsion/releases) · [BibTeX](citation.bib)
 
-Andrei Jaikin [asked](https://mathoverflow.net/questions/300445) whether the following algebraic tensor product is always torsion-free as an additive group. Here $p$ is prime, $G$ is a pro-p group and $\Gamma$ is a finitely generated dense subgroup of $G$.
+Andrei Jaikin [asked](https://mathoverflow.net/questions/300445) whether the following algebraic tensor product is always torsion-free as an additive group. Here $p$ is prime, $G$ is a pro-$p$ group and $\Gamma$ is a finitely generated dense subgroup of $G$.
 
 $$
  \mathbb Z_p[[G]]\otimes_{\mathbb Z_p[\Gamma]}\mathbb Z_p[[G]].
@@ -14,13 +14,13 @@ $$
 
 Theorem 3.1 computes all the torsion in the plane by an exterior-square quotient. In particular, rank six is minimal in the plane. If the ambient group may vary, two generators suffice. For each prime the construction in Theorem 6.1 uses one torsion-free virtually abelian ambient group for all orders, varying the dense subgroup.
 
-## What has been checked
+## Which statement is formalized?
 
-**Lean 4.33.1** covers the negative answer in Section 1 for $p=2$ and the independent family at order two in Section 7.
+The [Left to Solve question](https://github.com/lefttosolve2/open-math-agents/blob/712f7b324d705448e383d299ee7af41ca10daa93/statements/mo-300445.lean) asks whether the balancing submodule is saturated under multiplication by each positive integer. The [original problem](https://mathoverflow.net/questions/300445) asks about additive torsion in the algebraic tensor. The [equivalence](lean/Solution.lean#L84) holds for nonabelian groups as well. The [submitted negation](https://github.com/lefttosolve2/open-math-agents/pull/307328) was merged on 19 December 2026.
 
-The Lean result refutes the original universal claim and proves independence modulo two in one construction. It does not formalize the full all-prime theorem, the exterior-square classification, minimal rank or the two-generator theorem.
+The Lean 4.35.0 development gives a dense free abelian subgroup of rank six in the 2-adic plane. Its [countable direct sum](lean/Solution.lean#L75) of cyclic groups of order two still embeds after reduction modulo two. For general orders the [grid argument](lean/IntegralGrid.lean#L62) requires the shift, annihilation and corner hypotheses. The remaining prime powers, the classification and the two-generator construction are proved in the paper.
 
-See the [theorem map](docs/theorem-map.md) for all 4 audited declarations, the [proof outline](docs/proof-outline.md) for the paper argument and the [verification record](verification/README.md) for the tests and their limits.
+[Theorem map](docs/theorem-map.md) · [Proof outline](docs/proof-outline.md) · [Module guide](lean/README.md) · [Verification record](verification/README.md)
 
 ## Reproduce the checks
 
@@ -30,7 +30,7 @@ From a checkout with Python 3.10 or later, run
 python -B scripts/verify_all.py --quick
 ```
 
-This verifies the recorded digests, source inventory, finite computations and TeX archive. For the Lean rebuild, fresh kernel replay and PDF build, follow [the full instructions](docs/reproducibility.md). The automated GitHub workflow runs the quick checks only.
+The quick check verifies the file inventory, repeats the finite computations and recreates the ancillary ZIP. The [full instructions](docs/reproducibility.md) cover the paper build, 16 statement comparisons, 197 axiom reports and replay of the proof dependencies. The [workflow](.github/workflows/verify.yml) runs separate paper and Lean jobs.
 
 ## Attribution and citation
 
