@@ -176,7 +176,25 @@ $H_0(K)$.
 A pro-$p$ group with a dense cyclic subgroup is a continuous
 quotient of $D$, hence finite or isomorphic to $D$.
 Proposition~\ref{prop:cyclic} therefore settles the one-generator
-case. If instead $G$ has an open subgroup $H\simeq D^2$, we can
+case. Here is a direct proof for that case which avoids the localized
+Koszul calculation. Let $g$ generate the dense subgroup and assume
+that $G$ is infinite. The closure of the pairs $(g^n,n)$, $n\in\Z$,
+in $G\times D$ projects onto both factors by compactness. Its
+projection to $D$ is injective. Indeed, in each finite quotient of
+$G$ the image of $g^n$ is determined by $n$ modulo some $p^k$.
+If the kernel of the other projection contains $(1,z)$ with $z\ne0$,
+it contains $\{1\}\times Dz$ by density, and therefore $(1,p^k)$
+for some $k$. This gives $g^{p^k}=1$, a contradiction.
+
+Thus the coordinates may be chosen with $g$ corresponding to $1\in D$.
+The pair $(D,\Z)$ is a retract of $(D^2,\Z^2)$ by the first axis
+and the first projection. The induced maps on completed rings respect
+balancing, so the same retraction holds for the algebraic tensors.
+The tensor for the plane with just its two integral axes is
+$A\otimes_{D[x,y]}A$, which is $D$-flat. This proves the assertion
+for one generator.
+
+If instead $G$ has an open subgroup $H\simeq D^2$, we can
 compute the torsion of $M(G,\G)$ from $H$ and $\G\cap H$
 by Lemma~\ref{lem:open} and Theorem~\ref{th:formula}, even for
 nonabelian $G$.

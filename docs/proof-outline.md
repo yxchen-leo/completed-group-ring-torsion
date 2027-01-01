@@ -19,11 +19,15 @@ A Koszul complex presents the balancing relations. Sections 3 and 4 compute the 
 
 ## 3. Two different minima
 
-Two distinct lines contributing nonzero exterior squares require at least three independent subgroup elements on each. With at most one contributing line the quotient is torsion-free. Section 5 gives the rank-six examples. Section 6 uses an open subgroup and a cyclotomic action to change the ambient group. Its two-generator construction only needs the direct example and Lemma 5.2.
+Two distinct lines contributing nonzero exterior squares require at least three independent subgroup elements on each. With at most one contributing line the quotient is torsion-free. Section 5 gives the rank-six examples. Section 6 uses an open subgroup and a cyclotomic action to change the ambient group. The [construction](../lean/FixedEnvelope.lean) starts from the direct example. It uses the [coset formulas](../lean/OpenSubgroups.lean) and a transfer bound uniform in the desired exponent.
+
+To exclude one generator in an infinite group, close the graph of the integer powers in the product with the $p$-adic integers. [Both projections are isomorphisms](../lean/CyclicCoordinates.lean) taking the chosen generator to the coordinate $1$. The line with this cyclic subgroup is a retract of the plane with its two integral axes. The latter tensor is torsion-free by flatness over polynomials. This [lower bound](../lean/CyclicTensor.lean) does not require the general statement for all dense subgroups in dimension one.
 
 ## 4. Read the formal result
 
-At $p=2$ the counterexample is checked directly in the inverse-limit model. The direct sum embeds in the tensor over the subgroup ring, and its image stays independent after reduction modulo two. The [conditional argument](../lean/IntegralGrid.lean) separates the integral identities from the order assumption on the corner. Section 7 gives a line-by-line entry guide to the earlier proof.
+The [finite-witness argument](../lean/FiniteRelations.lean) descends a tensor equality to finitely many relations. Over a countable base, the bad choices belong to a countable union of countable sets. Applying the [selection argument](../lean/PrimeChoice.lean) simultaneously for all exponents fixes four parameters for each prime. The scaling changes with the exponent.
+
+The [corner test](../lean/PrimeCorner.lean) detects every nonzero scalar modulo $p^e$. Testing only units would leave smaller orders possible. The [integral grid](../lean/PrimeGrid.lean) and [passage to the subgroup tensor](../lean/PrimeFamily.lean) then prove Theorem 1.1, including independence after reduction. The proof is independent of the later classification. For Sections 3–6, the [scope table](theorem-map.md#arguments-in-the-paper-and-finite-checks) records which geometric inputs remain in the written argument.
 
 ## Numerical and finite checks
 

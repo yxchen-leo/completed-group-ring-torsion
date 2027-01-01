@@ -1,4 +1,4 @@
-# Reproducing version 1.1.0
+# Reproducing version 1.2.0
 
 Use a clean checkout. Run the commands in the repository root except for the indicated Lake steps. The scripts require Python 3.10 or later and its standard library. Use `python3` where appropriate.
 
@@ -22,9 +22,9 @@ cd ..
 python -B scripts/check_lean.py
 ```
 
-The last command starts with a new temporary build directory. For prebuilt dependencies, omit the Lake commands and pass `--mathlib PATH` pointing to the pinned Mathlib checkout, with the other checkouts in its `.lake/packages`. Use `--temp-dir PATH` to choose an existing writable parent for the temporary build and exports.
+The last command starts with a new temporary build directory. For prebuilt dependencies, omit the Lake commands and pass `--mathlib PATH` pointing to the pinned Mathlib checkout, with the other checkouts in its `.lake/packages`. The default runs one Lean process at a time. Pass `--jobs 4` to build independent modules concurrently when memory permits. Use `--temp-dir PATH` to choose an existing writable parent for the temporary build and exports.
 
-The script checks the nine dependency revisions and verifies the [module list](../lean/audit.json). It rebuilds the 11 modules and reads the axiom reports for 197 declarations. The [comparison](../scripts/CheckTypes.lean) uses Lean's Lake.Check libraries on two separate exports. Only the 16 theorem proofs may differ in the selected statements and their defining data. The only permitted axioms are `propext`, `Quot.sound` and `Classical.choice`. The solution is replayed with `leanchecker --from-export` in an empty environment.
+The script checks the nine dependency revisions and verifies the [module list](../lean/audit.json). It rebuilds the 66 modules and reads the axiom reports for 1,023 declarations. The [comparison](../scripts/CheckTypes.lean) uses Lean's Lake.Check libraries on two separate exports. Only the 75 theorem proofs may differ in the selected statements and their defining data. The only permitted axioms are `propext`, `Quot.sound` and `Classical.choice`. The solution is replayed with `leanchecker --from-export` in an empty environment.
 
 On Linux with working unprivileged user namespaces and bubblewrap, append `--lake-comparator` to run the Lake command as an additional check. See the [workflow](../.github/workflows/verify.yml) for the exact invocation and the fallback when user namespaces are unavailable.
 

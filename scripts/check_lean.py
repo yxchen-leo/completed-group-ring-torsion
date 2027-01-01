@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -86,7 +87,7 @@ def environment(work: Path, mathlib: Path | None) -> tuple[dict, dict]:
 def inspect(audit: dict, config: dict, files: dict) -> list[str]:
     targets = config["theorem_names"]
     names = [*targets, *audit["additional_theorems"]]
-    need(len(targets) == 16 and len(names) == 197 and len(set(names)) == len(names)
+    need(len(targets) == 75 and len(names) == 1023 and len(set(names)) == len(names)
          and all(re.fullmatch(r"[A-Za-z0-9_.]+", n) for n in names),
          "Invalid or incomplete list of theorems")
     need(config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution"
@@ -100,11 +101,15 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
         rel = name.replace(".", "/") + ".lean"
         need(name not in done and rel in files, f"Bad module {name}")
         text = (PACKAGE / rel).read_text("utf-8")
+        need(text.startswith("module\n") and len(text.splitlines()) <= 10000,
+             f"Module header or length violation in {name}")
         imports = re.findall(r"(?m)^(?:public )?import (.+)$", text)
         need(imports == row["imports"] and "Challenge" not in imports
              and all(dep in done or dep.startswith("Mathlib.") for dep in imports),
              f"Unexpected imports in {name}")
         if name == "Challenge":
+            need(len(text.splitlines()) <= 1000 and len(text.encode("utf-8")) <= 102400,
+                 "Challenge exceeds the standalone submission limit")
             need(imports and all(m == "Mathlib" or m.startswith("Mathlib.") for m in imports)\
                  and len(re.findall(r"(?m)^\s*sorry\s*$", text)) == len(targets),
                  "Challenge must contain exactly the listed independent proof obligations")
@@ -121,13 +126,12 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
     return names
 
 
-def compile_modules(audit: dict, work: Path, lean: Path, env: dict) -> None:
-    for row in audit["modules"]:
+def compile_modules(audit: dict, work: Path, lean: Path, env: dict, jobs: int) -> None:
+    def build(row: dict) -> None:
         module = row["module"]
         rel = Path(*module.split("."))
         obj = (work / rel).with_suffix(".olean")
         obj.parent.mkdir(parents=True, exist_ok=True)
-        print("BUILD", module, flush=True)
         result = subprocess.run([lean, "-j1", "-DElab.async=false", "-o", obj,
                                  rel.with_suffix(".lean")], cwd=PACKAGE, env=env,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -137,12 +141,30 @@ def compile_modules(audit: dict, work: Path, lean: Path, env: dict) -> None:
         if module == "Challenge":
             need(len(warnings) == len(load("comparator.json")["theorem_names"]) and all("declaration uses " in line and "sorry" in line
                                            for line in warnings), result.stdout)
-            print("Challenge contains intentional placeholders outside the proof graph.")
         else:
             need(not warnings, result.stdout)
 
+    # Submit each module only once its imports have been scheduled. Dependencies
+    # refer to earlier entries by inspect(), so workers cannot wait in a cycle.
+    def after_imports(row: dict, predecessors: list) -> None:
+        for task in predecessors:
+            task.result()
+        build(row)
+
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        pending = {}
+        for row in audit["modules"]:
+            deps = [pending[m] for m in row["imports"] if m in pending]
+            pending[row["module"]] = pool.submit(after_imports, row, deps)
+        for module, task in pending.items():
+            task.result()
+            print("BUILD", module, flush=True)
+            if module == "Challenge":
+                print("Challenge contains intentional placeholders outside the proof graph.")
+
 
 def arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--jobs", type=int, default=1, help="Maximum parallel Lean builds (default 1)")
     parser.add_argument("--mathlib", type=Path, help="An already cached, pinned Mathlib checkout")
     parser.add_argument("--temp-dir", "--tmp", type=Path, help="Parent for isolated build and export files")
     parser.add_argument("--lake-comparator", action="store_true",
@@ -157,7 +179,8 @@ def verify(opts: argparse.Namespace) -> None:
     with tempfile.TemporaryDirectory(prefix="lean-proof-", dir=opts.temp_dir) as tmp:
         work = Path(tmp).resolve()
         tools, env = environment(work, opts.mathlib.resolve() if opts.mathlib else None)
-        compile_modules(audit, work, tools["lean"], env)
+        need(opts.jobs >= 1, "--jobs must be positive")
+        compile_modules(audit, work, tools["lean"], env, opts.jobs)
         check_axioms.check(names, tools["lean"], work, env)
         check_comparator.verify(PACKAGE, work, env, tools, audit["additional_theorems"],
                                 opts.lake_comparator)

@@ -104,4 +104,143 @@ theorem actual_torsion :
   simpa only [Finset.sum_singleton, smul_zero] using
     (nsmul_eq_zero_iff_right (by decide : (2 : ℕ) ≠ 0)).mp (hz (0, 0))
 
+set_option synthInstance.maxSize 768 in
+set_option synthInstance.maxHeartbeats 90000 in
+/-- Theorem 1.1 with independence even after taking the quotient modulo p^e. -/
+theorem arbitrary_order (p : ℕ) [Fact p.Prime] (e : ℕ) (he : 0 < e) :
+    let G := Multiplicative (PadicInt p × PadicInt p)
+    IsMulTorsionFree G ∧
+    (∀ U : OpenNormalSubgroup G, IsPGroup p (G ⧸ U.toSubgroup)) ∧
+    ∃ Γ : Subgroup G, Group.FG Γ ∧ Dense (Γ : Set G) ∧
+      Nonempty (Multiplicative (Fin 6 → ℤ) ≃* Γ) ∧
+      ∃ f : (ℕ →₀ ZMod (p^e)) →+
+          (Completed (PadicInt p) G ⊗[MonoidAlgebra (PadicInt p) Γ] Completed (PadicInt p) G),
+        Function.Injective f ∧ ∀ u, u ≠ 0 → ∀ w, f u ≠ (p^e) • w :=
+  AllOrders.arbitrary_order p e he
+
+/-- Lemma 2.1 over any countable commutative base. -/
+theorem countable_avoidance (R A ι : Type) [CommRing R] [Countable R]
+    [CommRing A] [Algebra R A] [IsNoetherianRing A]
+    (f : ι → A) (hf : ∀ i j, i ≠ j → IsUnit (f i - f j)) :
+    {i | ¬ IsRegular (f i ⊗ₜ[R] (1 : A) - (1 : A) ⊗ₜ[R] f i)}.Countable :=
+  AllOrders.countable_avoidance R f hf
+
+/-- Name this projected instance explicitly so the two independent modules
+export the same class argument in the balanced quotient. -/
+local instance (priority := 2000) subalgebraAdd (R A : Type) [CommRing R] [Ring A]
+    [Algebra R A] : AddSubmonoidClass (Subalgebra R A) A :=
+  Subalgebra.instSubsemiringClass.toAddSubmonoidClass
+
+/-- The algebraic presentation, with no completion on the tensor. -/
+abbrev BalancedTensor (R : Type) [CommRing R] {G : Type} [Group G] [TopologicalSpace G]
+    (Γ : Subgroup G) := Modulo (R := R) (M := Completed R G ⊗[R] Completed R G) (balancedRelations R Γ)
+
+set_option synthInstance.maxSize 768
+set_option synthInstance.maxHeartbeats 90000
+
+/-- Section 5.2. The product has the first tensor as a direct summand. -/
+theorem product_summand (R : Type) [CommRing R] {G H : Type}
+    [Group G] [TopologicalSpace G] [Group H] [TopologicalSpace H]
+    (Γ : Subgroup G) (Δ : Subgroup H) :
+    ∃ (i : BalancedTensor R Γ →ₗ[R] BalancedTensor R (Γ.prod Δ))
+      (π : BalancedTensor R (Γ.prod Δ) →ₗ[R] BalancedTensor R Γ), Function.LeftInverse π i :=
+  CompletedMaps.product_summand Γ R Δ
+
+/-- Lemma 5.2. No normality assumption on the open subgroup. -/
+theorem open_formula (R : Type) [CommRing R] {G : Type} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] [CompactSpace G] (Γ U : Subgroup G)
+    (hd : Dense (Γ : Set G)) (ho : IsOpen (U : Set G)) :
+    Nonempty (BalancedTensor R Γ ≃ₗ[R] ((G ⧸ U) → BalancedTensor R (Γ.comap U.subtype))) :=
+  CompletedMaps.open_formula U ho Γ R hd
+
+/-- Both coset indices occur when the balancing subgroup lies inside U. -/
+theorem inside_formula (R : Type) [CommRing R] {G : Type} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] [CompactSpace G] (U : Subgroup G) (ho : IsOpen (U : Set G))
+    (Λ : Subgroup U) :
+    Nonempty (BalancedTensor R (Λ.map U.subtype) ≃ₗ[R] ((G ⧸ U) × (G ⧸ U) → BalancedTensor R Λ)) :=
+  CompletedMaps.inside_formula U ho Λ R
+
+/-- Finite case of Proposition 5.3. -/
+theorem finite_torsion_free (R : Type) [CommRing R] [IsAddTorsionFree R]
+    {G : Type} [Group G] [TopologicalSpace G] [Finite G] [T1Space G]
+    (Γ : Subgroup G) (hd : Dense (Γ : Set G)) : IsAddTorsionFree (BalancedTensor R Γ) :=
+  CompletedMaps.finite_torsion_free Γ hd R
+
+/-- Uniform loss bound and preservation of the countable direct sum. -/
+theorem survive_subgroup (R : Type) [CommRing R] {G : Type} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] [CompactSpace G] (Δ : Subgroup G) (Λ : Subgroup Δ)
+    [Λ.FiniteIndex] (hd : Dense (Δ : Set G)) (p : ℕ) [Fact p.Prime] (a C : ℕ)
+    (ha : 0 < a) (hl : Λ.index ∣ p^C)
+    (h : ∃ f : (ℕ →₀ ZMod (p^(a+C))) →+ BalancedTensor R Δ, Function.Injective f) :
+    ∃ f : (ℕ →₀ ZMod (p^a)) →+
+        BalancedTensor R ((Λ.map Δ.subtype).subgroupOf (Λ.map Δ.subtype).topologicalClosure),
+      Function.Injective f :=
+  Survival.survive_subgroup (R := R) Δ Λ hd ha hl h
+
+/-- The integral completed group algebra of the plane, including the characters
+on both axes and coefficientwise continuity. -/
+theorem plane_power_series (p : ℕ) [Fact p.Prime] :
+    let G := Multiplicative (PadicInt p × PadicInt p)
+    ∃ F : Completed (PadicInt p) G ≃ₐ[PadicInt p] MvPowerSeries Bool (PadicInt p),
+      F (groupElement (PadicInt p) (Multiplicative.ofAdd ((1 : PadicInt p),(0 : PadicInt p)))) =
+        1 + MvPowerSeries.X false ∧
+      F (groupElement (PadicInt p) (Multiplicative.ofAdd ((0 : PadicInt p),(1 : PadicInt p)))) =
+        1 + MvPowerSeries.X true ∧
+      ∀ d, Continuous (fun g : G => MvPowerSeries.coeff d (F (groupElement (PadicInt p) g))) :=
+  PlaneAlgebra.formal_statement p
+
+/-- Includes both coefficient rings and finite sets of variables. -/
+theorem flat_series (B σ : Type) [CommRing B] [Finite σ] [IsNoetherianRing B] :
+    Module.Flat (MvPolynomial σ B) (MvPowerSeries σ B) :=
+  PlaneAlgebra.flat_series B σ
+
+theorem flat_polynomial_tensor (B σ : Type) [CommRing B] [Finite σ] [IsNoetherianRing B] :
+    Module.Flat (MvPowerSeries σ B) (MvPowerSeries σ B ⊗[MvPolynomial σ B] MvPowerSeries σ B) :=
+  PlaneAlgebra.flat_both B σ
+
+theorem polynomial_tensor_torsion_free (B σ : Type) [CommRing B] [Finite σ]
+    [IsNoetherianRing B] [IsAddTorsionFree B] :
+    IsAddTorsionFree (MvPowerSeries σ B ⊗[MvPolynomial σ B] MvPowerSeries σ B) :=
+  PlaneAlgebra.both_torsion_free B σ
+
+/-- Theorem 6.1. The ambient group, including its topology, precedes the
+quantifier on the exponent. The tensors use only the algebraic relations. -/
+theorem fixed_two (p : ℕ) [Fact p.Prime] :
+    ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),
+      IsTopologicalGroup G ∧ CompactSpace G ∧ T2Space G ∧ TotallyDisconnectedSpace G ∧
+      (∀ U : OpenNormalSubgroup G, IsPGroup p (G ⧸ U.toSubgroup)) ∧
+      IsMulTorsionFree G ∧
+      (∃ K : Subgroup G, IsOpen (K : Set G) ∧ K.FiniteIndex ∧ ∀ x y : K, x*y = y*x) ∧
+      ∀ a : ℕ, 0 < a → ∃ Γ : Subgroup G, (∃ x y : G, Γ = Subgroup.closure {x,y}) ∧
+        Dense (Γ : Set G) ∧ ∃ f : (ℕ →₀ ZMod (p^a)) →+ BalancedTensor (PadicInt p) Γ, Function.Injective f :=
+  TwoGenerators.fixed_two p
+
+theorem generator_coordinates {G : Type} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]
+    (p : ℕ) [Fact p.Prime]
+    (hpro : ∀ U : OpenNormalSubgroup G, IsPGroup p (G ⧸ U.toSubgroup))
+    (g : G) (hd : Dense (Subgroup.zpowers g : Set G)) (hg : ¬ IsOfFinOrder g) :
+    ∃ f : G ≃* Multiplicative (PadicInt p), Continuous f ∧ Continuous f.symm ∧
+      f g = Multiplicative.ofAdd 1 :=
+  CyclicAmbient.coordinates g hpro hd hg
+
+theorem one_generator {G : Type} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]
+    (p : ℕ) [Fact p.Prime]
+    (hpro : ∀ U : OpenNormalSubgroup G, IsPGroup p (G ⧸ U.toSubgroup))
+    (g : G) (hd : Dense (Subgroup.zpowers g : Set G)) :
+    IsAddTorsionFree (BalancedTensor (PadicInt p) (Subgroup.zpowers g)) :=
+  CyclicAmbient.one_generator p hpro g hd
+
+theorem minimum_two (p : ℕ) [Fact p.Prime] :
+    ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),
+      IsTopologicalGroup G ∧ CompactSpace G ∧ T2Space G ∧ TotallyDisconnectedSpace G ∧
+      (∀ U : OpenNormalSubgroup G, IsPGroup p (G ⧸ U.toSubgroup)) ∧
+      IsMulTorsionFree G ∧
+      (∃ K : Subgroup G, IsOpen (K : Set G) ∧ K.FiniteIndex ∧ ∀ x y : K, x*y = y*x) ∧
+      ∀ a : ℕ, 0 < a → ∃ Γ : Subgroup G, (∃ x y : G, Γ = Subgroup.closure {x,y}) ∧
+        (∀ g : G, Γ ≠ Subgroup.zpowers g) ∧ Dense (Γ : Set G) ∧
+        ∃ f : (ℕ →₀ ZMod (p^a)) →+ BalancedTensor (PadicInt p) Γ, Function.Injective f :=
+  CyclicAmbient.minimum_two p
+
 end GroupRingTorsionClaim

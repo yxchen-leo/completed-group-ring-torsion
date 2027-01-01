@@ -60,23 +60,72 @@ transports the tensor equality with the same left coefficients.
 This gives the comparison used to bound exceptional sets, in place
 of the filtered colimit in Lemma~\ref{lem:avoid}.
 
-\head{Further formal results}
-The companion development proves the kernel identity and the universal
-property for balanced biadditive maps, and compares the two universal
-questions in Lean. For the abelian plane it also constructs the
-counterexample in Mathlib's tensor product over the subgroup ring.
-For $p=2$ and $e=1$ it gives a dense subgroup isomorphic to $\Z^6$
-and an embedding of the direct sum in Theorem~\ref{th:exist} which
-remains injective after reduction modulo two.
+\head{The prime-power family}
+The companion proof establishes Theorem~\ref{th:exist} in full,
+including injectivity after reduction. The theorem
+\texttt{PrimeGrid.uniform} chooses four parameters for each $p$,
+before quantifying over $e$. Its subgroup varies with $m=p^e$ through
+the two horizontal generators $u_i$. The sign convention for the
+vertical parameters is the one in the submitted proof. The target is
+the ordinary tensor product over the subgroup ring.
 
-For arbitrary $m>1$, the module \texttt{IntegralGrid} proves the
-binomial remainder identity, \eqref{eq:cross}, \eqref{eq:edge}
-and the annihilation and independence deductions of
-Section~\ref{ss:2}. The last deduction assumes the power relations
-and exact order of the corner modulo $m$. The parameter choices and
-order test for general $p^e$, the classification in
-Theorem~\ref{th:formula} and the construction in Theorem~\ref{th:two}
-are proved in the text.
+Here are three points in the verification. First, for the general
+avoidance lemma, \texttt{FiniteRelations} implements the finite proof
+in Section~\ref{ss:4}. For power series over $D_m$ the construction
+uses a second argument. It records all simultaneous values of linear
+functionals on the right factors. A coefficient of the new list is
+one such functional value on the old list. Choosing a functional
+for each coefficient gives a linear map to the series ring. This
+works over $D_m$ even when $e>1$.
+
+Second, the integral construction takes jets of characters in the
+completed group ring at each finite order. Their existence follows
+by compactness and approximation by integer powers. The remainders
+in $(1+z)^m-1=mz+z^2g$ are chosen before passing to a quotient.
+Thus the annihilation calculation takes place integrally. The
+finite quotient characters give a homomorphism to the two-variable
+series ring over $D_m$. A difference of distinct characters divides
+a power of the corresponding coordinate by reduction modulo $p$
+and lifting across the nilpotent ideal $(p)$.
+
+Third, for each pair $i,j\ge0$, the proof tests every multiple
+$c x^i y^j T_{i+1,j+1}$ with $0<c<m$. This includes nonunits.
+One balanced map detects all these multiples. To test a relation
+whose value is $m$ times an arbitrary tensor, lift that tensor along
+the surjective comparison map. The test map kills the balanced kernel
+and the multiple by $m$. A term of maximal $i+j$ now gives the
+contradiction from a single nonzero coefficient. The argument requires
+no cancellation of $m$ in the tensor product.
+
+\head{Scope of the later sections}
+The formal proof of the family gives a subgroup of the torsion.
+Identifying all torsion requires additional work.
+The companion proves the descending-field step for a fixed finite
+system, the regular-pair calculation, a lifting argument for the
+support diagram, and integral recovery from the boundary and
+cycle-lifting data in \texttt{PlaneLines.Data}. It proves the
+rank obstruction from the rational spans and integral splittings,
+and computes the elementary divisors of the disjoint blocks of
+Section~\ref{ss:18}. The construction of the supported complexes,
+the curve estimate in full, the calculation of the local homology
+and the identification of these data for every dense subgroup
+remain arguments in the text.
+
+The comparison with power series, polynomial balancing, flatness
+and reduction are also checked. For Section~\ref{ss:19} the formal
+proof constructs the coset coordinates for the completed rings
+and proves both decompositions. It treats the finite case and the
+dense cyclic case of Proposition~\ref{prop:cyclic}. The latter uses
+the direct retraction above. For an arbitrary finitely generated
+dense subgroup of an open copy of $D$, the localized exactness
+argument remains in the text.
+
+For Theorem~\ref{th:two}, the formal proof constructs the ambient
+group and verifies the transfer and index bounds.
+The theorem \texttt{CyclicAmbient.minimum\_two} puts the group
+before the exponent and rules out a cyclic generating set for
+each of the resulting dense subgroups. This proof and the direct
+one-generator exclusion do not use the plane classification.
 
 \head{Finite checks}
 The companion calculations test every nonzero coefficient array on

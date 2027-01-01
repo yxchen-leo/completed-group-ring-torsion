@@ -1,17 +1,19 @@
 # yaml-language-server: $schema=https://citation-file-format.github.io/1.2.0/schema.json
 cff-version: 1.2.0
-message: Cite the manuscript for the mathematics. Cite this software version for the formal proofs and
-  computations. See NOTICE for license scope and attribution.
+message: Cite the manuscript for the mathematics. Cite this software version for the formal proofs and computations.
+  See NOTICE for license scope and attribution.
 title: Torsion in algebraic tensor products of completed group rings (Lean proofs and replication materials)
 type: software
 authors:
 - family-names: Chen
   given-names: Yanxi
-version: 1.1.0
-date-released: '2026-12-20'
-abstract: The algebraic tensor square of a completed group ring over a dense subgroup ring can have additive
-  torsion. We determine the torsion in the p-adic plane and give examples of all prescribed prime-power
-  orders. Lean proves the negative answer and a rank-six example at two.
+version: 1.2.0
+date-released: '2027-01-01'
+abstract: For every prime p and e ≥ 1, there is a dense rank-six subgroup of the p-adic plane for which
+  the algebraic tensor square of the completed plane ring over the subgroup ring contains a countable direct
+  sum of cyclic groups of order p^e. The sum remains embedded modulo p^e. For each p one fixed torsion-free
+  virtually abelian pro-p group realizes all these orders with two abstract generators. One generator never
+  suffices. We also verify open-subgroup decompositions and conditional steps in the plane classification.
 keywords:
 - completed group rings
 - algebraic tensor products
@@ -26,6 +28,6 @@ preferred-citation:
   authors:
   - family-names: Chen
     given-names: Yanxi
-  year: 2026
-  notes: Manuscript revised 20 December 2026, version 1.1.0. All rights reserved.
-  url: https://github.com/yxchen-leo/completed-group-ring-torsion/blob/v1.1.0/output/pdf/GroupRingTorsion.pdf
+  year: 2027
+  notes: Manuscript revised 1 January 2027, version 1.2.0. All rights reserved.
+  url: https://github.com/yxchen-leo/completed-group-ring-torsion/blob/v1.2.0/output/pdf/GroupRingTorsion.pdf

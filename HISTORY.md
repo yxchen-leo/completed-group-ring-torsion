@@ -1,5 +1,13 @@
 # Version history
 
+## Repository release v1.2.0 · 1 January 2027
+
+The [paper](output/pdf/GroupRingTorsion.pdf) and [Lean proof](lean/PrimeFamily.lean#L132) describe a common parameter choice for all positive exponents at a fixed prime. The dense rank-six subgroup varies with the scaling. The countable direct sum embeds in the original algebraic tensor and survives reduction.
+
+Fifty-five new Lean modules include finite witnesses, countable avoidance, the prime-power grid, recovery from supported boundary data, exterior squares, localization, elementary factors and transfer. They also cover the power series isomorphism, both open-subgroup formulas, a single torsion-free virtually abelian group for each prime and the exclusion of one generator. The proof of the exact [two-generator minimum](lean/MinimumGenerators.lean) uses a direct retraction independent of the plane classification. The [theorem map](docs/theorem-map.md) lists the hypotheses of the later deductions and the remaining written arguments.
+
+The [verification record](verification/README.md) covers 75 independent statement comparisons (the original 16 and 59 additions), 1,023 axiom reports, kernel replay, the finite tests and both manuscript source archives.
+
 ## Repository release v1.1.0 · 20 December 2026
 
 The [paper](output/pdf/GroupRingTorsion.pdf) clarifies the order test, the maps on homology with support, the choice of parameters for different orders and the integral factor in the two-generator construction. The computation now traces the signed commutator to the scaled vectors in every basis position.

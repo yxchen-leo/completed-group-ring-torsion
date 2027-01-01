@@ -4,7 +4,7 @@
   pdfsubject={Commutative algebra and profinite groups},pdfkeywords={completed group rings, algebraic tensor products, torsion, pro-p groups}}
 \title[Torsion in completed group rings]{Torsion in algebraic tensor products\\ of completed group rings}
 \author{Chen Yanxi}
-\date{December 20, 2026\quad Version 1.1.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\date{January 1, 2027\quad Version 1.2.0\qquad\textcopyright\ 2026--2027 Chen Yanxi. All rights reserved}
 \subjclass[2020]{Primary 16S34. Secondary 13D45, 20E18}
 \keywords{completed group rings, algebraic tensor products, torsion, pro-p groups}
 \begin{document}
@@ -18,9 +18,10 @@ The least possible rank giving nonzero torsion is six. For each $e\ge1$
 we give a rank-six example whose entire torsion subgroup is a countably
 infinite direct sum of cyclic groups of order $p^e$. When the ambient
 group may vary, two generators suffice even among torsion-free virtually
-abelian pro-$p$ groups. We also give a Lean proof of the negative answer
-and of the existence of a countably infinite independent family of
-classes of order two.
+abelian pro-$p$ groups. For every prime and every positive exponent,
+Lean verifies the existence of a rank-six example containing such a
+direct sum, with independence preserved modulo $p^e$. It also verifies
+the two-generator minimum with one ambient group for each prime.
 \end{abstract}
 \maketitle
 
@@ -34,7 +35,7 @@ classes of order two.
 
 \filbreak
 \subsection*{Materials and acknowledgments}
-The \href{https://github.com/yxchen-leo/completed-group-ring-torsion/tree/v1.1.0}{companion repository} contains the manuscript sources,
+The \href{https://github.com/yxchen-leo/completed-group-ring-torsion/tree/v1.2.0}{companion repository} contains the manuscript sources,
 Lean development, reproducible checks and a statement of their scope.
 The original formal statement is due to \href{https://github.com/lefttosolve2/open-math-agents/pull/141155}{\texttt{@romechenko}} in the Left to Solve
 project. OpenAI Codex contributed to the mathematical constructions, the proofs,

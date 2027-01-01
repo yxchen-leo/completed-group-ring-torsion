@@ -176,6 +176,49 @@ the supports of the chosen relations. Take $W=A$ with $Z$ acting by $f$.
 Uniformity permits this dependence on $f$.
 \end{proof}
 
+\head{A finite proof of the avoidance lemma}
+We give the finite form of the filtered-colimit step used in our
+formal argument. It applies to any countable commutative base ring
+$R$ acting on a Noetherian commutative algebra $A$. Suppose that
+\[
+             \sum_i a_i\otimes b_i=\sum_j c_j\otimes d_j
+             \quad\text{in }A\otimes_R A .
+\]
+There is a finite set $S\subset A$ containing the right factors and
+a finite set $T\subset R$ with the following property. Every function
+$u:A\to A$ preserving $x+y=z$ and $rx=z$ whenever the named
+elements lie in $S$ and $r\in T$ preserves the displayed equality
+when applied to its right factors.
+
+Indeed, in the module of functions from all such set maps $u$ to
+$A\otimes_R A$, quotient by the functions vanishing on the maps
+satisfying some finite list of these conditions. This is a submodule
+by taking unions of lists. In the quotient, the function
+$u\mapsto a\otimes u(b)$ depends bilinearly on $a,b$. Each required
+identity uses only finitely many conditions. Apply the induced map
+on the tensor product to the equality. Vanishing in the quotient gives
+the required finite list, which we may enlarge to include every
+right factor.
+
+For an exceptional $f$ choose a nonzero $z_f=\sum_i a_{fi}\otimes b_{fi}$
+with $\sum_i fa_{fi}\otimes b_{fi}=\sum_i a_{fi}\otimes fb_{fi}$.
+Number the elements of $S$ and record the positions of $b_{fi},fb_{fi}$,
+the scalars in $T$ and the two finite tables of relations. There are
+countably many records. Within one record of length $n$ in the tensor
+sum, replacing the numbered list for $f$ by that for $g$ preserves
+the equality. Put $\phi_g(v)=\sum_i v_i\otimes b_{gi}$ on $A^n$.
+For $v_f=(a_{fi})$ we have
+\[
+       (f\otimes1-1\otimes g)\phi_g(v_f)=0,\qquad
+       \phi_f(v_f)=z_f\ne0 .
+\]
+In fact, to exclude infinitely many exceptions in one record,
+choose finitely many $v_f$ generating their $A$-span. For any
+other $g$, a linear expression for $v_g$ would put $\phi_g(v_g)$
+in the sum of the eigenspaces for the chosen $f$ under multiplication
+by $1\otimes g$. Its own eigenvalue is $g$ via the left copy.
+The unit differences separate these eigenspaces, a contradiction.
+
 The coefficient ring on every chart of Section~\ref{ss:3} is the
 finite ring $D_m$. For example, on $y^N=0$ with $x$ inverted we have
 \[
@@ -216,5 +259,8 @@ modulo $b$. Indeed $az=bu$ implies $u=au'$ and then $z=bu'$.
 Apply this observation to $(s_2,s_1)$ modulo $h_2$ and to
 $(h_1,s_1)$ modulo $(h_2,s_2)$ off the axes. On the truncated
 charts apply it to the two $r$'s or the two $t$'s.
-This gives precisely the cancellations in Section~\ref{ss:3} and finishes
-Theorem~\ref{th:exist}.
+At each of the four choices take the union of the exceptional sets
+over all $e\ge1$ as well as over all truncation orders. It is still
+countable. The choices are made in the indicated order, so each
+union uses only previously fixed parameters. This gives the required
+cancellations simultaneously and finishes Theorem~\ref{th:exist}.
