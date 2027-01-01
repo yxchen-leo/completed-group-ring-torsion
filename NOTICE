@@ -1,7 +1,7 @@
 Torsion in algebraic tensor products of completed group rings
-Lean sources of repository release v1.1.0
+Lean sources of repository release v1.2.0
 
-Copyright 2026 Chen Yanxi for the new material.
+Copyright 2026–2027 Chen Yanxi for the new material.
 The files in this snapshot are distributed under the Apache License,
 Version 2.0. The separately linked manuscript is outside this snapshot.
 
@@ -18,10 +18,10 @@ https://github.com/lefttosolve2/open-math-agents/pull/141155
 https://github.com/lefttosolve2/open-math-agents/pull/254589
 https://github.com/lefttosolve2/open-math-agents/pull/307328
 
-This edition narrows the imports and ports the construction to 4.35.0,
-strengthens the parameter choice, identifies the rank-six subgroup and
-binary grid, and adds the quotient comparison, universal property and
-integral identities.
+This edition includes the Lean 4.35.0 port, arbitrary prime-power examples,
+the comparison with power series, the open-subgroup decompositions and
+the proof of the two-generator minimum. It also includes algebraic
+deductions for the plane classification with explicit hypotheses.
 
 Full source and development history
-https://github.com/yxchen-leo/completed-group-ring-torsion/tree/cf579e4a84c028cb15285ac6f66f562e30757a5a
+https://github.com/yxchen-leo/completed-group-ring-torsion/tree/ad2e43b66a7c091160f1bf4497c9b03b45a87027

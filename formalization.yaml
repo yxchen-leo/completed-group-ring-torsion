@@ -2,10 +2,12 @@
 version: v0.4
 project:
   name: Torsion in algebraic tensor products of completed group rings
-  description: The algebraic tensor square of a completed group ring over the ordinary group ring of a
-    dense finitely generated subgroup can have additive torsion. Over the pro-2 plane we exhibit a rank-six
-    example with a countable direct sum of groups of order two. The embedding remains injective modulo
-    two.
+  description: For every prime p and e ≥ 1, there is a dense rank-six subgroup of the p-adic plane for which
+    the algebraic tensor square of the completed plane ring over the subgroup ring contains a countable
+    direct sum of cyclic groups of order p^e. The sum remains embedded modulo p^e. For each p one fixed
+    torsion-free virtually abelian pro-p group realizes all these orders with two abstract generators. One
+    generator never suffices. We also verify open-subgroup decompositions and conditional steps in the plane
+    classification.
   authors:
   - Chen Yanxi
   license: Apache-2.0
@@ -15,21 +17,21 @@ sources:
 - title: Torsion in algebraic tensor products of completed group rings
   authors:
   - Chen Yanxi
-  id: https://github.com/yxchen-leo/completed-group-ring-torsion/blob/cf579e4a84c028cb15285ac6f66f562e30757a5a/output/pdf/GroupRingTorsion.pdf
+  id: https://github.com/yxchen-leo/completed-group-ring-torsion/blob/ad2e43b66a7c091160f1bf4497c9b03b45a87027/output/pdf/GroupRingTorsion.pdf
   type: paper
   relationship: formalizes
-  location: Sections 1 and 7, Theorem 1.1 for p = 2 and e = 1, and integral identities and independence
-    in Section 2.2.
-  note: Author manuscript at a fixed revision. All rights reserved. The software snapshot contains only
-    the formalization and supporting documentation.
+  location: Theorems 1.1 and 6.1, Lemmas 2.1 and 5.2, the finite and cyclic cases of Proposition 5.3, selected
+    deductions in Sections 3–5 and the comparison in Section 7.
+  note: The manuscript has a separate copyright. The companion proof uses zero-based grid indices and the
+    opposite sign for the vertical parameters.
 - title: Torsion in a tensor product over a group ring
   authors:
   - Andrei Jaikin
   id: https://mathoverflow.net/questions/300445
   type: web discussion
   relationship: adapts
-  note: For noncommuting groups the right action is in the first factor. The balanced quotient has the
-    universal property for maps into arbitrary abelian groups.
+  note: For noncommuting groups the right action is in the first factor. The balanced quotient has the universal
+    property for maps into arbitrary abelian groups.
 related_formalizations:
 - id: https://github.com/lefttosolve2/open-math-agents/pull/141155
   relationship: adapts
@@ -41,12 +43,12 @@ related_formalizations:
     of relations among balancing generators modulo p.
 - id: https://github.com/lefttosolve2/open-math-agents/pull/307328
   relationship: adapts
-  note: Merged proof of the negation on 19 December 2026. The witness proof is ported to Lean 4.35.0.
-    The new comparison, grid and rank calculation are separate.
-- id: https://github.com/yxchen-leo/completed-group-ring-torsion/tree/cf579e4a84c028cb15285ac6f66f562e30757a5a
+  note: Merged proof of the negation on 19 December 2026. The witness proof is ported to Lean 4.35.0. The
+    new comparison, grid and rank calculation are separate.
+- id: https://github.com/yxchen-leo/completed-group-ring-torsion/tree/ad2e43b66a7c091160f1bf4497c9b03b45a87027
   relationship: builds-on
-  note: This is the substantive Lean development of release v1.1.0. All proof modules, targets, configuration
-    and the dependency lock are unchanged.
+  note: The substantive Lean development of release v1.2.0. All Lean sources, targets, build settings and
+    the dependency lock are unchanged.
 classification:
   arxiv:
   - math.RA
@@ -64,16 +66,23 @@ automation:
     - gpt-6.3-astra
     - GPT-6
     tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
-  notes: The earlier project record identifies gpt-6.3-astra. The standalone edition used OpenAI Codex
-    (GPT-6). AI assistance was extensive in research, proof development, computation, writing and verification.
-    See https://github.com/yxchen-leo/completed-group-ring-torsion/blob/cf579e4a84c028cb15285ac6f66f562e30757a5a/docs/contributions.md.
+  notes: The earlier project record identifies gpt-6.3-astra. The standalone edition used OpenAI Codex (GPT-6).
+    AI assistance was extensive in research, proof development, computation, writing and verification. See
+    https://github.com/yxchen-leo/completed-group-ring-torsion/blob/ad2e43b66a7c091160f1bf4497c9b03b45a87027/docs/contributions.md.
     OpenAI Codex (gpt-6.3-astra) assisted with the 20 December revision, formal proofs and verification.
-    Earlier credits refer to the corresponding editions.
+    Earlier credits refer to the corresponding editions. OpenAI Codex (gpt-6.3-astra) assisted with the
+    1 January 2027 edition, including generalization, Lean proofs, the finite proof of the avoidance lemma,
+    manuscript revision and verification.
 status:
-  scope: Lean proves the negative answer to MathOverflow 300445. It proves equivalence of the two torsion
-    tests without assuming commutativity, a rank-six example with a countable direct sum of groups of
-    order two in the algebraic tensor over the subgroup ring, and the integral grid identities and conditional
-    independence argument. The independent statement file is outside the proof closure.
+  scope: Lean proves the negative answer for the original tensor and the catalogue formulation. For every
+    prime p, one quadruple of p-adic parameters works for every e ≥ 1. Scaling two generators by p^e gives
+    a dense free abelian subgroup of rank six in the p-adic plane. A countably infinite direct sum of cyclic
+    groups of order p^e embeds additively in the algebraic tensor over the ordinary subgroup ring and still
+    embeds after reduction modulo p^e. For each prime, a single torsion-free virtually abelian pro-p group
+    supports two-generated dense examples for all positive exponents. A dense cyclic subgroup always gives
+    a torsion-free tensor. The two-generator minimum is exact. The open-subgroup decompositions are proved
+    for the completed rings. The general plane formula and rank obstruction retain the geometric inputs
+    displayed in their types.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -85,121 +94,531 @@ status:
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
-    - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
+    - propext
   - declaration: GroupRingTorsionClaim.balance_span
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
-    - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
+    - propext
   - declaration: GroupRingTorsionClaim.torsion_criterion
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
-    - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
+    - propext
   - declaration: GroupRingTorsionClaim.comparison
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
-    - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
+    - propext
   - declaration: GroupRingTorsionClaim.binary_family
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
-    - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
+    - propext
   - declaration: GroupRingTorsionClaim.direct_sum
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
-    - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
+    - propext
   - declaration: GroupRingTorsionClaim.catalogue_iff_original
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
-    - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
+    - propext
   - declaration: GroupRingTorsionClaim.original_false
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
-    - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
+    - propext
   - declaration: GroupRingTorsionClaim.actual_torsion
     file: lean/Solution.lean
     sorry_count: 0
     axioms:
-    - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
+    - propext
   - declaration: TensorBalance.ring_presentation
     file: lean/TensorUniversal.lean
     sorry_count: 0
     axioms:
-    - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
+    - propext
   - declaration: TensorBalance.relation_space
     file: lean/TensorUniversal.lean
     sorry_count: 0
     axioms:
-    - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
+    - propext
   - declaration: TensorBalance.prime_test
     file: lean/TensorUniversal.lean
     sorry_count: 0
     axioms:
-    - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
+    - propext
   - declaration: IntegralGrid.binomial_remainder
     file: lean/IntegralGrid.lean
     sorry_count: 0
     axioms:
-    - propext
     - Quot.sound
+    - propext
   - declaration: IntegralGrid.entry_identities
     file: lean/IntegralGrid.lean
     sorry_count: 0
     axioms:
-    - propext
     - Quot.sound
+    - propext
   - declaration: IntegralGrid.annihilation
     file: lean/IntegralGrid.lean
     sorry_count: 0
     axioms:
-    - propext
     - Quot.sound
+    - propext
   - declaration: IntegralGrid.direct_sum
     file: lean/IntegralGrid.lean
     sorry_count: 0
     axioms:
-    - propext
-    - Quot.sound
     - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PrimeGrid.lift_independent
+    file: lean/PrimeFamily.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PrimeGrid.pro_prime
+    file: lean/PrimeAxes.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PrimeGrid.jets_hor
+    file: lean/PrimeAxes.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PrimeGrid.jets_ver
+    file: lean/PrimeAxes.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PrimeGrid.gamma_fg
+    file: lean/PrimeGroup.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PrimeGrid.gamma_dense
+    file: lean/PrimeGroup.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PrimeGrid.gamma_rank
+    file: lean/PrimeGroup.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PrimeGrid.series_sep
+    file: lean/PrimeSeparation.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PrimeGrid.uniform
+    file: lean/PrimeFamily.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PrimeGrid.family
+    file: lean/PrimeFamily.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: FiniteRelations.finite_witness
+    file: lean/FiniteRelations.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: FiniteRelations.countable_bad
+    file: lean/FiniteRelations.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PlaneSupport.direct_torsion
+    file: lean/PlaneSupport.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PlaneSupport.lift_cycles
+    file: lean/PlaneSupport.lean
+    sorry_count: 0
+    axioms:
+    - propext
+  - declaration: PlaneSupport.no_torsion
+    file: lean/PlaneSupport.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PlaneSupport.separated
+    file: lean/PlaneSupport.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PlaneSupport.recover
+    file: lean/PlaneSupport.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PlaneLines.small
+    file: lean/ExteriorLines.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PlaneLines.line_saturated
+    file: lean/ExteriorLines.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PlaneLines.rank_five_quotient
+    file: lean/ExteriorLines.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PlaneLines.formula
+    file: lean/PlaneRecovery.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PlaneLines.threshold
+    file: lean/PlaneRecovery.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PairFactors.factor
+    file: lean/PairFactors.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PairFactors.normal
+    file: lean/PairFactors.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PairFactors.saturation
+    file: lean/PairFactors.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PairFactors.elementary_divisors
+    file: lean/PairFactors.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: PairFactors.wedge_row
+    file: lean/PairFactors.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: LocalSteps.descend
+    file: lean/LocalSteps.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: LocalSteps.patch
+    file: lean/LocalSteps.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: LocalSteps.divide_cycle
+    file: lean/LocalSteps.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: LocalSteps.regular_pair
+    file: lean/LocalSteps.lean
+    sorry_count: 0
+    axioms:
+    - propext
+  - declaration: LocalSteps.clear
+    file: lean/LocalSteps.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: CosetTensor.decompose
+    file: lean/CosetTensor.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: CosetTensor.transfer
+    file: lean/CosetTensor.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: OrderTransfer.finite_layers
+    file: lean/OrderTransfer.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: OrderTransfer.detect_infinite
+    file: lean/OrderTransfer.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: OrderTransfer.lift_layer
+    file: lean/OrderTransfer.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: OrderTransfer.survive
+    file: lean/OrderTransfer.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: OrderTransfer.index_bound
+    file: lean/OrderTransfer.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GeneratorAction.order
+    file: lean/GeneratorAction.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GeneratorAction.residues
+    file: lean/GeneratorAction.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GeneratorAction.orthogonal
+    file: lean/GeneratorAction.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GeneratorAction.clear_factor
+    file: lean/GeneratorAction.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GeneratorAction.recover_word
+    file: lean/GeneratorAction.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GroupRingTorsionClaim.arbitrary_order
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GroupRingTorsionClaim.countable_avoidance
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GroupRingTorsionClaim.product_summand
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GroupRingTorsionClaim.open_formula
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GroupRingTorsionClaim.inside_formula
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GroupRingTorsionClaim.finite_torsion_free
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GroupRingTorsionClaim.survive_subgroup
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GroupRingTorsionClaim.plane_power_series
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GroupRingTorsionClaim.flat_series
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GroupRingTorsionClaim.flat_polynomial_tensor
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GroupRingTorsionClaim.polynomial_tensor_torsion_free
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GroupRingTorsionClaim.fixed_two
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GroupRingTorsionClaim.generator_coordinates
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GroupRingTorsionClaim.one_generator
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: GroupRingTorsionClaim.minimum_two
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
 fidelity:
-  divergences: The catalogue tests saturation of the span of balancing relations. The original statement
-    tests additive torsion in the algebraic tensor. These are equivalent for arbitrary groups. The specific
-    witness has p = 2 and e = 1. In the general grid lemma the shift identities, annihilation and exact
-    order of the corner after reduction are hypotheses. The other prime powers, classification and minimum
-    numbers of generators require the written proofs.
+  divergences: The negative answer, Theorem 1.1 including injectivity after reduction, Lemma 5.2 and Theorem
+    6.1 including minimality are unconditional. The subgroup can depend on the exponent. For Lemma 2.1 the
+    proof uses finite witnesses for tensor equalities. The cyclic case of Proposition 5.3 uses a retraction
+    to the axes. The formula of Theorem 3.1 is an additive deduction from PlaneLines.Data. Its geometric
+    input, the module structure, the application of the rank bound to every plane subgroup and the rest
+    of Proposition 5.3 still require written arguments.
 review:
   status: agent-reviewed
-  notes: Agent review of sources and local verification. Human peer review and originality have not been
-    established.
+  notes: Codex checked the proof sources and their relation to the manuscript. This is an author edition.
+    No independent peer review or priority determination is claimed.
 alignment:
   challenge: lean/Challenge.lean
   solution: lean/Solution.lean
@@ -227,8 +646,8 @@ alignment:
     lean: GroupRingTorsionClaim.binary_family
     module: lean/Solution.lean
     status: proved
-  - source: Theorem 1.1 for p = 2 and e = 1. Embedding of the countable direct sum remaining injective
-      modulo two
+  - source: Theorem 1.1 for p = 2 and e = 1. Embedding of the countable direct sum remaining injective modulo
+      two
     lean: GroupRingTorsionClaim.direct_sum
     module: lean/Solution.lean
     status: proved
@@ -245,8 +664,8 @@ alignment:
     lean: GroupRingTorsionClaim.actual_torsion
     module: lean/Solution.lean
     status: proved
-  - source: Section 7. Universal property for additive maps in two arguments balanced by every element
-      of the group ring
+  - source: Section 7. Universal property for additive maps in two arguments balanced by every element of
+      the group ring
     lean: TensorBalance.ring_presentation
     module: lean/TensorUniversal.lean
     status: proved
@@ -270,10 +689,287 @@ alignment:
     lean: IntegralGrid.annihilation
     module: lean/IntegralGrid.lean
     status: proved
-  - source: Section 2.2. Direct sum and independence modulo any m greater than one under the power and
-      corner hypotheses
+  - source: Section 2.2. Direct sum and independence modulo any m greater than one under the power and corner
+      hypotheses
     lean: IntegralGrid.direct_sum
     module: lean/IntegralGrid.lean
+    status: proved
+  - source: Section 2.2. In a quotient detected in characteristic m, independent corner tests for all nonzero
+      residues give an embedding surviving reduction modulo m.
+    lean: PrimeGrid.lift_independent
+    module: lean/PrimeFamily.lean
+    status: proved
+  - source: Section 2.1. Every open normal quotient of the p-adic plane is a p-group.
+    lean: PrimeGrid.pro_prime
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.2. Integral jets exist at every horizontal exponent and depth.
+    lean: PrimeGrid.jets_hor
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.2. Integral jets exist at every vertical exponent and depth.
+    lean: PrimeGrid.jets_ver
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.2. The abstract subgroup generated by the displayed six elements is finitely generated.
+    lean: PrimeGrid.gamma_fg
+    module: lean/PrimeGroup.lean
+    status: proved
+  - source: Section 2.2. The two integral axes give density for every choice of parameters.
+    lean: PrimeGrid.gamma_dense
+    module: lean/PrimeGroup.lean
+    status: proved
+  - source: Section 2.2. Nonzero scaling and the stated integral independence conditions give free rank
+      six.
+    lean: PrimeGrid.gamma_rank
+    module: lean/PrimeGroup.lean
+    status: proved
+  - source: Sections 2.3 and 2.4. Distinct axis characters with the given power law, generator and divisibility
+      separate after inverting that coordinate over Z/p^e.
+    lean: PrimeGrid.series_sep
+    module: lean/PrimeSeparation.lean
+    status: proved
+  - source: Theorem 1.1 and Section 6.1. For each p, one quadruple works for all positive e, with the two
+      horizontal generators scaled by p^e.
+    lean: PrimeGrid.uniform
+    module: lean/PrimeFamily.lean
+    status: proved
+  - source: Theorem 1.1. For every prime p and positive e, the actual algebraic tensor over the subgroup
+      ring contains a countable direct sum of cyclic groups of order p^e, independent modulo p^e.
+    lean: PrimeGrid.family
+    module: lean/PrimeFamily.lean
+    status: proved
+  - source: Section 2.4. Every equality of finite tensor sums persists under all right substitutions preserving
+      some finite set of linear relations.
+    lean: FiniteRelations.finite_witness
+    module: lean/FiniteRelations.lean
+    status: proved
+  - source: Lemma 2.1. Over a countable base, only countably many separated parameters can be zero divisors
+      in the tensor square of a Noetherian algebra.
+    lean: FiniteRelations.countable_bad
+    module: lean/FiniteRelations.lean
+    status: proved
+  - source: Section 4.6. Additive torsion commutes with arbitrary direct sums of copies of a group.
+    lean: PlaneSupport.direct_torsion
+    module: lean/PlaneSupport.lean
+    status: proved
+  - source: Sections 4.5 and 4.6. Lifting cycles modulo p makes multiplication by p injective in degree
+      zero under the stated exactness and regularity hypotheses.
+    lean: PlaneSupport.lift_cycles
+    module: lean/PlaneSupport.lean
+    status: proved
+  - source: Section 4.6. A p-adic module with injective multiplication by p has no additive torsion.
+    lean: PlaneSupport.no_torsion
+    module: lean/PlaneSupport.lean
+    status: proved
+  - source: Section 4.6. In a finite p-adic module the intersection of all p-power multiples vanishes.
+    lean: PlaneSupport.separated
+    module: lean/PlaneSupport.lean
+    status: proved
+  - source: Section 4.6. Given integral annihilation, boundary containment at every precision, exactness
+      and p-regularity, recover the direct sum of the coefficient quotient's torsion.
+    lean: PlaneSupport.recover
+    module: lean/PlaneSupport.lean
+    status: proved
+  - source: Section 3.1. A summand of rank at most one has zero exterior-square image.
+    lean: PlaneLines.small
+    module: lean/ExteriorLines.lean
+    status: proved
+  - source: Section 5.1. A retraction on the underlying module splits the exterior-square image, which is
+      saturated.
+    lean: PlaneLines.line_saturated
+    module: lean/ExteriorLines.lean
+    status: proved
+  - source: Corollary 5.1, algebraic step. For disjoint rational spans in dimension at most five and the
+      indicated split submodules, the exterior quotient has no additive torsion.
+    lean: PlaneLines.rank_five_quotient
+    module: lean/ExteriorLines.lean
+    status: proved
+  - source: Theorem 3.1, conditional additive comparison. The explicit boundary, exactness and cycle-lifting
+      data imply the torsion formula as an additive group.
+    lean: PlaneLines.formula
+    module: lean/PlaneRecovery.lean
+    status: proved
+  - source: Corollary 5.1, conditional lower bound. With the same data and line rank and splitting hypotheses,
+      nonzero torsion forces dimension at least six.
+    lean: PlaneLines.threshold
+    module: lean/PlaneRecovery.lean
+    status: proved
+  - source: Section 5.2. Each two-axis row factors by p to the smaller exponent.
+    lean: PairFactors.factor
+    module: lean/PairFactors.lean
+    status: proved
+  - source: Section 5.2. After dividing the rows by their common factors the block map has the displayed
+      normal form.
+    lean: PairFactors.normal
+    module: lean/PairFactors.lean
+    status: proved
+  - source: Section 5.2. A nonzero integer multiple in the relation image forces membership in the primitive
+      image.
+    lean: PairFactors.saturation
+    module: lean/PairFactors.lean
+    status: proved
+  - source: Section 5.2. For any finite family of the displayed three-coordinate blocks, the torsion factors
+      have orders p to the pairwise minimum exponents, including exponent zero.
+    lean: PairFactors.elementary_divisors
+    module: lean/PairFactors.lean
+    status: proved
+  - source: Section 5.2. The vertical wedge minus the horizontal wedge has exactly the three stated coefficients.
+    lean: PairFactors.wedge_row
+    module: lean/PairFactors.lean
+    status: proved
+  - source: Lemma 3.3, descent step. A finite linear system with no nonzero solution over an intersection
+      of descending subfields already has none over some member.
+    lean: LocalSteps.descend
+    module: lean/LocalSteps.lean
+    status: proved
+  - source: Lemma 4.2, diagram argument. A lift extends after an m-fold correction under the stated naturality,
+      boundary and exactness hypotheses.
+    lean: LocalSteps.patch
+    module: lean/LocalSteps.lean
+    status: proved
+  - source: Proposition 5.3, lifting step. Division of a boundary gives an integral cycle lifting a class
+      under the two regularity hypotheses.
+    lean: LocalSteps.divide_cycle
+    module: lean/LocalSteps.lean
+    status: proved
+  - source: Section 3.2. A regular pair gives exactness of the two-element Koszul complex in positive degrees.
+    lean: LocalSteps.regular_pair
+    module: lean/LocalSteps.lean
+    status: proved
+  - source: Section 4. An equality after inverting a single element is witnessed by a finite power.
+    lean: LocalSteps.clear
+    module: lean/LocalSteps.lean
+    status: proved
+  - source: Lemma 5.2, algebraic step. Given the coset expansion and matrix data, the balanced quotient
+      is additively equivalent to the corresponding finite product.
+    lean: CosetTensor.decompose
+    module: lean/CosetTensor.lean
+    status: proved
+  - source: Section 6.1. With dual coset matrices the transfer sum descends and its projection is multiplication
+      by the number of representatives.
+    lean: CosetTensor.transfer
+    module: lean/CosetTensor.lean
+    status: proved
+  - source: Section 6.4. Finiteness of the first torsion layer forces all bounded layers of that image to
+      be finite.
+    lean: OrderTransfer.finite_layers
+    module: lean/OrderTransfer.lean
+    status: proved
+  - source: Section 6.4. A bounded family with distinct scaled values in a finite product gives an infinite
+      torsion layer in one copy.
+    lean: OrderTransfer.detect_infinite
+    module: lean/OrderTransfer.lean
+    status: proved
+  - source: Section 6.4. An infinite p-torsion layer in the image of p^(a-1) yields a countable independent
+      family of order p^a for positive a.
+    lean: OrderTransfer.lift_layer
+    module: lean/OrderTransfer.lean
+    status: proved
+  - source: Section 6.4. An initial embedding of order p^(a+C) and transfer to a finite product with index
+      dividing p^C give an embedding of order p^a in one factor.
+    lean: OrderTransfer.survive
+    module: lean/OrderTransfer.lean
+    status: proved
+  - source: Section 6.4. The given surjection from the finite rank-six product implies the index divides
+      p^(6d(b+2)).
+    lean: OrderTransfer.index_bound
+    module: lean/OrderTransfer.lean
+    status: proved
+  - source: Section 6.2. The power of the prescribed unit is one modulo p^(c+b) precisely at multiples of
+      p^b, with c equal to two at the prime two and one otherwise.
+    lean: GeneratorAction.order
+    module: lean/GeneratorAction.lean
+    status: proved
+  - source: Section 6.2. The powers enumerate the residues congruent to one modulo p^c exactly once.
+    lean: GeneratorAction.residues
+    module: lean/GeneratorAction.lean
+    status: proved
+  - source: Section 6.2. The root-of-unity sum separates all coordinate indices below p^b.
+    lean: GeneratorAction.orthogonal
+    module: lean/GeneratorAction.lean
+    status: proved
+  - source: Section 6.3. A geometric sum clears a cyclotomic factor integrally when the indicated power
+      is a primitive p-th root.
+    lean: GeneratorAction.clear_factor
+    module: lean/GeneratorAction.lean
+    status: proved
+  - source: Section 6.3. The two polynomial operators recover p squared times the input from the signed
+      scalar commutator.
+    lean: GeneratorAction.recover_word
+    module: lean/GeneratorAction.lean
+    status: proved
+  - source: Theorem 1.1. For every prime and every positive exponent, the pro-p plane has a dense rank-six
+      free abelian subgroup giving a direct sum of the prescribed order indexed by the natural numbers,
+      still independent after reduction.
+    lean: GroupRingTorsionClaim.arbitrary_order
+    module: lean/Solution.lean
+    status: proved
+  - source: Lemma 2.1. Over a countable commutative base, a Noetherian commutative algebra and a family
+      with pairwise unit differences have only countably many exceptional tensor differences.
+    lean: GroupRingTorsionClaim.countable_avoidance
+    module: lean/Solution.lean
+    status: proved
+  - source: Section 5.3. The first factor is a direct summand of the tensor for a product of groups and
+      subgroups.
+    lean: GroupRingTorsionClaim.product_summand
+    module: lean/Solution.lean
+    status: proved
+  - source: Lemma 5.2. For a dense balancing subgroup the decomposition has a single coset index.
+    lean: GroupRingTorsionClaim.open_formula
+    module: lean/Solution.lean
+    status: proved
+  - source: Lemma 5.2. For a balancing subgroup contained in the open subgroup both coset indices occur.
+    lean: GroupRingTorsionClaim.inside_formula
+    module: lean/Solution.lean
+    status: proved
+  - source: Proposition 5.3. The finite-group case over a coefficient ring with torsion-free additive group.
+    lean: GroupRingTorsionClaim.finite_torsion_free
+    module: lean/Solution.lean
+    status: proved
+  - source: Section 6.1. If the subgroup index divides p^C, independent copies of order p^(a+C) give copies
+      of order p^a after passage to the subgroup in its closure.
+    lean: GroupRingTorsionClaim.survive_subgroup
+    module: lean/Solution.lean
+    status: proved
+  - source: Section 2.1. Isomorphism of the completed plane ring with two-variable integral power series,
+      with both axis identities and coefficientwise continuity.
+    lean: GroupRingTorsionClaim.plane_power_series
+    module: lean/Solution.lean
+    status: proved
+  - source: Section 2.1. Power series over a Noetherian ring are flat over the polynomial ring in a finite
+      set of variables.
+    lean: GroupRingTorsionClaim.flat_series
+    module: lean/Solution.lean
+    status: proved
+  - source: Section 2.1. Flatness over the series ring for the tensor balanced over polynomials.
+    lean: GroupRingTorsionClaim.flat_polynomial_tensor
+    module: lean/Solution.lean
+    status: proved
+  - source: Sections 2.1 and 5.3. Torsion-freeness of the polynomial tensor over a Noetherian base with
+      torsion-free additive group.
+    lean: GroupRingTorsionClaim.polynomial_tensor_torsion_free
+    module: lean/Solution.lean
+    status: proved
+  - source: Theorem 6.1. For each prime a single torsion-free virtually abelian pro-p group supports a two-generated
+      dense subgroup for each prescribed order.
+    lean: GroupRingTorsionClaim.fixed_two
+    module: lean/Solution.lean
+    status: proved
+  - source: Section 5.3. An infinite-order dense generator gives a topological group isomorphism taking
+      it to the additive unit coordinate in the p-adic integers.
+    lean: GroupRingTorsionClaim.generator_coordinates
+    module: lean/Solution.lean
+    status: proved
+  - source: Section 5.3. For every pro-p group and every dense cyclic subgroup, the balanced tensor has
+      no additive torsion.
+    lean: GroupRingTorsionClaim.one_generator
+    module: lean/Solution.lean
+    status: proved
+  - source: Theorem 6.1. In one fixed ambient group at each prime, every positive exponent has an example
+      whose dense subgroup is generated by two elements and cannot be generated by one.
+    lean: GroupRingTorsionClaim.minimum_two
+    module: lean/Solution.lean
     status: proved
   - source: Section 2.2, integral independence and rank of the subgroup. word_injective
     lean: PadicBalance.word_injective
@@ -999,35 +1695,3256 @@ alignment:
     lean: OMA.disproof
     module: lean/TorsionPlane.lean
     status: proved
-  - source: Sections 1 and 2, general existence in Theorem 1.1
-    status: not-formalized
-    note: The arbitrary-prime and arbitrary-exponent parameter choices and corner test are paper proofs.
-      The unconditional formal example has p = 2 and e = 1.
-  - source: Section 2.4, Lemma 2.1
-    status: not-formalized
-    note: The general filtered-colimit argument is on paper. The binary formal proof uses finite linear
-      relations in its own countability argument.
+  - source: Section 2.4. Finite witnesses of tensor equalities and countable avoidance over arbitrary countable
+      bases. shrink.
+    lean: FiniteRelations.Respects.shrink
+    module: lean/FiniteRelations.lean
+    status: proved
+  - source: Section 2.4. Finite witnesses of tensor equalities and countable avoidance over arbitrary countable
+      bases. evaluate_sum.
+    lean: FiniteRelations.evaluate_sum
+    module: lean/FiniteRelations.lean
+    status: proved
+  - source: Section 2.4. Finite witnesses of tensor equalities and countable avoidance over arbitrary countable
+      bases. extend_pattern.
+    lean: FiniteRelations.extend_pattern
+    module: lean/FiniteRelations.lean
+    status: proved
+  - source: Section 2.4. Finite witnesses of tensor equalities and countable avoidance over arbitrary countable
+      bases. block_finite.
+    lean: FiniteRelations.block_finite
+    module: lean/FiniteRelations.lean
+    status: proved
+  - source: Section 2.4. Simultaneous choices over a finite coefficient ring by lists of linear functional
+      values. relay.
+    lean: PrimeGrid.relay
+    module: lean/PrimeChoice.lean
+    status: proved
+  - source: Section 2.4. Simultaneous choices over a finite coefficient ring by lists of linear functional
+      values. delta_mul.
+    lean: PrimeGrid.delta_mul
+    module: lean/PrimeChoice.lean
+    status: proved
+  - source: Section 2.4. Simultaneous choices over a finite coefficient ring by lists of linear functional
+      values. small_bot.
+    lean: PrimeGrid.small_bot
+    module: lean/PrimeChoice.lean
+    status: proved
+  - source: Section 2.4. Simultaneous choices over a finite coefficient ring by lists of linear functional
+      values. small_aug.
+    lean: PrimeGrid.small_aug
+    module: lean/PrimeChoice.lean
+    status: proved
+  - source: Section 2.4. Simultaneous choices over a finite coefficient ring by lists of linear functional
+      values. relay_delta.
+    lean: PrimeGrid.relay_delta
+    module: lean/PrimeChoice.lean
+    status: proved
+  - source: Section 2.4. Simultaneous choices over a finite coefficient ring by lists of linear functional
+      values. block_finite.
+    lean: PrimeGrid.block_finite
+    module: lean/PrimeChoice.lean
+    status: proved
+  - source: Section 2.4. Simultaneous choices over a finite coefficient ring by lists of linear functional
+      values. exceptional_countable.
+    lean: PrimeGrid.exceptional_countable
+    module: lean/PrimeChoice.lean
+    status: proved
+  - source: Section 2.4. Simultaneous choices over a finite coefficient ring by lists of linear functional
+      values. vary_entry.
+    lean: PrimeGrid.vary_entry
+    module: lean/PrimeChoice.lean
+    status: proved
+  - source: Section 2.4. Simultaneous choices over a finite coefficient ring by lists of linear functional
+      values. entry_left.
+    lean: PrimeGrid.entry_left
+    module: lean/PrimeChoice.lean
+    status: proved
+  - source: Section 2.4. Simultaneous choices over a finite coefficient ring by lists of linear functional
+      values. ready_aug.
+    lean: PrimeGrid.ready_aug
+    module: lean/PrimeChoice.lean
+    status: proved
+  - source: Section 2.4. Simultaneous choices over a finite coefficient ring by lists of linear functional
+      values. vary_canc.
+    lean: PrimeGrid.vary_canc
+    module: lean/PrimeChoice.lean
+    status: proved
+  - source: Section 2.4. Simultaneous choices over a finite coefficient ring by lists of linear functional
+      values. axis_canc.
+    lean: PrimeGrid.axis_canc
+    module: lean/PrimeChoice.lean
+    status: proved
+  - source: Section 2.4. Simultaneous choices over a finite coefficient ring by lists of linear functional
+      values. axes_canc.
+    lean: PrimeGrid.axes_canc
+    module: lean/PrimeChoice.lean
+    status: proved
+  - source: Section 2.4. Simultaneous choices over a finite coefficient ring by lists of linear functional
+      values. usual_of.
+    lean: PrimeGrid.usual_of
+    module: lean/PrimeChoice.lean
+    status: proved
+  - source: Section 2.4. Simultaneous choices over a finite coefficient ring by lists of linear functional
+      values. simultaneous.
+    lean: PrimeGrid.simultaneous
+    module: lean/PrimeChoice.lean
+    status: proved
+  - source: Section 2.4. Simultaneous choices over a finite coefficient ring by lists of linear functional
+      values. generic_picks.
+    lean: PrimeGrid.generic_picks
+    module: lean/PrimeChoice.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. usual_avoid.
+    lean: PrimeGrid.usual_avoid
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. no_relation.
+    lean: PrimeGrid.no_relation
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. many_pads.
+    lean: PrimeGrid.many_pads
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. power_unit.
+    lean: PrimeGrid.power_unit
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. power_mul.
+    lean: PrimeGrid.power_mul
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. power_nat.
+    lean: PrimeGrid.power_nat
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. power_comap.
+    lean: PrimeGrid.power_comap
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. power_diff.
+    lean: PrimeGrid.power_diff
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. power_inv.
+    lean: PrimeGrid.power_inv
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. power_ratio.
+    lean: PrimeGrid.power_ratio
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. dip_delta.
+    lean: PrimeGrid.dip_delta
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. dip_mixed.
+    lean: PrimeGrid.dip_mixed
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. hor_add.
+    lean: PrimeGrid.hor_add
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. ver_add.
+    lean: PrimeGrid.ver_add
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. tdisc.
+    lean: PrimeGrid.tdisc
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. contractD.
+    lean: PrimeGrid.contractD
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. contractG.
+    lean: PrimeGrid.contractG
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. hor_nat.
+    lean: PrimeGrid.hor_nat
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. ver_nat.
+    lean: PrimeGrid.ver_nat
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. ge_hor.
+    lean: PrimeGrid.ge_hor
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. ge_ver.
+    lean: PrimeGrid.ge_ver
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. continuous_coord_map.
+    lean: PrimeGrid.continuous_coord_map
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. continuous_ge.
+    lean: PrimeGrid.continuous_ge
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. closed_range_mult.
+    lean: PrimeGrid.closed_range_mult
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. integral_axis.
+    lean: PrimeGrid.integral_axis
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. int_hor.
+    lean: PrimeGrid.int_hor
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. int_ver.
+    lean: PrimeGrid.int_ver
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. jet_nat.
+    lean: PrimeGrid.jet_nat
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. jet_coord.
+    lean: PrimeGrid.jet_coord
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. jet_cont.
+    lean: PrimeGrid.jet_cont
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. jet_closed.
+    lean: PrimeGrid.jet_closed
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. has_jet.
+    lean: PrimeGrid.has_jet
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. tensor_map_exists.
+    lean: PrimeGrid.tensor_map_exists
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. jet_agreement.
+    lean: PrimeGrid.jet_agreement
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.1–2.2. Integral axes, pro-p quotients, compactness and character jets in the inverse
+      limit. eval_jet.
+    lean: PrimeGrid.eval_jet
+    module: lean/PrimeAxes.lean
+    status: proved
+  - source: Section 2.3. Corner descent and detection of every nonzero scalar including nonunits. step1.
+    lean: PrimeGrid.step1
+    module: lean/PrimeCorner.lean
+    status: proved
+  - source: Section 2.3. Corner descent and detection of every nonzero scalar including nonunits. extract.
+    lean: PrimeGrid.extract
+    module: lean/PrimeCorner.lean
+    status: proved
+  - source: Section 2.3. Corner descent and detection of every nonzero scalar including nonunits. residue_off.
+    lean: PrimeGrid.residue_off
+    module: lean/PrimeCorner.lean
+    status: proved
+  - source: Section 2.3. Corner descent and detection of every nonzero scalar including nonunits. residue_gap.
+    lean: PrimeGrid.residue_gap
+    module: lean/PrimeCorner.lean
+    status: proved
+  - source: Section 2.3. Corner descent and detection of every nonzero scalar including nonunits. balance_nonzero.
+    lean: PrimeGrid.balance_nonzero
+    module: lean/PrimeCorner.lean
+    status: proved
+  - source: Section 2.3. Corner descent and detection of every nonzero scalar including nonunits. use_picks.
+    lean: PrimeGrid.use_picks
+    module: lean/PrimeCorner.lean
+    status: proved
+  - source: Section 2.3. Corner descent and detection of every nonzero scalar including nonunits. series_gap.
+    lean: PrimeGrid.series_gap
+    module: lean/PrimeCorner.lean
+    status: proved
+  - source: Section 2.3–2.4. Separation over prime powers and divisibility by every coordinate power. raise_dvd.
+    lean: PrimeGrid.raise_dvd
+    module: lean/PrimeSeparation.lean
+    status: proved
+  - source: Section 2.3–2.4. Separation over prime powers and divisibility by every coordinate power. frobenius_dvd.
+    lean: PrimeGrid.frobenius_dvd
+    module: lean/PrimeSeparation.lean
+    status: proved
+  - source: Section 2.3–2.4. Separation over prime powers and divisibility by every coordinate power. lift_separation.
+    lean: PrimeGrid.lift_separation
+    module: lean/PrimeSeparation.lean
+    status: proved
+  - source: Section 2.3–2.4. Separation over prime powers and divisibility by every coordinate power. unit_step.
+    lean: PrimeGrid.unit_step
+    module: lean/PrimeSeparation.lean
+    status: proved
+  - source: Section 2.3–2.4. Separation over prime powers and divisibility by every coordinate power. char_m.
+    lean: PrimeGrid.char_m
+    module: lean/PrimeSeparation.lean
+    status: proved
+  - source: Section 2.3–2.4. Separation over prime powers and divisibility by every coordinate power. dip_scale.
+    lean: PrimeGrid.dip_scale
+    module: lean/PrimeSeparation.lean
+    status: proved
+  - source: Section 2.3–2.4. Separation over prime powers and divisibility by every coordinate power. dip_flat.
+    lean: PrimeGrid.dip_flat
+    module: lean/PrimeSeparation.lean
+    status: proved
+  - source: Section 2.3–2.4. Separation over prime powers and divisibility by every coordinate power. map_delta.
+    lean: PrimeGrid.map_delta
+    module: lean/PrimeSeparation.lean
+    status: proved
+  - source: Section 2.3–2.4. Separation over prime powers and divisibility by every coordinate power. axis_apart.
+    lean: PrimeGrid.axis_apart
+    module: lean/PrimeSeparation.lean
+    status: proved
+  - source: Section 2.3–2.4. Separation over prime powers and divisibility by every coordinate power. axis_vary.
+    lean: PrimeGrid.axis_vary
+    module: lean/PrimeSeparation.lean
+    status: proved
+  - source: Section 2.3–2.4. Separation over prime powers and divisibility by every coordinate power. neg_vary.
+    lean: PrimeGrid.neg_vary
+    module: lean/PrimeSeparation.lean
+    status: proved
+  - source: Section 2.3–2.4. Separation over prime powers and divisibility by every coordinate power. scaled_vary.
+    lean: PrimeGrid.scaled_vary
+    module: lean/PrimeSeparation.lean
+    status: proved
+  - source: Section 2.3–2.4. Separation over prime powers and divisibility by every coordinate power. mixed_vary.
+    lean: PrimeGrid.mixed_vary
+    module: lean/PrimeSeparation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. open_vec.
+    lean: PrimeGrid.open_vec
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. vec_mono.
+    lean: PrimeGrid.vec_mono
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. grid_mono.
+    lean: PrimeGrid.grid_mono
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. xt_period.
+    lean: PrimeGrid.xt_period
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. appr_mod.
+    lean: PrimeGrid.appr_mod
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. appr_mem.
+    lean: PrimeGrid.appr_mem
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. px_eval.
+    lean: PrimeGrid.px_eval
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. px_trivial.
+    lean: PrimeGrid.px_trivial
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. px_law.
+    lean: PrimeGrid.px_law
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. grid_le_ker.
+    lean: PrimeGrid.grid_le_ker
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. px_step.
+    lean: PrimeGrid.px_step
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. pair_step.
+    lean: PrimeGrid.pair_step
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. pair_hor.
+    lean: PrimeGrid.pair_hor
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. pair_ver.
+    lean: PrimeGrid.pair_ver
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. evScalar.
+    lean: PrimeGrid.evScalar
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. evGroup.
+    lean: PrimeGrid.evGroup
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. evStep.
+    lean: PrimeGrid.evStep
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. ev_compat.
+    lean: PrimeGrid.ev_compat
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. baseComplete.
+    lean: PrimeGrid.baseComplete
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. rho_eval.
+    lean: PrimeGrid.rho_eval
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. rho_hor.
+    lean: PrimeGrid.rho_hor
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.1. Finite quotient evaluation and passage to two-variable series. rho_ver.
+    lean: PrimeGrid.rho_ver
+    module: lean/PrimeEvaluation.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. qready.
+    lean: PrimeGrid.qready
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. agree.
+    lean: PrimeGrid.agree
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. mult2_left.
+    lean: PrimeGrid.mult2_left
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. mult2_right.
+    lean: PrimeGrid.mult2_right
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. mult2_kernel.
+    lean: PrimeGrid.mult2_kernel
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. mu_left.
+    lean: PrimeGrid.mu_left
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. mu_right.
+    lean: PrimeGrid.mu_right
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. mu_dip.
+    lean: PrimeGrid.mu_dip
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. dip_divides.
+    lean: PrimeGrid.dip_divides
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. dip_all.
+    lean: PrimeGrid.dip_all
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. generic_good.
+    lean: PrimeGrid.generic_good
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. detect.
+    lean: PrimeGrid.detect
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. dip_zero_eq.
+    lean: PrimeGrid.dip_zero_eq
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. dip_mixed_eq.
+    lean: PrimeGrid.dip_mixed_eq
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. core_binds.
+    lean: PrimeGrid.core_binds
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. reduce_axis.
+    lean: PrimeGrid.reduce_axis
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.3–2.4. The axis agreement quotient and the six balancing equations. agree_base.
+    lean: PrimeGrid.agree_base
+    module: lean/PrimeChart.lean
+    status: proved
+  - source: Section 2.2. Rank, density and the passage to balanced relations. word_injective.
+    lean: PrimeGrid.word_injective
+    module: lean/PrimeGroup.lean
+    status: proved
+  - source: Section 2.2. Rank, density and the passage to balanced relations. word_range.
+    lean: PrimeGrid.word_range
+    module: lean/PrimeGroup.lean
+    status: proved
+  - source: Section 2.2. Rank, density and the passage to balanced relations. inside_le.
+    lean: PrimeGrid.inside_le
+    module: lean/PrimeGroup.lean
+    status: proved
+  - source: Section 2.2. Rank, density and the passage to balanced relations. balanced_mul.
+    lean: PrimeGrid.balanced_mul
+    module: lean/PrimeGroup.lean
+    status: proved
+  - source: Section 2.2. Rank, density and the passage to balanced relations. inside_delta.
+    lean: PrimeGrid.inside_delta
+    module: lean/PrimeGroup.lean
+    status: proved
+  - source: Section 2.2. Rank, density and the passage to balanced relations. inside_binds.
+    lean: PrimeGrid.inside_binds
+    module: lean/PrimeGroup.lean
+    status: proved
+  - source: Section 2.2. Rank, density and the passage to balanced relations. same_inv.
+    lean: PrimeGrid.same_inv
+    module: lean/PrimeGroup.lean
+    status: proved
+  - source: Section 2.2. Rank, density and the passage to balanced relations. same_gamma.
+    lean: PrimeGrid.same_gamma
+    module: lean/PrimeGroup.lean
+    status: proved
+  - source: Section 2.2. Rank, density and the passage to balanced relations. tensor_factors.
+    lean: PrimeGrid.tensor_factors
+    module: lean/PrimeGroup.lean
+    status: proved
+  - source: Section 2.2. Rank, density and the passage to balanced relations. vanish_bal.
+    lean: PrimeGrid.vanish_bal
+    module: lean/PrimeGroup.lean
+    status: proved
+  - source: Section 2.2–2.3. Integral remainders, annihilation and independence tests in finite characteristic.
+      eval_jet_map.
+    lean: PrimeGrid.eval_jet_map
+    module: lean/PrimeGrid.lean
+    status: proved
+  - source: Section 2.2–2.3. Integral remainders, annihilation and independence tests in finite characteristic.
+      tail_identity.
+    lean: PrimeGrid.tail_identity
+    module: lean/PrimeGrid.lean
+    status: proved
+  - source: Section 2.2–2.3. Integral remainders, annihilation and independence tests in finite characteristic.
+      grid_vanish.
+    lean: PrimeGrid.grid_vanish
+    module: lean/PrimeGrid.lean
+    status: proved
+  - source: Section 2.2–2.3. Integral remainders, annihilation and independence tests in finite characteristic.
+      grid_factor.
+    lean: PrimeGrid.grid_factor
+    module: lean/PrimeGrid.lean
+    status: proved
+  - source: Section 2.2–2.3. Integral remainders, annihilation and independence tests in finite characteristic.
+      grid_survives.
+    lean: PrimeGrid.grid_survives
+    module: lean/PrimeGrid.lean
+    status: proved
+  - source: Section 1.1 and 6.1. The prime-power embedding and one parameter choice for all exponents. in_ideal.
+    lean: PrimeGrid.in_ideal
+    module: lean/PrimeFamily.lean
+    status: proved
+  - source: Section 1.1 and 6.1. The prime-power embedding and one parameter choice for all exponents. family_at.
+    lean: PrimeGrid.family_at
+    module: lean/PrimeFamily.lean
+    status: proved
+  - source: Section 4.5–4.6. Integral recovery from boundary data, separatedness and cycle lifting. restrict_torsion.
+    lean: PlaneSupport.restrict_torsion
+    module: lean/PlaneSupport.lean
+    status: proved
+  - source: Section 4.5–4.6. Integral recovery from boundary data, separatedness and cycle lifting. identify.
+    lean: PlaneSupport.identify
+    module: lean/PlaneSupport.lean
+    status: proved
+  - source: Section 3.1 and 5.1. Exterior squares of split line submodules and the rank obstruction. rank_five.
+    lean: PlaneLines.rank_five
+    module: lean/ExteriorLines.lean
+    status: proved
+  - source: Section 5.2. Two-axis wedge expansion, saturation and the elementary divisors of all the blocks.
+      split.
+    lean: PairFactors.split
+    module: lean/PairFactors.lean
+    status: proved
+  - source: Section 5.2. Two-axis wedge expansion, saturation and the elementary divisors of all the blocks.
+      onto.
+    lean: PairFactors.onto
+    module: lean/PairFactors.lean
+    status: proved
+  - source: Section 5.2. Two-axis wedge expansion, saturation and the elementary divisors of all the blocks.
+      kernel.
+    lean: PairFactors.kernel
+    module: lean/PairFactors.lean
+    status: proved
+  - source: Section 5.2. Two-axis wedge expansion, saturation and the elementary divisors of all the blocks.
+      wedge_left.
+    lean: PairFactors.wedge_left
+    module: lean/PairFactors.lean
+    status: proved
+  - source: Section 5.2. Two-axis wedge expansion, saturation and the elementary divisors of all the blocks.
+      wedge_right.
+    lean: PairFactors.wedge_right
+    module: lean/PairFactors.lean
+    status: proved
+  - source: Section 5.3 and 6.1. Decomposition and transfer from finite coset coordinates. balance.
+    lean: CosetTensor.balance
+    module: lean/CosetTensor.lean
+    status: proved
+  - source: Section 5.3 and 6.1. Decomposition and transfer from finite coset coordinates. descend.
+    lean: CosetTensor.descend
+    module: lean/CosetTensor.lean
+    status: proved
+  - source: Section 5.3 and 6.1. Decomposition and transfer from finite coset coordinates. on_pairs.
+    lean: CosetTensor.on_pairs
+    module: lean/CosetTensor.lean
+    status: proved
+  - source: Section 5.3 and 6.1. Decomposition and transfer from finite coset coordinates. component_balance.
+    lean: CosetTensor.component_balance
+    module: lean/CosetTensor.lean
+    status: proved
+  - source: Section 6.4. Index bound and lifting countably many independent elements after transfer. independent.
+    lean: OrderTransfer.independent
+    module: lean/OrderTransfer.lean
+    status: proved
+  - source: Section 6.4. Index bound and lifting countably many independent elements after transfer. injective_on_socle.
+    lean: OrderTransfer.injective_on_socle
+    module: lean/OrderTransfer.lean
+    status: proved
+  - source: Section 6.2–6.3. Orders, residue permutations, cyclotomic orthogonality and clearing factors.
+      coprime.
+    lean: GeneratorAction.coprime
+    module: lean/GeneratorAction.lean
+    status: proved
+  - source: Section 6.2–6.3. Orders, residue permutations, cyclotomic orthogonality and clearing factors.
+      distinct.
+    lean: GeneratorAction.distinct
+    module: lean/GeneratorAction.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      local_code
+    lean: AllOrders.local_code
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      lift_tests
+    lean: AllOrders.lift_tests
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      delta_mul
+    lean: AllOrders.delta_mul
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      small_bot
+    lean: AllOrders.small_bot
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      small_aug
+    lean: AllOrders.small_aug
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      relay_delta
+    lean: AllOrders.relay_delta
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      block_finite
+    lean: AllOrders.block_finite
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      exceptional_countable
+    lean: AllOrders.exceptional_countable
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      countable_avoidance
+    lean: AllOrders.countable_avoidance
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      vary_entry
+    lean: AllOrders.vary_entry
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      entry_left
+    lean: AllOrders.entry_left
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      ready_aug
+    lean: AllOrders.ready_aug
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      vary_canc
+    lean: AllOrders.vary_canc
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      axis_canc
+    lean: AllOrders.axis_canc
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      axes_canc
+    lean: AllOrders.axes_canc
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      usual_mono
+    lean: AllOrders.usual_mono
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      find_picks
+    lean: AllOrders.find_picks
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.4. Finite relations and countability of exceptional differences over a countable ring.
+      simultaneous
+    lean: AllOrders.simultaneous
+    module: lean/CountableAvoidance.lean
+    status: proved
+  - source: Section 2.3. Residue gaps and the corner order test. step1
+    lean: AllOrders.step1
+    module: lean/OrderDetection.lean
+    status: proved
+  - source: Section 2.3. Residue gaps and the corner order test. extract
+    lean: AllOrders.extract
+    module: lean/OrderDetection.lean
+    status: proved
+  - source: Section 2.3. Residue gaps and the corner order test. residue_off
+    lean: AllOrders.residue_off
+    module: lean/OrderDetection.lean
+    status: proved
+  - source: Section 2.3. Residue gaps and the corner order test. residue_gap
+    lean: AllOrders.residue_gap
+    module: lean/OrderDetection.lean
+    status: proved
+  - source: Section 2.3. Residue gaps and the corner order test. balance_nonzero
+    lean: AllOrders.balance_nonzero
+    module: lean/OrderDetection.lean
+    status: proved
+  - source: Section 2.3. Residue gaps and the corner order test. use_picks
+    lean: AllOrders.use_picks
+    module: lean/OrderDetection.lean
+    status: proved
+  - source: Section 2.3. Residue gaps and the corner order test. series_gap
+    lean: AllOrders.series_gap
+    module: lean/OrderDetection.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. usual_avoid
+    lean: AllOrders.usual_avoid
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. no_relation
+    lean: AllOrders.no_relation
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. many_pads
+    lean: AllOrders.many_pads
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. power_unit
+    lean: AllOrders.power_unit
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. power_mul
+    lean: AllOrders.power_mul
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. power_nat
+    lean: AllOrders.power_nat
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. power_comap
+    lean: AllOrders.power_comap
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. power_diff
+    lean: AllOrders.power_diff
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. power_radical
+    lean: AllOrders.power_radical
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. power_doubles
+    lean: AllOrders.power_doubles
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. step_dvd
+    lean: AllOrders.step_dvd
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. series_sep
+    lean: AllOrders.series_sep
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. power_rise
+    lean: AllOrders.power_rise
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. power_inv
+    lean: AllOrders.power_inv
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. power_ratio
+    lean: AllOrders.power_ratio
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. dip_delta
+    lean: AllOrders.dip_delta
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. dip_mixed
+    lean: AllOrders.dip_mixed
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. power_flat
+    lean: AllOrders.power_flat
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. dip_flat
+    lean: AllOrders.dip_flat
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. map_delta
+    lean: AllOrders.map_delta
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. axis_apart
+    lean: AllOrders.axis_apart
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. axis_vary
+    lean: AllOrders.axis_vary
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. neg_vary
+    lean: AllOrders.neg_vary
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. multiple_vary
+    lean: AllOrders.multiple_vary
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. mixed_vary
+    lean: AllOrders.mixed_vary
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. qready
+    lean: AllOrders.qready
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. agree
+    lean: AllOrders.agree
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. diagTT_left
+    lean: AllOrders.diagTT_left
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. diagTT_right
+    lean: AllOrders.diagTT_right
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. diagTT_kernel
+    lean: AllOrders.diagTT_kernel
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. mu_left
+    lean: AllOrders.mu_left
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. mu_right
+    lean: AllOrders.mu_right
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. mu_dip
+    lean: AllOrders.mu_dip
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. dip_divides
+    lean: AllOrders.dip_divides
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. dip_all
+    lean: AllOrders.dip_all
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. exists_parameters
+    lean: AllOrders.exists_parameters
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.3–2.4. Characters on the two axes and simultaneous regular choices. detect
+    lean: AllOrders.detect
+    module: lean/PrimeCharacters.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. hor_add
+    lean: AllOrders.hor_add
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. ver_add
+    lean: AllOrders.ver_add
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. tdisc
+    lean: AllOrders.tdisc
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. contractD
+    lean: AllOrders.contractD
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. contractG
+    lean: AllOrders.contractG
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. pro_p
+    lean: AllOrders.pro_p
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. gamma_fg
+    lean: AllOrders.gamma_fg
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. hor_nat
+    lean: AllOrders.hor_nat
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. ver_nat
+    lean: AllOrders.ver_nat
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. gamma_dense
+    lean: AllOrders.gamma_dense
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. ge_hor
+    lean: AllOrders.ge_hor
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. ge_ver
+    lean: AllOrders.ge_ver
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. word_injective
+    lean: AllOrders.word_injective
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. word_range
+    lean: AllOrders.word_range
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. gamma_rank
+    lean: AllOrders.gamma_rank
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. continuous_coord_map
+    lean: AllOrders.continuous_coord_map
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. continuous_ge
+    lean: AllOrders.continuous_ge
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. closed_range_mult
+    lean: AllOrders.closed_range_mult
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. integral_axis
+    lean: AllOrders.integral_axis
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. int_hor
+    lean: AllOrders.int_hor
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. int_ver
+    lean: AllOrders.int_ver
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. jet_nat
+    lean: AllOrders.jet_nat
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. jet_coord
+    lean: AllOrders.jet_coord
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. jet_cont
+    lean: AllOrders.jet_cont
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. jet_closed
+    lean: AllOrders.jet_closed
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. has_jet
+    lean: AllOrders.has_jet
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. jets_hor
+    lean: AllOrders.jets_hor
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. jets_ver
+    lean: AllOrders.jets_ver
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. open_vec
+    lean: AllOrders.open_vec
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. vec_mono
+    lean: AllOrders.vec_mono
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. grid_mono
+    lean: AllOrders.grid_mono
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. appr_mod
+    lean: AllOrders.appr_mod
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. appr_mem
+    lean: AllOrders.appr_mem
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Plane topology, group-ring jets and congruence neighborhoods. grid_cofinal
+    lean: AllOrders.grid_cofinal
+    module: lean/PadicPlane.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. series_char
+    lean: AllOrders.series_char
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. xt_period
+    lean: AllOrders.xt_period
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. px_eval
+    lean: AllOrders.px_eval
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. px_trivial
+    lean: AllOrders.px_trivial
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. px_law
+    lean: AllOrders.px_law
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. grid_le_ker
+    lean: AllOrders.grid_le_ker
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. px_step
+    lean: AllOrders.px_step
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. pair_step
+    lean: AllOrders.pair_step
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. pair_hor
+    lean: AllOrders.pair_hor
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. pair_ver
+    lean: AllOrders.pair_ver
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. evScalar
+    lean: AllOrders.evScalar
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. evGroup
+    lean: AllOrders.evGroup
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. evStep
+    lean: AllOrders.evStep
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. ev_compat
+    lean: AllOrders.ev_compat
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. baseComplete
+    lean: AllOrders.baseComplete
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. rho_eval
+    lean: AllOrders.rho_eval
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. rho_hor
+    lean: AllOrders.rho_hor
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. rho_ver
+    lean: AllOrders.rho_ver
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. reduce_axis
+    lean: AllOrders.reduce_axis
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. axisX
+    lean: AllOrders.axisX
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. axisY
+    lean: AllOrders.axisY
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.1. Reduction of integral characters on both axes. choose_all
+    lean: AllOrders.choose_all
+    module: lean/CharacterEvaluation.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. tensor_map_exists
+    lean: AllOrders.tensor_map_exists
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. agree_base
+    lean: AllOrders.agree_base
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. dip_zero_eq
+    lean: AllOrders.dip_zero_eq
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. dip_mixed_eq
+    lean: AllOrders.dip_mixed_eq
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. binds_of_dips
+    lean: AllOrders.binds_of_dips
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. core_binds
+    lean: AllOrders.core_binds
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. jet_agreement
+    lean: AllOrders.jet_agreement
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. eval_jet
+    lean: AllOrders.eval_jet
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. eval_jet_map
+    lean: AllOrders.eval_jet_map
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. dip_multiple
+    lean: AllOrders.dip_multiple
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. factor_spec
+    lean: AllOrders.factor_spec
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. map_factor
+    lean: AllOrders.map_factor
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. map_dip
+    lean: AllOrders.map_dip
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. dip_factor
+    lean: AllOrders.dip_factor
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. grid_vanish
+    lean: AllOrders.grid_vanish
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. grid_factor
+    lean: AllOrders.grid_factor
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. plane_cast
+    lean: AllOrders.plane_cast
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. mod_factor
+    lean: AllOrders.mod_factor
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. grid_survives
+    lean: AllOrders.grid_survives
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 2.2–2.3. The integral grid and its test against the reduced character tensor. direct_sum_shifts
+    lean: AllOrders.direct_sum_shifts
+    module: lean/IntegralTensors.lean
+    status: proved
+  - source: Section 1.1 and 2. Passage to the algebraic tensor and a direct sum indexed by the natural numbers.
+      descend_nonzero
+    lean: AllOrders.descend_nonzero
+    module: lean/ArbitraryOrder.lean
+    status: proved
+  - source: Section 1.1 and 2. Passage to the algebraic tensor and a direct sum indexed by the natural numbers.
+      descend_grid
+    lean: AllOrders.descend_grid
+    module: lean/ArbitraryOrder.lean
+    status: proved
+  - source: Section 1.1 and 2. Passage to the algebraic tensor and a direct sum indexed by the natural numbers.
+      quotient_onto
+    lean: AllOrders.quotient_onto
+    module: lean/ArbitraryOrder.lean
+    status: proved
+  - source: Section 1.1 and 2. Passage to the algebraic tensor and a direct sum indexed by the natural numbers.
+      quotient_ker
+    lean: AllOrders.quotient_ker
+    module: lean/ArbitraryOrder.lean
+    status: proved
+  - source: Section 1.1 and 2. Passage to the algebraic tensor and a direct sum indexed by the natural numbers.
+      quotient_generator
+    lean: AllOrders.quotient_generator
+    module: lean/ArbitraryOrder.lean
+    status: proved
+  - source: Section 1.1 and 2. Passage to the algebraic tensor and a direct sum indexed by the natural numbers.
+      quotient_binds
+    lean: AllOrders.quotient_binds
+    module: lean/ArbitraryOrder.lean
+    status: proved
+  - source: Section 1.1 and 2. Passage to the algebraic tensor and a direct sum indexed by the natural numbers.
+      same_inv
+    lean: AllOrders.same_inv
+    module: lean/ArbitraryOrder.lean
+    status: proved
+  - source: Section 1.1 and 2. Passage to the algebraic tensor and a direct sum indexed by the natural numbers.
+      same_gamma
+    lean: AllOrders.same_gamma
+    module: lean/ArbitraryOrder.lean
+    status: proved
+  - source: Section 1.1 and 2. Passage to the algebraic tensor and a direct sum indexed by the natural numbers.
+      tensor_factors
+    lean: AllOrders.tensor_factors
+    module: lean/ArbitraryOrder.lean
+    status: proved
+  - source: Section 1.1 and 2. Passage to the algebraic tensor and a direct sum indexed by the natural numbers.
+      vanish_bal
+    lean: AllOrders.vanish_bal
+    module: lean/ArbitraryOrder.lean
+    status: proved
+  - source: Section 1.1 and 2. Passage to the algebraic tensor and a direct sum indexed by the natural numbers.
+      embed_for
+    lean: AllOrders.embed_for
+    module: lean/ArbitraryOrder.lean
+    status: proved
+  - source: Section 1.1 and 2. Passage to the algebraic tensor and a direct sum indexed by the natural numbers.
+      countable_sum
+    lean: AllOrders.countable_sum
+    module: lean/ArbitraryOrder.lean
+    status: proved
+  - source: Section 1.1 and 2. Passage to the algebraic tensor and a direct sum indexed by the natural numbers.
+      chosen_family
+    lean: AllOrders.chosen_family
+    module: lean/ArbitraryOrder.lean
+    status: proved
+  - source: Section 1.1 and 2. Passage to the algebraic tensor and a direct sum indexed by the natural numbers.
+      arbitrary_order
+    lean: AllOrders.arbitrary_order
+    module: lean/ArbitraryOrder.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      compatible
+    lean: CompletedMaps.compatible
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      proj_element
+    lean: CompletedMaps.proj_element
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      coarser
+    lean: CompletedMaps.coarser
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      stage_agreement
+    lean: CompletedMaps.stage_agreement
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      linear_ext
+    lean: CompletedMaps.linear_ext
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      integrate_of
+    lean: CompletedMaps.integrate_of
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      linearize
+    lean: CompletedMaps.linearize
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      tracks_id
+    lean: CompletedMaps.tracks_id
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      Tracks.comp
+    lean: CompletedMaps.Tracks.comp
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      tracks_left
+    lean: CompletedMaps.tracks_left
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      tracks_right
+    lean: CompletedMaps.tracks_right
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      maps_ext
+    lean: CompletedMaps.maps_ext
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      extend
+    lean: CompletedMaps.extend
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      element_mul
+    lean: CompletedMaps.element_mul
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      element_one
+    lean: CompletedMaps.element_one
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      left_ext
+    lean: CompletedMaps.left_ext
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      right_ext
+    lean: CompletedMaps.right_ext
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      push_exists
+    lean: CompletedMaps.push_exists
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      tracks_push
+    lean: CompletedMaps.tracks_push
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      push_element
+    lean: CompletedMaps.push_element
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      push_split
+    lean: CompletedMaps.push_split
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      tracks_inc
+    lean: CompletedMaps.tracks_inc
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      inc_element
+    lean: CompletedMaps.inc_element
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      restrict_in
+    lean: CompletedMaps.restrict_in
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      restrict_out
+    lean: CompletedMaps.restrict_out
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      restrict_mul_right
+    lean: CompletedMaps.restrict_mul_right
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      restrict_mul_left
+    lean: CompletedMaps.restrict_mul_left
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      cofinal_in
+    lean: CompletedMaps.cofinal_in
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      restrict_control
+    lean: CompletedMaps.restrict_control
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      tracks_cut
+    lean: CompletedMaps.tracks_cut
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      cut_element
+    lean: CompletedMaps.cut_element
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      cut_in
+    lean: CompletedMaps.cut_in
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      cut_out
+    lean: CompletedMaps.cut_out
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      cut_right
+    lean: CompletedMaps.cut_right
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      cut_left
+    lean: CompletedMaps.cut_left
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      cut_inc
+    lean: CompletedMaps.cut_inc
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      cut_inc_mul
+    lean: CompletedMaps.cut_inc_mul
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      cut_mul_inc
+    lean: CompletedMaps.cut_mul_inc
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      tracks_sum
+    lean: CompletedMaps.tracks_sum
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Continuous group maps, finite coordinates and cutting down to an open subgroup.
+      sum_identity
+    lean: CompletedMaps.sum_identity
+    module: lean/CompletedMaps.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. tracks_lput
+    lean: CompletedMaps.tracks_lput
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. tracks_rput
+    lean: CompletedMaps.tracks_rput
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. tracks_lget
+    lean: CompletedMaps.tracks_lget
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. tracks_rget
+    lean: CompletedMaps.tracks_rget
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. lput_apply
+    lean: CompletedMaps.lput_apply
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. rput_apply
+    lean: CompletedMaps.rput_apply
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. lget_apply
+    lean: CompletedMaps.lget_apply
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. rget_apply
+    lean: CompletedMaps.rget_apply
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. lget_put
+    lean: CompletedMaps.lget_put
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. rget_put
+    lean: CompletedMaps.rget_put
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. lget_other
+    lean: CompletedMaps.lget_other
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. rget_other
+    lean: CompletedMaps.rget_other
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. inc_cut_in
+    lean: CompletedMaps.inc_cut_in
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. lput_element
+    lean: CompletedMaps.lput_element
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. rput_element
+    lean: CompletedMaps.rput_element
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. lget_zero
+    lean: CompletedMaps.lget_zero
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. rget_zero
+    lean: CompletedMaps.rget_zero
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. assemble_left
+    lean: CompletedMaps.assemble_left
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. assemble_right
+    lean: CompletedMaps.assemble_right
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. dense_intersection
+    lean: CompletedMaps.dense_intersection
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. representatives
+    lean: CompletedMaps.representatives
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. change_rep
+    lean: CompletedMaps.change_rep
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. rget_left
+    lean: CompletedMaps.rget_left
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. lget_right
+    lean: CompletedMaps.lget_right
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. rput_left
+    lean: CompletedMaps.rput_left
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. lput_right
+    lean: CompletedMaps.lput_right
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. rget_move
+    lean: CompletedMaps.rget_move
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Left and right coordinates in completed group rings. translate_move
+    lean: CompletedMaps.translate_move
+    module: lean/Cosets.lean
+    status: proved
+  - source: Section 5.3. Functoriality, retractions, products and the ordinary tensor. raw_eq
+    lean: CompletedMaps.raw_eq
+    module: lean/BalancedMaps.lean
+    status: proved
+  - source: Section 5.3. Functoriality, retractions, products and the ordinary tensor. pair_bal
+    lean: CompletedMaps.pair_bal
+    module: lean/BalancedMaps.lean
+    status: proved
+  - source: Section 5.3. Functoriality, retractions, products and the ordinary tensor. raw_induction
+    lean: CompletedMaps.raw_induction
+    module: lean/BalancedMaps.lean
+    status: proved
+  - source: Section 5.3. Functoriality, retractions, products and the ordinary tensor. lift_pair
+    lean: CompletedMaps.lift_pair
+    module: lean/BalancedMaps.lean
+    status: proved
+  - source: Section 5.3. Functoriality, retractions, products and the ordinary tensor. pair_induction
+    lean: CompletedMaps.pair_induction
+    module: lean/BalancedMaps.lean
+    status: proved
+  - source: Section 5.3. Functoriality, retractions, products and the ordinary tensor. tensor_ext
+    lean: CompletedMaps.tensor_ext
+    module: lean/BalancedMaps.lean
+    status: proved
+  - source: Section 5.3. Functoriality, retractions, products and the ordinary tensor. pushTensor_pair
+    lean: CompletedMaps.pushTensor_pair
+    module: lean/BalancedMaps.lean
+    status: proved
+  - source: Section 5.3. Functoriality, retractions, products and the ordinary tensor. summand_of_retraction
+    lean: CompletedMaps.summand_of_retraction
+    module: lean/BalancedMaps.lean
+    status: proved
+  - source: Section 5.3. Functoriality, retractions, products and the ordinary tensor. product_summand
+    lean: CompletedMaps.product_summand
+    module: lean/BalancedMaps.lean
+    status: proved
+  - source: Section 5.3. One and two coset indices for the two balancing subgroups. putBoth_pair
+    lean: CompletedMaps.putBoth_pair
+    module: lean/OpenSubgroups.lean
+    status: proved
+  - source: Section 5.3. One and two coset indices for the two balancing subgroups. getBoth_pair
+    lean: CompletedMaps.getBoth_pair
+    module: lean/OpenSubgroups.lean
+    status: proved
+  - source: Section 5.3. One and two coset indices for the two balancing subgroups. sum_pair
+    lean: CompletedMaps.sum_pair
+    module: lean/OpenSubgroups.lean
+    status: proved
+  - source: Section 5.3. One and two coset indices for the two balancing subgroups. sum_pair_right
+    lean: CompletedMaps.sum_pair_right
+    module: lean/OpenSubgroups.lean
+    status: proved
+  - source: Section 5.3. One and two coset indices for the two balancing subgroups. pair_zero_left
+    lean: CompletedMaps.pair_zero_left
+    module: lean/OpenSubgroups.lean
+    status: proved
+  - source: Section 5.3. One and two coset indices for the two balancing subgroups. inside_formula
+    lean: CompletedMaps.inside_formula
+    module: lean/OpenSubgroups.lean
+    status: proved
+  - source: Section 5.3. One and two coset indices for the two balancing subgroups. normalized_reps
+    lean: CompletedMaps.normalized_reps
+    module: lean/OpenSubgroups.lean
+    status: proved
+  - source: Section 5.3. One and two coset indices for the two balancing subgroups. openPut_pair
+    lean: CompletedMaps.openPut_pair
+    module: lean/OpenSubgroups.lean
+    status: proved
+  - source: Section 5.3. One and two coset indices for the two balancing subgroups. openSum_apply
+    lean: CompletedMaps.openSum_apply
+    module: lean/OpenSubgroups.lean
+    status: proved
+  - source: Section 5.3. One and two coset indices for the two balancing subgroups. openSum_bal
+    lean: CompletedMaps.openSum_bal
+    module: lean/OpenSubgroups.lean
+    status: proved
+  - source: Section 5.3. One and two coset indices for the two balancing subgroups. openGet_pair
+    lean: CompletedMaps.openGet_pair
+    module: lean/OpenSubgroups.lean
+    status: proved
+  - source: Section 5.3. One and two coset indices for the two balancing subgroups. inc_one
+    lean: CompletedMaps.inc_one
+    module: lean/OpenSubgroups.lean
+    status: proved
+  - source: Section 5.3. One and two coset indices for the two balancing subgroups. openGet_first
+    lean: CompletedMaps.openGet_first
+    module: lean/OpenSubgroups.lean
+    status: proved
+  - source: Section 5.3. One and two coset indices for the two balancing subgroups. open_rebuild_one
+    lean: CompletedMaps.open_rebuild_one
+    module: lean/OpenSubgroups.lean
+    status: proved
+  - source: Section 5.3. One and two coset indices for the two balancing subgroups. open_rebuild
+    lean: CompletedMaps.open_rebuild
+    module: lean/OpenSubgroups.lean
+    status: proved
+  - source: Section 5.3. One and two coset indices for the two balancing subgroups. open_formula
+    lean: CompletedMaps.open_formula
+    module: lean/OpenSubgroups.lean
+    status: proved
+  - source: Section 5.3. Collapse of the tensor over a dense subgroup of a finite group. monoid_torsion_free
+    lean: CompletedMaps.monoid_torsion_free
+    module: lean/FiniteTensor.lean
+    status: proved
+  - source: Section 5.3. Collapse of the tensor over a dense subgroup of a finite group. completed_torsion_free
+    lean: CompletedMaps.completed_torsion_free
+    module: lean/FiniteTensor.lean
+    status: proved
+  - source: Section 5.3. Collapse of the tensor over a dense subgroup of a finite group. collapse_pair
+    lean: CompletedMaps.collapse_pair
+    module: lean/FiniteTensor.lean
+    status: proved
+  - source: Section 5.3. Collapse of the tensor over a dense subgroup of a finite group. proj_trivial_injective
+    lean: CompletedMaps.proj_trivial_injective
+    module: lean/FiniteTensor.lean
+    status: proved
+  - source: Section 5.3. Collapse of the tensor over a dense subgroup of a finite group. finiteAt_all
+    lean: CompletedMaps.finiteAt_all
+    module: lean/FiniteTensor.lean
+    status: proved
+  - source: Section 5.3. Collapse of the tensor over a dense subgroup of a finite group. one_pair
+    lean: CompletedMaps.one_pair
+    module: lean/FiniteTensor.lean
+    status: proved
+  - source: Section 5.3. Collapse of the tensor over a dense subgroup of a finite group. finite_formula
+    lean: CompletedMaps.finite_formula
+    module: lean/FiniteTensor.lean
+    status: proved
+  - source: Section 5.3. Collapse of the tensor over a dense subgroup of a finite group. finite_torsion_free
+    lean: CompletedMaps.finite_torsion_free
+    module: lean/FiniteTensor.lean
+    status: proved
+  - source: Section 6.1. Finite-index transfer and the index multiple. project_pair
+    lean: CompletedMaps.project_pair
+    module: lean/Transfer.lean
+    status: proved
+  - source: Section 6.1. Finite-index transfer and the index multiple. below
+    lean: CompletedMaps.below
+    module: lean/Transfer.lean
+    status: proved
+  - source: Section 6.1. Finite-index transfer and the index multiple. termMap_apply
+    lean: CompletedMaps.termMap_apply
+    module: lean/Transfer.lean
+    status: proved
+  - source: Section 6.1. Finite-index transfer and the index multiple. term_move
+    lean: CompletedMaps.term_move
+    module: lean/Transfer.lean
+    status: proved
+  - source: Section 6.1. Finite-index transfer and the index multiple. term_congr
+    lean: CompletedMaps.term_congr
+    module: lean/Transfer.lean
+    status: proved
+  - source: Section 6.1. Finite-index transfer and the index multiple. transferSum_apply
+    lean: CompletedMaps.transferSum_apply
+    module: lean/Transfer.lean
+    status: proved
+  - source: Section 6.1. Finite-index transfer and the index multiple. transferSum_bal
+    lean: CompletedMaps.transferSum_bal
+    module: lean/Transfer.lean
+    status: proved
+  - source: Section 6.1. Finite-index transfer and the index multiple. transfer_pair
+    lean: CompletedMaps.transfer_pair
+    module: lean/Transfer.lean
+    status: proved
+  - source: Section 6.1. Finite-index transfer and the index multiple. transfer_independent
+    lean: CompletedMaps.transfer_independent
+    module: lean/Transfer.lean
+    status: proved
+  - source: Section 6.1. Finite-index transfer and the index multiple. project_term
+    lean: CompletedMaps.project_term
+    module: lean/Transfer.lean
+    status: proved
+  - source: Section 6.1. Finite-index transfer and the index multiple. project_transfer_pair
+    lean: CompletedMaps.project_transfer_pair
+    module: lean/Transfer.lean
+    status: proved
+  - source: Section 6.1. Finite-index transfer and the index multiple. project_transfer
+    lean: CompletedMaps.project_transfer
+    module: lean/Transfer.lean
+    status: proved
+  - source: Section 6.1. Finite-index transfer and the index multiple. closure_open
+    lean: CompletedMaps.closure_open
+    module: lean/Transfer.lean
+    status: proved
+  - source: Section 6.1. Finite-index transfer and the index multiple. inside_of_le
+    lean: CompletedMaps.inside_of_le
+    module: lean/Transfer.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. mem_sectionGroup
+    lean: Survival.mem_sectionGroup
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. killed
+    lean: Survival.killed
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. finite_fiber
+    lean: Survival.finite_fiber
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. finite_bounded
+    lean: Survival.finite_bounded
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. section_at
+    lean: Survival.section_at
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. finite_product
+    lean: Survival.finite_product
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. kill_cyclic
+    lean: Survival.kill_cyclic
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. kill_sum
+    lean: Survival.kill_sum
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. singles_infinite
+    lean: Survival.singles_infinite
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. section_infinite
+    lean: Survival.section_infinite
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. Copies.map
+    lean: Survival.Copies.map
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. space_copies
+    lean: Survival.space_copies
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. cyclic_one
+    lean: Survival.cyclic_one
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. lastDigit_one
+    lean: Survival.lastDigit_one
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. lastDigit_range
+    lean: Survival.lastDigit_range
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. lastMap_range
+    lean: Survival.lastMap_range
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. ext_cyclic
+    lean: Survival.ext_cyclic
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. lastMap_one
+    lean: Survival.lastMap_one
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. lifted_map
+    lean: Survival.lifted_map
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. detect_injective
+    lean: Survival.detect_injective
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. injective_lift
+    lean: Survival.injective_lift
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. copies_succ
+    lean: Survival.copies_succ
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. index_bound
+    lean: Survival.index_bound
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. survive
+    lean: Survival.survive
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. survive_subgroup
+    lean: Survival.survive_subgroup
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 6.1. Passage through a finite-index subgroup with a bounded loss of order. from_open
+    lean: Survival.from_open
+    module: lean/Survival.lean
+    status: proved
+  - source: Section 2.1. Flatness of power series and of the polynomial tensor. flat_series
+    lean: PlaneAlgebra.flat_series
+    module: lean/SeriesFlat.lean
+    status: proved
+  - source: Section 2.1. Flatness of power series and of the polynomial tensor. flat_both
+    lean: PlaneAlgebra.flat_both
+    module: lean/SeriesFlat.lean
+    status: proved
+  - source: Section 2.1. Flatness of power series and of the polynomial tensor. regular_monomial
+    lean: PlaneAlgebra.regular_monomial
+    module: lean/SeriesFlat.lean
+    status: proved
+  - source: Section 2.1. Flatness of power series and of the polynomial tensor. regular_power
+    lean: PlaneAlgebra.regular_power
+    module: lean/SeriesFlat.lean
+    status: proved
+  - source: Section 2.1. Flatness of power series and of the polynomial tensor. on_polynomial
+    lean: PlaneAlgebra.on_polynomial
+    module: lean/SeriesFlat.lean
+    status: proved
+  - source: Section 2.1. Flatness of power series and of the polynomial tensor. on_variable
+    lean: PlaneAlgebra.on_variable
+    module: lean/SeriesFlat.lean
+    status: proved
+  - source: Section 2.1. Flatness of power series and of the polynomial tensor. on_scalar
+    lean: PlaneAlgebra.on_scalar
+    module: lean/SeriesFlat.lean
+    status: proved
+  - source: Section 2.1. Flatness of power series and of the polynomial tensor. cancel_power
+    lean: PlaneAlgebra.cancel_power
+    module: lean/SeriesFlat.lean
+    status: proved
+  - source: Section 2.1. Flatness of power series and of the polynomial tensor. jet_difference
+    lean: PlaneAlgebra.jet_difference
+    module: lean/SeriesFlat.lean
+    status: proved
+  - source: Section 2.1. Flatness of power series and of the polynomial tensor. axis_unique
+    lean: PlaneAlgebra.axis_unique
+    module: lean/SeriesFlat.lean
+    status: proved
+  - source: Section 2.1. Flatness of power series and of the polynomial tensor. next_x
+    lean: PlaneAlgebra.next_x
+    module: lean/SeriesFlat.lean
+    status: proved
+  - source: Section 2.1. Flatness of power series and of the polynomial tensor. next_y
+    lean: PlaneAlgebra.next_y
+    module: lean/SeriesFlat.lean
+    status: proved
+  - source: Section 2.1. Flatness of power series and of the polynomial tensor. completion_zero
+    lean: PlaneAlgebra.completion_zero
+    module: lean/SeriesFlat.lean
+    status: proved
+  - source: Section 2.1. Flatness of power series and of the polynomial tensor. scalar_regular
+    lean: PlaneAlgebra.scalar_regular
+    module: lean/SeriesFlat.lean
+    status: proved
+  - source: Section 2.1. Flatness of power series and of the polynomial tensor. both_torsion_free
+    lean: PlaneAlgebra.both_torsion_free
+    module: lean/SeriesFlat.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. vars_image
+    lean: PlaneAlgebra.vars_image
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. low_zero
+    lean: PlaneAlgebra.low_zero
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. finite_rho
+    lean: PlaneAlgebra.finite_rho
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. low_rho
+    lean: PlaneAlgebra.low_rho
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. rho_scalar
+    lean: PlaneAlgebra.rho_scalar
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. realize_X
+    lean: PlaneAlgebra.realize_X
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. rho_axis
+    lean: PlaneAlgebra.rho_axis
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. rho_realize
+    lean: PlaneAlgebra.rho_realize
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. low_realize
+    lean: PlaneAlgebra.low_realize
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. sample_value
+    lean: PlaneAlgebra.sample_value
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. representative
+    lean: PlaneAlgebra.representative
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. poly_onto
+    lean: PlaneAlgebra.poly_onto
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. poly_mod
+    lean: PlaneAlgebra.poly_mod
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. red_ext
+    lean: PlaneAlgebra.red_ext
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. stage_red_ext
+    lean: PlaneAlgebra.stage_red_ext
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. stage_red_scalar
+    lean: PlaneAlgebra.stage_red_scalar
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. stage_red_ge
+    lean: PlaneAlgebra.stage_red_ge
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. redEval_X
+    lean: PlaneAlgebra.redEval_X
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. redEval_C
+    lean: PlaneAlgebra.redEval_C
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. red_on_poly
+    lean: PlaneAlgebra.red_on_poly
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. stage_exponent
+    lean: PlaneAlgebra.stage_exponent
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. stage_power
+    lean: PlaneAlgebra.stage_power
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. stage_nilpotent
+    lean: PlaneAlgebra.stage_nilpotent
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. stage_bound
+    lean: PlaneAlgebra.stage_bound
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. approx_two
+    lean: PlaneAlgebra.approx_two
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. vanish_stage
+    lean: PlaneAlgebra.vanish_stage
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Approximation through finite group-ring stages. rho_ext
+    lean: PlaneAlgebra.rho_ext
+    module: lean/StageApproximation.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. cluster
+    lean: PlaneAlgebra.cluster
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. near_residue
+    lean: PlaneAlgebra.near_residue
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. as_series
+    lean: PlaneAlgebra.as_series
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. map_graph
+    lean: PlaneAlgebra.map_graph
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. reduce_formal
+    lean: PlaneAlgebra.reduce_formal
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. faithful
+    lean: PlaneAlgebra.faithful
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. on_poly
+    lean: PlaneAlgebra.on_poly
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. scalar_divisible
+    lean: PlaneAlgebra.scalar_divisible
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. stage_divisible
+    lean: PlaneAlgebra.stage_divisible
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. killed_digit
+    lean: PlaneAlgebra.killed_digit
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. eval_divisible
+    lean: PlaneAlgebra.eval_divisible
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. compatible_cluster
+    lean: PlaneAlgebra.compatible_cluster
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. limit_exists
+    lean: PlaneAlgebra.limit_exists
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. full
+    lean: PlaneAlgebra.full
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. iwasawa_axis
+    lean: PlaneAlgebra.iwasawa_axis
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. iwasawa_sample
+    lean: PlaneAlgebra.iwasawa_sample
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. coefficient_control
+    lean: PlaneAlgebra.coefficient_control
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. contract_bound
+    lean: PlaneAlgebra.contract_bound
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. stage_near
+    lean: PlaneAlgebra.stage_near
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. continuous_character
+    lean: PlaneAlgebra.continuous_character
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. power_limit
+    lean: PlaneAlgebra.power_limit
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1. Integral power series isomorphism on the p-adic plane. formal_statement
+    lean: PlaneAlgebra.formal_statement
+    module: lean/Iwasawa.lean
+    status: proved
+  - source: Section 2.1–2.2. Characters and division along each axis. char_mul
+    lean: PlaneAlgebra.char_mul
+    module: lean/AxisDifference.lean
+    status: proved
+  - source: Section 2.1–2.2. Characters and division along each axis. char_one
+    lean: PlaneAlgebra.char_one
+    module: lean/AxisDifference.lean
+    status: proved
+  - source: Section 2.1–2.2. Characters and division along each axis. ax_jet
+    lean: PlaneAlgebra.ax_jet
+    module: lean/AxisDifference.lean
+    status: proved
+  - source: Section 2.1–2.2. Characters and division along each axis. jet_poly
+    lean: PlaneAlgebra.jet_poly
+    module: lean/AxisDifference.lean
+    status: proved
+  - source: Section 2.1–2.2. Characters and division along each axis. ax_coordinate
+    lean: PlaneAlgebra.ax_coordinate
+    module: lean/AxisDifference.lean
+    status: proved
+  - source: Section 2.1–2.2. Characters and division along each axis. axis_jets
+    lean: PlaneAlgebra.axis_jets
+    module: lean/AxisDifference.lean
+    status: proved
+  - source: Section 2.1–2.2. Characters and division along each axis. difference_factor
+    lean: PlaneAlgebra.difference_factor
+    module: lean/AxisDifference.lean
+    status: proved
+  - source: Section 2.1–2.2. Characters and division along each axis. axis_quotient
+    lean: PlaneAlgebra.axis_quotient
+    module: lean/AxisDifference.lean
+    status: proved
+  - source: Section 2.1–2.2. Characters and division along each axis. completed_difference
+    lean: PlaneAlgebra.completed_difference
+    module: lean/AxisDifference.lean
+    status: proved
+  - source: Section 2.1–2.2. Characters and division along each axis. ratio_mul
+    lean: PlaneAlgebra.ratio_mul
+    module: lean/AxisDifference.lean
+    status: proved
+  - source: Section 2.1–2.2. Characters and division along each axis. difference_one
+    lean: PlaneAlgebra.difference_one
+    module: lean/AxisDifference.lean
+    status: proved
+  - source: Section 2.1–2.2. Characters and division along each axis. ratio_power
+    lean: PlaneAlgebra.ratio_power
+    module: lean/AxisDifference.lean
+    status: proved
+  - source: Section 2.1–2.2. Characters and division along each axis. ratio_unit
+    lean: PlaneAlgebra.ratio_unit
+    module: lean/AxisDifference.lean
+    status: proved
+  - source: Section 2.1–2.2. Characters and division along each axis. difference_sub
+    lean: PlaneAlgebra.difference_sub
+    module: lean/AxisDifference.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. compare
+    lean: RingBalance.compare
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. Generated.quotient
+    lean: RingBalance.Generated.quotient
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. Generated.reindex
+    lean: RingBalance.Generated.reindex
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. balanced
+    lean: RingBalance.balanced
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. pure
+    lean: RingBalance.pure
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. generated
+    lean: RingBalance.generated
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. of_agree
+    lean: RingBalance.of_agree
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. Factors.reindex
+    lean: RingBalance.Factors.reindex
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. Factors.kill
+    lean: RingBalance.Factors.kill
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. canonical
+    lean: RingBalance.canonical
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. Presents.equiv
+    lean: RingBalance.Presents.equiv
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. Presents.change
+    lean: RingBalance.Presents.change
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. Presents.rename
+    lean: RingBalance.Presents.rename
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. Presents.add
+    lean: RingBalance.Presents.add
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. transfer_ideal
+    lean: RingBalance.transfer_ideal
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. descend
+    lean: RingBalance.descend
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. kill_nat
+    lean: RingBalance.kill_nat
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. quotient_nat
+    lean: RingBalance.quotient_nat
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Universal presentations of commutative rings by balancing equations. reduce_equiv
+    lean: RingBalance.reduce_equiv
+    module: lean/RingPresentations.lean
+    status: proved
+  - source: Section 2.1. Polynomial balancing, equations and reduction modulo a prime power. residue_onto
+    lean: PlaneAlgebra.residue_onto
+    module: lean/PolynomialTensor.lean
+    status: proved
+  - source: Section 2.1. Polynomial balancing, equations and reduction modulo a prime power. red_onto
+    lean: PlaneAlgebra.red_onto
+    module: lean/PolynomialTensor.lean
+    status: proved
+  - source: Section 2.1. Polynomial balancing, equations and reduction modulo a prime power. red_kernel
+    lean: PlaneAlgebra.red_kernel
+    module: lean/PolynomialTensor.lean
+    status: proved
+  - source: Section 2.1. Polynomial balancing, equations and reduction modulo a prime power. map_poly
+    lean: PlaneAlgebra.map_poly
+    module: lean/PolynomialTensor.lean
+    status: proved
+  - source: Section 2.1. Polynomial balancing, equations and reduction modulo a prime power. polys_image
+    lean: PlaneAlgebra.polys_image
+    module: lean/PolynomialTensor.lean
+    status: proved
+  - source: Section 2.1. Polynomial balancing, equations and reduction modulo a prime power. polynomial_tensor
+    lean: PlaneAlgebra.polynomial_tensor
+    module: lean/PolynomialTensor.lean
+    status: proved
+  - source: Section 2.1. Polynomial balancing, equations and reduction modulo a prime power. poly_reduce
+    lean: PlaneAlgebra.poly_reduce
+    module: lean/PolynomialTensor.lean
+    status: proved
+  - source: Section 2.1. Polynomial balancing, equations and reduction modulo a prime power. on_polys
+    lean: PlaneAlgebra.on_polys
+    module: lean/PolynomialTensor.lean
+    status: proved
+  - source: Section 2.1. Polynomial balancing, equations and reduction modulo a prime power. axes_polys
+    lean: PlaneAlgebra.axes_polys
+    module: lean/PolynomialTensor.lean
+    status: proved
+  - source: Section 2.1. Polynomial balancing, equations and reduction modulo a prime power. diff_identity
+    lean: PlaneAlgebra.diff_identity
+    module: lean/PolynomialTensor.lean
+    status: proved
+  - source: Section 2.1. Polynomial balancing, equations and reduction modulo a prime power. equation_present
+    lean: PlaneAlgebra.equation_present
+    module: lean/PolynomialTensor.lean
+    status: proved
+  - source: Section 2.1. Polynomial balancing, equations and reduction modulo a prime power. reduction_apply
+    lean: PlaneAlgebra.reduction_apply
+    module: lean/PolynomialTensor.lean
+    status: proved
+  - source: Section 2.1. Polynomial balancing, equations and reduction modulo a prime power. reduce_presentation
+    lean: PlaneAlgebra.reduce_presentation
+    module: lean/PolynomialTensor.lean
+    status: proved
+  - source: Section 2.1. Polynomial balancing, equations and reduction modulo a prime power. model_reduce
+    lean: PlaneAlgebra.model_reduce
+    module: lean/PolynomialTensor.lean
+    status: proved
+  - source: Section 2.1. Comparison of the ordinary subgroup tensor with the ring of equations. scalar_in
+    lean: PlaneAlgebra.scalar_in
+    module: lean/GroupEquations.lean
+    status: proved
+  - source: Section 2.1. Comparison of the ordinary subgroup tensor with the ring of equations. char_in
+    lean: PlaneAlgebra.char_in
+    module: lean/GroupEquations.lean
+    status: proved
+  - source: Section 2.1. Comparison of the ordinary subgroup tensor with the ring of equations. agree_group
+    lean: PlaneAlgebra.agree_group
+    module: lean/GroupEquations.lean
+    status: proved
+  - source: Section 2.1. Comparison of the ordinary subgroup tensor with the ring of equations. char_closure
+    lean: PlaneAlgebra.char_closure
+    module: lean/GroupEquations.lean
+    status: proved
+  - source: Section 2.1. Comparison of the ordinary subgroup tensor with the ring of equations. agree_equations
+    lean: PlaneAlgebra.agree_equations
+    module: lean/GroupEquations.lean
+    status: proved
+  - source: Section 2.1. Comparison of the ordinary subgroup tensor with the ring of equations. literal
+    lean: PlaneAlgebra.literal
+    module: lean/GroupEquations.lean
+    status: proved
+  - source: Section 2.1. Comparison of the ordinary subgroup tensor with the ring of equations. literal_equations
+    lean: PlaneAlgebra.literal_equations
+    module: lean/GroupEquations.lean
+    status: proved
+  - source: Section 2.1. Comparison of the ordinary subgroup tensor with the ring of equations. quotient_equations
+    lean: PlaneAlgebra.quotient_equations
+    module: lean/GroupEquations.lean
+    status: proved
+  - source: Section 2.1. Comparison of the ordinary subgroup tensor with the ring of equations. literal_reduce
+    lean: PlaneAlgebra.literal_reduce
+    module: lean/GroupEquations.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. c_pos
+    lean: TwoGenerators.c_pos
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. r_sub
+    lean: TwoGenerators.r_sub
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. dvd_r_sub
+    lean: TwoGenerators.dvd_r_sub
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. not_dvd_r
+    lean: TwoGenerators.not_dvd_r
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. lift_exponent
+    lean: TwoGenerators.lift_exponent
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. valuation
+    lean: TwoGenerators.valuation
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. period_int
+    lean: TwoGenerators.period_int
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. period
+    lean: TwoGenerators.period
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. period_N
+    lean: TwoGenerators.period_N
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. order_r
+    lean: TwoGenerators.order_r
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. phase_nat
+    lean: TwoGenerators.phase_nat
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. phase_add
+    lean: TwoGenerators.phase_add
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. phase_one
+    lean: TwoGenerators.phase_one
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. phase_zero
+    lean: TwoGenerators.phase_zero
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. phase_inv
+    lean: TwoGenerators.phase_inv
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. phase_inj
+    lean: TwoGenerators.phase_inj
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. scale_zero
+    lean: TwoGenerators.scale_zero
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. stretch_nat
+    lean: TwoGenerators.stretch_nat
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. phase_offset
+    lean: TwoGenerators.phase_offset
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. phase_range
+    lean: TwoGenerators.phase_range
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. w_mul
+    lean: TwoGenerators.w_mul
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. w_killed
+    lean: TwoGenerators.w_killed
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. stretch_inj
+    lean: TwoGenerators.stretch_inj
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. divides_w
+    lean: TwoGenerators.divides_w
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. phase_w
+    lean: TwoGenerators.phase_w
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. step_off
+    lean: TwoGenerators.step_off
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. distinct_small
+    lean: TwoGenerators.distinct_small
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. w_lt
+    lean: TwoGenerators.w_lt
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. w_ne
+    lean: TwoGenerators.w_ne
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. d_eq
+    lean: TwoGenerators.d_eq
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. totient_eq
+    lean: TwoGenerators.totient_eq
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. size_b
+    lean: TwoGenerators.size_b
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. Orders and cyclotomic periods of the finite action. size_two
+    lean: TwoGenerators.size_two
+    module: lean/CyclotomicPeriod.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.i_mul
+    lean: TwoGenerators.PT.i_mul
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.j_mul
+    lean: TwoGenerators.PT.j_mul
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.i_one
+    lean: TwoGenerators.PT.i_one
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.j_one
+    lean: TwoGenerators.PT.j_one
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.cardinal
+    lean: TwoGenerators.PT.cardinal
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.p_group
+    lean: TwoGenerators.PT.p_group
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.mul_zero_j
+    lean: TwoGenerators.PT.mul_zero_j
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.mul_zero_i
+    lean: TwoGenerators.PT.mul_zero_i
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.pow_A
+    lean: TwoGenerators.PT.pow_A
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.pow_B
+    lean: TwoGenerators.PT.pow_B
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.normal_form
+    lean: TwoGenerators.PT.normal_form
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.generate
+    lean: TwoGenerators.PT.generate
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.commute_generators
+    lean: TwoGenerators.PT.commute_generators
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.aff_one
+    lean: TwoGenerators.PT.aff_one
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.aff_mul
+    lean: TwoGenerators.PT.aff_mul
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.shift_one
+    lean: TwoGenerators.PT.shift_one
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.shift_mul
+    lean: TwoGenerators.PT.shift_mul
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.aff_w
+    lean: TwoGenerators.PT.aff_w
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.aff_faithful
+    lean: TwoGenerators.PT.aff_faithful
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. The finite affine p-group and its action. PT.act_single
+    lean: TwoGenerators.PT.act_single
+    module: lean/AffineGroup.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. col_apply
+    lean: TwoGenerators.col_apply
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. at_zero
+    lean: TwoGenerators.at_zero
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. act_col
+    lean: TwoGenerators.act_col
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. shift_col
+    lean: TwoGenerators.shift_col
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. col_tel
+    lean: TwoGenerators.col_tel
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. col_rel
+    lean: TwoGenerators.col_rel
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. sample_col
+    lean: TwoGenerators.sample_col
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. on_target
+    lean: TwoGenerators.on_target
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. off_target
+    lean: TwoGenerators.off_target
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. cross_term
+    lean: TwoGenerators.cross_term
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. separate
+    lean: TwoGenerators.separate
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. recover
+    lean: TwoGenerators.recover
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. from_basis
+    lean: TwoGenerators.from_basis
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. val_col
+    lean: TwoGenerators.val_col
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. val_basis
+    lean: TwoGenerators.val_basis
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. leading
+    lean: TwoGenerators.leading
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. below
+    lean: TwoGenerators.below
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. independent_col
+    lean: TwoGenerators.independent_col
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. columns_inj
+    lean: TwoGenerators.columns_inj
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. columns_single
+    lean: TwoGenerators.columns_single
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Integral column operations in the cyclotomic construction. col_in_range
+    lean: TwoGenerators.col_in_range
+    module: lean/IntegralColumns.lean
+    status: proved
+  - source: Section 6.2. Isolation of the selected columns. norm_col
+    lean: TwoGenerators.norm_col
+    module: lean/PureColumns.lean
+    status: proved
+  - source: Section 6.2. Isolation of the selected columns. norm_pack
+    lean: TwoGenerators.norm_pack
+    module: lean/PureColumns.lean
+    status: proved
+  - source: Section 6.2. Isolation of the selected columns. aa
+    lean: TwoGenerators.aa
+    module: lean/PureColumns.lean
+    status: proved
+  - source: Section 6.2. Isolation of the selected columns. commute_norm
+    lean: TwoGenerators.commute_norm
+    module: lean/PureColumns.lean
+    status: proved
+  - source: Section 6.2. Isolation of the selected columns. telescope
+    lean: TwoGenerators.telescope
+    module: lean/PureColumns.lean
+    status: proved
+  - source: Section 6.2. Isolation of the selected columns. lift_p
+    lean: TwoGenerators.lift_p
+    module: lean/PureColumns.lean
+    status: proved
+  - source: Section 6.2. Isolation of the selected columns. twice
+    lean: TwoGenerators.twice
+    module: lean/PureColumns.lean
+    status: proved
+  - source: Section 6.2. Isolation of the selected columns. pure_generator
+    lean: TwoGenerators.pure_generator
+    module: lean/PureColumns.lean
+    status: proved
+  - source: Section 6.2. Isolation of the selected columns. pure_column
+    lean: TwoGenerators.pure_column
+    module: lean/PureColumns.lean
+    status: proved
+  - source: Section 6.2–6.3. The two generating lifts and the recovered translations. x_mem
+    lean: TwoGenerators.x_mem
+    module: lean/TwoLifts.lean
+    status: proved
+  - source: Section 6.2–6.3. The two generating lifts and the recovered translations. y_mem
+    lean: TwoGenerators.y_mem
+    module: lean/TwoLifts.lean
+    status: proved
+  - source: Section 6.2–6.3. The two generating lifts and the recovered translations. right_pow
+    lean: TwoGenerators.right_pow
+    module: lean/TwoLifts.lean
+    status: proved
+  - source: Section 6.2–6.3. The two generating lifts and the recovered translations. lift_element
+    lean: TwoGenerators.lift_element
+    module: lean/TwoLifts.lean
+    status: proved
+  - source: Section 6.2–6.3. The two generating lifts and the recovered translations. cancel_right
+    lean: TwoGenerators.cancel_right
+    module: lean/TwoLifts.lean
+    status: proved
+  - source: Section 6.2–6.3. The two generating lifts and the recovered translations. conjugate
+    lean: TwoGenerators.conjugate
+    module: lean/TwoLifts.lean
+    status: proved
+  - source: Section 6.2–6.3. The two generating lifts and the recovered translations. stable
+    lean: TwoGenerators.stable
+    module: lean/TwoLifts.lean
+    status: proved
+  - source: Section 6.2–6.3. The two generating lifts and the recovered translations. fst_mul
+    lean: TwoGenerators.fst_mul
+    module: lean/TwoLifts.lean
+    status: proved
+  - source: Section 6.2–6.3. The two generating lifts and the recovered translations. fst_X_pow
+    lean: TwoGenerators.fst_X_pow
+    module: lean/TwoLifts.lean
+    status: proved
+  - source: Section 6.2–6.3. The two generating lifts and the recovered translations. word_eq
+    lean: TwoGenerators.word_eq
+    module: lean/TwoLifts.lean
+    status: proved
+  - source: Section 6.2–6.3. The two generating lifts and the recovered translations. word_mem
+    lean: TwoGenerators.word_mem
+    module: lean/TwoLifts.lean
+    status: proved
+  - source: Section 6.2–6.3. The two generating lifts and the recovered translations. word_front
+    lean: TwoGenerators.word_front
+    module: lean/TwoLifts.lean
+    status: proved
+  - source: Section 6.2–6.3. The two generating lifts and the recovered translations. still_A
+    lean: TwoGenerators.still_A
+    module: lean/TwoLifts.lean
+    status: proved
+  - source: Section 6.2–6.3. The two generating lifts and the recovered translations. strip
+    lean: TwoGenerators.strip
+    module: lean/TwoLifts.lean
+    status: proved
+  - source: Section 6.2–6.3. The two generating lifts and the recovered translations. pure_pack
+    lean: TwoGenerators.pure_pack
+    module: lean/TwoLifts.lean
+    status: proved
+  - source: Section 6.2–6.3. The two generating lifts and the recovered translations. pure
+    lean: TwoGenerators.pure
+    module: lean/TwoLifts.lean
+    status: proved
+  - source: Section 6.4. Index bounds for the recovered translations. exponent_mod
+    lean: TwoGenerators.exponent_mod
+    module: lean/GeneratorIndex.lean
+    status: proved
+  - source: Section 6.4. Index bounds for the recovered translations. combine_range
+    lean: TwoGenerators.combine_range
+    module: lean/GeneratorIndex.lean
+    status: proved
+  - source: Section 6.4. Index bounds for the recovered translations. combine_dvd
+    lean: TwoGenerators.combine_dvd
+    module: lean/GeneratorIndex.lean
+    status: proved
+  - source: Section 6.4. Index bounds for the recovered translations. index_bound
+    lean: TwoGenerators.index_bound
+    module: lean/GeneratorIndex.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. basis_mem
+    lean: TwoGenerators.basis_mem
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. col_mem
+    lean: TwoGenerators.col_mem
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. column_mem
+    lean: TwoGenerators.column_mem
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. pack_mem
+    lean: TwoGenerators.pack_mem
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. lattice_stable
+    lean: TwoGenerators.lattice_stable
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. fst_mem
+    lean: TwoGenerators.fst_mem
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. translations_le
+    lean: TwoGenerators.translations_le
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. inBasis_mem
+    lean: TwoGenerators.inBasis_mem
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. lattice_front
+    lean: TwoGenerators.lattice_front
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. representatives
+    lean: TwoGenerators.representatives
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. cost_ge
+    lean: TwoGenerators.cost_ge
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. uniform_index
+    lean: TwoGenerators.uniform_index
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. finite_index
+    lean: TwoGenerators.finite_index
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. generated_fg
+    lean: TwoGenerators.generated_fg
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. translations_fg
+    lean: TwoGenerators.translations_fg
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. back_fg
+    lean: TwoGenerators.back_fg
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. lattice_eval
+    lean: TwoGenerators.lattice_eval
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. restrict_inj
+    lean: TwoGenerators.restrict_inj
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.1–6.4. Products of the underlying lattices and transfer to the generated group. restrict_range
+    lean: TwoGenerators.restrict_range
+    module: lean/ProductLattice.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. cont_left
+    lean: TwoGenerators.cont_left
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. cont_right
+    lean: TwoGenerators.cont_right
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. cont_inl
+    lean: TwoGenerators.cont_inl
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. cont_move
+    lean: TwoGenerators.cont_move
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. varies
+    lean: TwoGenerators.varies
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. cont_pair
+    lean: TwoGenerators.cont_pair
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. cont_col
+    lean: TwoGenerators.cont_col
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. cont_front
+    lean: TwoGenerators.cont_front
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. base_col
+    lean: TwoGenerators.base_col
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. ambient_col
+    lean: TwoGenerators.ambient_col
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. quotient_Y
+    lean: TwoGenerators.quotient_Y
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. compare_Y
+    lean: TwoGenerators.compare_Y
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. ambient_le
+    lean: TwoGenerators.ambient_le
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. ambient_fixed
+    lean: TwoGenerators.ambient_fixed
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. cont_columns
+    lean: TwoGenerators.cont_columns
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. full_lattice
+    lean: TwoGenerators.full_lattice
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Topology of the ambient semidirect product. full_base
+    lean: TwoGenerators.full_base
+    module: lean/AffineTopology.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. unit_r
+    lean: TwoGenerators.unit_r
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. digit_mul
+    lean: TwoGenerators.digit_mul
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. digit_inv
+    lean: TwoGenerators.digit_inv
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. digit_one
+    lean: TwoGenerators.digit_one
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. zed_scale
+    lean: TwoGenerators.zed_scale
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. zed_digit
+    lean: TwoGenerators.zed_digit
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. good_one
+    lean: TwoGenerators.good_one
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. shift_phase
+    lean: TwoGenerators.shift_phase
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. good_mul
+    lean: TwoGenerators.good_mul
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. good_inv
+    lean: TwoGenerators.good_inv
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. good_X
+    lean: TwoGenerators.good_X
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. good_Y
+    lean: TwoGenerators.good_Y
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. fixed_digit
+    lean: TwoGenerators.fixed_digit
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. admissible_closed
+    lean: TwoGenerators.admissible_closed
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. congruences
+    lean: TwoGenerators.congruences
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. last_pow
+    lean: TwoGenerators.last_pow
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. middle_pow
+    lean: TwoGenerators.middle_pow
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. no_period
+    lean: TwoGenerators.no_period
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. Closed congruence restrictions and absence of finite-order elements. torsion_free
+    lean: TwoGenerators.torsion_free
+    module: lean/ClosedCongruences.lean
+    status: proved
+  - source: Section 6.3. The pro-p property and the open abelian subgroup. contract_line
+    lean: TwoGenerators.contract_line
+    module: lean/ProEnvelope.lean
+    status: proved
+  - source: Section 6.3. The pro-p property and the open abelian subgroup. contract_lattice
+    lean: TwoGenerators.contract_lattice
+    module: lean/ProEnvelope.lean
+    status: proved
+  - source: Section 6.3. The pro-p property and the open abelian subgroup. contract_space
+    lean: TwoGenerators.contract_space
+    module: lean/ProEnvelope.lean
+    status: proved
+  - source: Section 6.3. The pro-p property and the open abelian subgroup. contract_sub
+    lean: TwoGenerators.contract_sub
+    module: lean/ProEnvelope.lean
+    status: proved
+  - source: Section 6.3. The pro-p property and the open abelian subgroup. pro_sub
+    lean: TwoGenerators.pro_sub
+    module: lean/ProEnvelope.lean
+    status: proved
+  - source: Section 6.3. The pro-p property and the open abelian subgroup. kernel_open
+    lean: TwoGenerators.kernel_open
+    module: lean/ProEnvelope.lean
+    status: proved
+  - source: Section 6.3. The pro-p property and the open abelian subgroup. kernel_abelian
+    lean: TwoGenerators.kernel_abelian
+    module: lean/ProEnvelope.lean
+    status: proved
+  - source: Section 6.3. The pro-p property and the open abelian subgroup. virtual
+    lean: TwoGenerators.virtual
+    module: lean/ProEnvelope.lean
+    status: proved
+  - source: Section 6.4. Invariance of the closed ambient group under rescaling. dense_within
+    lean: TwoGenerators.dense_within
+    module: lean/AmbientChange.lean
+    status: proved
+  - source: Section 6.4. Invariance of the closed ambient group under rescaling. compact_closure
+    lean: TwoGenerators.compact_closure
+    module: lean/AmbientChange.lean
+    status: proved
+  - source: Section 6.4. Invariance of the closed ambient group under rescaling. copies_retract
+    lean: TwoGenerators.copies_retract
+    module: lean/AmbientChange.lean
+    status: proved
+  - source: Section 6.4. Invariance of the closed ambient group under rescaling. dense_image
+    lean: TwoGenerators.dense_image
+    module: lean/AmbientChange.lean
+    status: proved
+  - source: Section 6.4. Invariance of the closed ambient group under rescaling. range_match
+    lean: TwoGenerators.range_match
+    module: lean/AmbientChange.lean
+    status: proved
+  - source: Section 6.4. Invariance of the closed ambient group under rescaling. compact_change
+    lean: TwoGenerators.compact_change
+    module: lean/AmbientChange.lean
+    status: proved
+  - source: Section 6.4. Invariance of the closed ambient group under rescaling. descend_order
+    lean: TwoGenerators.descend_order
+    module: lean/AmbientChange.lean
+    status: proved
+  - source: Section 6.4. Invariance of the closed ambient group under rescaling. closed_change
+    lean: TwoGenerators.closed_change
+    module: lean/AmbientChange.lean
+    status: proved
+  - source: Section 6.4. Invariance of the closed ambient group under rescaling. transfer_to
+    lean: TwoGenerators.transfer_to
+    module: lean/AmbientChange.lean
+    status: proved
+  - source: Section 6.3–6.4. The open translation kernel. embed_cont
+    lean: TwoGenerators.embed_cont
+    module: lean/TranslationKernel.lean
+    status: proved
+  - source: Section 6.3–6.4. The open translation kernel. read_cont
+    lean: TwoGenerators.read_cont
+    module: lean/TranslationKernel.lean
+    status: proved
+  - source: Section 6.3–6.4. The open translation kernel. reads_back
+    lean: TwoGenerators.reads_back
+    module: lean/TranslationKernel.lean
+    status: proved
+  - source: Section 6.3–6.4. The open translation kernel. copies_base
+    lean: TwoGenerators.copies_base
+    module: lean/TranslationKernel.lean
+    status: proved
+  - source: Section 6.3–6.4. The open translation kernel. kerMap_cont
+    lean: TwoGenerators.kerMap_cont
+    module: lean/TranslationKernel.lean
+    status: proved
+  - source: Section 6.3–6.4. The open translation kernel. kerMap_inj
+    lean: TwoGenerators.kerMap_inj
+    module: lean/TranslationKernel.lean
+    status: proved
+  - source: Section 6.3–6.4. The open translation kernel. kernel_image
+    lean: TwoGenerators.kernel_image
+    module: lean/TranslationKernel.lean
+    status: proved
+  - source: Section 6.3–6.4. The open translation kernel. two_copies
+    lean: TwoGenerators.two_copies
+    module: lean/TranslationKernel.lean
+    status: proved
+  - source: Section 6.3–6.4. The open translation kernel. kernel_closure
+    lean: TwoGenerators.kernel_closure
+    module: lean/TranslationKernel.lean
+    status: proved
+  - source: Section 6.1–6.4. A fixed torsion-free virtually abelian ambient group for every order at a prime.
+      ordered_range
+    lean: TwoGenerators.ordered_range
+    module: lean/FixedEnvelope.lean
+    status: proved
+  - source: Section 6.1–6.4. A fixed torsion-free virtually abelian ambient group for every order at a prime.
+      ordered_dense
+    lean: TwoGenerators.ordered_dense
+    module: lean/FixedEnvelope.lean
+    status: proved
+  - source: Section 6.1–6.4. A fixed torsion-free virtually abelian ambient group for every order at a prime.
+      scaled
+    lean: TwoGenerators.scaled
+    module: lean/FixedEnvelope.lean
+    status: proved
+  - source: Section 6.1–6.4. A fixed torsion-free virtually abelian ambient group for every order at a prime.
+      divisible_diff
+    lean: TwoGenerators.divisible_diff
+    module: lean/FixedEnvelope.lean
+    status: proved
+  - source: Section 6.1–6.4. A fixed torsion-free virtually abelian ambient group for every order at a prime.
+      rel_cons
+    lean: TwoGenerators.rel_cons
+    module: lean/FixedEnvelope.lean
+    status: proved
+  - source: Section 6.1–6.4. A fixed torsion-free virtually abelian ambient group for every order at a prime.
+      ordered_diff
+    lean: TwoGenerators.ordered_diff
+    module: lean/FixedEnvelope.lean
+    status: proved
+  - source: Section 6.1–6.4. A fixed torsion-free virtually abelian ambient group for every order at a prime.
+      ordered_copies
+    lean: TwoGenerators.ordered_copies
+    module: lean/FixedEnvelope.lean
+    status: proved
+  - source: Section 6.1–6.4. A fixed torsion-free virtually abelian ambient group for every order at a prime.
+      within_pair
+    lean: TwoGenerators.within_pair
+    module: lean/FixedEnvelope.lean
+    status: proved
+  - source: Section 6.1–6.4. A fixed torsion-free virtually abelian ambient group for every order at a prime.
+      at_order
+    lean: TwoGenerators.at_order
+    module: lean/FixedEnvelope.lean
+    status: proved
+  - source: Section 6.1–6.4. A fixed torsion-free virtually abelian ambient group for every order at a prime.
+      same_envelope
+    lean: TwoGenerators.same_envelope
+    module: lean/FixedEnvelope.lean
+    status: proved
+  - source: Section 6.1–6.4. A fixed torsion-free virtually abelian ambient group for every order at a prime.
+      uniform_orders
+    lean: TwoGenerators.uniform_orders
+    module: lean/FixedEnvelope.lean
+    status: proved
+  - source: Section 6.1–6.4. A fixed torsion-free virtually abelian ambient group for every order at a prime.
+      fixed_envelope
+    lean: TwoGenerators.fixed_envelope
+    module: lean/FixedEnvelope.lean
+    status: proved
+  - source: Section 6.1–6.4. A fixed torsion-free virtually abelian ambient group for every order at a prime.
+      fixed_two
+    lean: TwoGenerators.fixed_two
+    module: lean/FixedEnvelope.lean
+    status: proved
+  - source: Section 6.1–6.4. A fixed torsion-free virtually abelian ambient group for every order at a prime.
+      cost_two
+    lean: TwoGenerators.cost_two
+    module: lean/FixedEnvelope.lean
+    status: proved
+  - source: Section 5.3. Closed graph of integer powers and coordinates for a dense infinite cyclic subgroup.
+      graph_int
+    lean: CyclicAmbient.graph_int
+    module: lean/CyclicCoordinates.lean
+    status: proved
+  - source: Section 5.3. Closed graph of integer powers and coordinates for a dense infinite cyclic subgroup.
+      zero_second
+    lean: CyclicAmbient.zero_second
+    module: lean/CyclicCoordinates.lean
+    status: proved
+  - source: Section 5.3. Closed graph of integer powers and coordinates for a dense infinite cyclic subgroup.
+      zero_first
+    lean: CyclicAmbient.zero_first
+    module: lean/CyclicCoordinates.lean
+    status: proved
+  - source: Section 5.3. Closed graph of integer powers and coordinates for a dense infinite cyclic subgroup.
+      coordinates
+    lean: CyclicAmbient.coordinates
+    module: lean/CyclicCoordinates.lean
+    status: proved
+  - source: Section 5.3. The cyclic tensor as a retract of the tensor for the integral axes. axes_free
+    lean: CyclicAmbient.axes_free
+    module: lean/CyclicTensor.lean
+    status: proved
+  - source: Section 5.3. The cyclic tensor as a retract of the tensor for the integral axes. from_coordinates
+    lean: CyclicAmbient.from_coordinates
+    module: lean/CyclicTensor.lean
+    status: proved
+  - source: Section 5.3. The cyclic tensor as a retract of the tensor for the integral axes. one_generator
+    lean: CyclicAmbient.one_generator
+    module: lean/CyclicTensor.lean
+    status: proved
+  - source: Section 6.1. Exclusion of all cyclic generating sets and the exact two-generator minimum. noncyclic
+    lean: CyclicAmbient.noncyclic
+    module: lean/MinimumGenerators.lean
+    status: proved
+  - source: Section 6.1. Exclusion of all cyclic generating sets and the exact two-generator minimum. minimum_two
+    lean: CyclicAmbient.minimum_two
+    module: lean/MinimumGenerators.lean
+    status: proved
   - source: Section 3, Theorem 3.1 and Lemmas 3.2 and 3.3
     status: not-formalized
-    note: Exterior-square description, homology with support and descending-field argument are paper proofs.
+    note: Construction and naturality of supported homology, the thickened diagonal comparison, and the
+      valuation and differential steps of the curve estimate. LocalSteps.descend proves the final finite-system
+      descent.
   - source: Section 4, Lemmas 4.1 and 4.2 and conclusion of Theorem 3.1
     status: not-formalized
-    note: Localization at lines, boundaries, integral lifting and the classification are proved on paper.
-  - source: Section 5, Corollary 5.1 and examples
+    note: The stalk calculation, identification of line representatives and actual comparison maps for every
+      dense subgroup, and the A-module structure. PlaneLines.formula proves the additive deduction from
+      Data.
+  - source: Section 5, Corollary 5.1 and explicit examples
     status: not-formalized
-    note: The minimal planar rank, explicit algebraic parameters and elementary divisors are proved on
-      paper. The finite tests check sample lattice calculations.
-  - source: Section 5.3, Lemma 5.2 and Proposition 5.3
+    note: The construction of the rational spans and split line submodules from each dense subgroup and
+      the identification of the wedge quotient with the explicit blocks. The rank obstruction and the simultaneous
+      block calculation have separate proofs in Lean.
+  - source: Section 5.3, Proposition 5.3
     status: not-formalized
-    note: The open-subgroup decomposition and the one-dimensional case are on paper.
-  - source: Section 6, Theorem 6.1
-    status: not-formalized
-    note: Transfer, index bounds, torsion-free ambient group with two generators and minimality are on
-      paper. The finite checks concern eight inputs.
+    note: The localized exactness argument for an arbitrary finitely generated dense subgroup in dimension
+      one remains in the manuscript. The finite and dense cyclic cases, the product retraction and both
+      open-subgroup decompositions are proved in Lean.
   - source: Section 7, finite tests
     status: not-formalized
-    note: The grid, lattice and cyclotomic calculations use exact arithmetic in Python.
-acknowledgements: Andrei Jaikin posed the problem. The statement was formalized by romechenko. Earlier
-  reductions by isaiahadams7 and para1lel and a descending-field idea of Piotr Kowalski are credited separately.
+    note: The independent Python checks concern finite samples. They do not certify the missing geometric
+      identifications.
+acknowledgements: Andrei Jaikin posed the problem. The statement was formalized by romechenko. Earlier reductions
+  by isaiahadams7 and para1lel and a descending-field idea of Piotr Kowalski are credited separately.
 repository:
   role: substantive-development
