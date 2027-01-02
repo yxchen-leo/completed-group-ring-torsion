@@ -49,10 +49,6 @@ set_option synthInstance.maxHeartbeats 90000
 
 abbrev ST (p : ℕ) [Fact p.Prime] := Complete p ⊗[ℤ_[p]] Complete p
 
-/-- The literal algebraic tensor, with the action induced by the subgroup. -/
-abbrev M (H : Subgroup (Plane p)) :=
-  Complete p ⊗[MonoidAlgebra ℤ_[p] H] Complete p
-
 def quotient (H : Subgroup (Plane p)) : ST p →+* M H :=
   (Algebra.TensorProduct.mapOfCompatibleSMul (MonoidAlgebra ℤ_[p] H)
     ℤ_[p] ℤ_[p] (Complete p) (Complete p)).toRingHom
@@ -65,8 +61,7 @@ theorem quotient_ker (H : Subgroup (Plane p)) (z : ST p) :
   (LinearMap.mem_ker (f := TensorBalance.project ℤ_[p] (MonoidAlgebra ℤ_[p] H)
     (Complete p))).symm.trans (by rw [TensorBalance.kernel])
 
-local instance tensorCommRing (H : Subgroup (Plane p)) : CommRing (M H) :=
-  inferInstanceAs (CommRing (Complete p ⊗[MonoidAlgebra ℤ_[p] H] Complete p))
+attribute [local instance] tensorCommRing
 
 theorem quotient_generator {H : Subgroup (Plane p)} {x : Plane p} (hx : x ∈ H) :
     quotient H (lf p (Complete p) (ge x)) = quotient H (rt p (Complete p) (ge x)) := by

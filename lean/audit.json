@@ -3,47 +3,21 @@
     {
       "module": "Challenge",
       "imports": [
-        "Mathlib.RingTheory.AdicCompletion.AsTensorProduct",
-        "Mathlib.Algebra.CharP.Algebra",
-        "Mathlib.Algebra.CharP.Lemmas",
-        "Mathlib.Algebra.Field.ZMod",
-        "Mathlib.Algebra.MonoidAlgebra.Lift",
-        "Mathlib.Algebra.MonoidAlgebra.MapDomain",
-        "Mathlib.Algebra.MonoidAlgebra.Module",
         "Mathlib.Analysis.SpecificLimits.Normed",
-        "Mathlib.Data.Set.Countable",
-        "Mathlib.Data.ZMod.Basic",
-        "Mathlib.GroupTheory.Finiteness",
-        "Mathlib.GroupTheory.PGroup",
-        "Mathlib.LinearAlgebra.Basis.VectorSpace",
-        "Mathlib.LinearAlgebra.Quotient.Basic",
-        "Mathlib.LinearAlgebra.TensorProduct.Finiteness",
-        "Mathlib.NumberTheory.Padics.ProperSpace",
-        "Mathlib.RingTheory.AdicCompletion.Completeness",
-        "Mathlib.RingTheory.AdicCompletion.RingHom",
-        "Mathlib.RingTheory.Ideal.Operations",
-        "Mathlib.RingTheory.Ideal.Quotient.Operations",
-        "Mathlib.RingTheory.MvPowerSeries.Equiv",
-        "Mathlib.RingTheory.MvPowerSeries.Inverse",
-        "Mathlib.RingTheory.Noetherian.Basic",
-        "Mathlib.RingTheory.TensorProduct.Basic",
-        "Mathlib.RingTheory.TensorProduct.Maps",
-        "Mathlib.Tactic.LinearCombination",
-        "Mathlib.Tactic.NormNum",
-        "Mathlib.Tactic.Ring",
-        "Mathlib.Topology.Algebra.Group.Quotient",
-        "Mathlib.Topology.Algebra.Module.ModuleTopology",
-        "Mathlib.Topology.Algebra.OpenSubgroup",
-        "Mathlib.Topology.Baire.LocallyCompactRegular",
-        "Mathlib.Topology.MetricSpace.Ultra.TotallySeparated",
-        "Mathlib.RingTheory.AdicCompletion.Noetherian",
+        "Mathlib.FieldTheory.Finite.Basic",
         "Mathlib.LinearAlgebra.ExteriorPower.Basis",
-        "Mathlib.LinearAlgebra.FreeModule.PID",
-        "Mathlib.RingTheory.Localization.Away.Basic",
-        "Mathlib.Algebra.Field.Subfield.Basic",
-        "Mathlib.Algebra.Module.ZMod",
         "Mathlib.NumberTheory.Multiplicity",
-        "Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots"
+        "Mathlib.NumberTheory.Padics.ProperSpace",
+        "Mathlib.RingTheory.AdicCompletion.AsTensorProduct",
+        "Mathlib.RingTheory.AdicCompletion.Completeness",
+        "Mathlib.RingTheory.AdicCompletion.Noetherian",
+        "Mathlib.RingTheory.AdicCompletion.RingHom",
+        "Mathlib.RingTheory.Derivation.Basic",
+        "Mathlib.RingTheory.LaurentSeries",
+        "Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots",
+        "Mathlib.Topology.Algebra.Module.ModuleTopology",
+        "Mathlib.Topology.Baire.LocallyCompactRegular",
+        "Mathlib.Topology.MetricSpace.Ultra.TotallySeparated"
       ]
     },
     {
@@ -84,6 +58,93 @@
       ]
     },
     {
+      "module": "CyclotomicPeriod",
+      "imports": [
+        "Mathlib.NumberTheory.Multiplicity",
+        "Mathlib.GroupTheory.OrderOfElement",
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Data.ZMod.Basic"
+      ]
+    },
+    {
+      "module": "LocalClearing",
+      "imports": [
+        "Mathlib.LinearAlgebra.Basis.Defs",
+        "Mathlib.RingTheory.Localization.Basic",
+        "Mathlib.RingTheory.Ideal.Quotient.Operations",
+        "Mathlib.RingTheory.Ideal.KrullsHeightTheorem"
+      ]
+    },
+    {
+      "module": "DifferentialTest",
+      "imports": [
+        "Mathlib.FieldTheory.SeparablyGenerated",
+        "Mathlib.Algebra.MvPolynomial.PDeriv",
+        "Mathlib.FieldTheory.Finite.Basic"
+      ]
+    },
+    {
+      "module": "DegreeCharacters",
+      "imports": [
+        "Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra",
+        "Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis",
+        "Mathlib.RingTheory.Norm.Basic",
+        "Mathlib.Algebra.MvPolynomial.NoZeroDivisors"
+      ]
+    },
+    {
+      "module": "StalkSupport",
+      "imports": [
+        "Mathlib.Algebra.Module.LocalizedModule.Basic",
+        "Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian"
+      ]
+    },
+    {
+      "module": "ModuleFractions",
+      "imports": [
+        "Mathlib.Algebra.Module.LocalizedModule.Basic"
+      ]
+    },
+    {
+      "module": "TensorLimits",
+      "imports": [
+        "Mathlib.Algebra.Colimit.TensorProduct",
+        "Mathlib.LinearAlgebra.TensorProduct.Tower"
+      ]
+    },
+    {
+      "module": "FiniteRowLimits",
+      "imports": [
+        "Mathlib.Algebra.Colimit.Module",
+        "Mathlib.LinearAlgebra.Quotient.Basic"
+      ]
+    },
+    {
+      "module": "FiniteGridChecks",
+      "imports": [
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Data.Fintype.Sigma",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Data.Bool.Basic"
+      ]
+    },
+    {
+      "module": "FiniteWedgeChecks",
+      "imports": [
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Data.Nat.GCD.Basic",
+        "Mathlib.Tactic.SplitIfs",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
       "module": "TensorBridge",
       "imports": [
         "TorsionSpec"
@@ -93,6 +154,49 @@
       "module": "TorsionPlane",
       "imports": [
         "TorsionSpec"
+      ]
+    },
+    {
+      "module": "PlaneSupport",
+      "imports": [
+        "TorsionSpec",
+        "Mathlib.RingTheory.AdicCompletion.Noetherian"
+      ]
+    },
+    {
+      "module": "GeneratorAction",
+      "imports": [
+        "TorsionSpec",
+        "Mathlib.NumberTheory.Multiplicity",
+        "Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots"
+      ]
+    },
+    {
+      "module": "AffineGroup",
+      "imports": [
+        "CyclotomicPeriod",
+        "Mathlib.GroupTheory.PGroup",
+        "Mathlib.GroupTheory.SemidirectProduct"
+      ]
+    },
+    {
+      "module": "CechSupport",
+      "imports": [
+        "TorsionSpec"
+      ]
+    },
+    {
+      "module": "SeparatingDerivations",
+      "imports": [
+        "DifferentialTest",
+        "Mathlib.FieldTheory.KummerExtension",
+        "Mathlib.Algebra.Polynomial.Derivation"
+      ]
+    },
+    {
+      "module": "DiscreteStalks",
+      "imports": [
+        "StalkSupport"
       ]
     },
     {
@@ -108,106 +212,9 @@
       ]
     },
     {
-      "module": "TorsionGrid",
-      "imports": [
-        "RankSix"
-      ]
-    },
-    {
-      "module": "IntegralGrid",
-      "imports": [
-        "TorsionGrid"
-      ]
-    },
-    {
       "module": "FiniteRelations",
       "imports": [
         "TorsionPlane"
-      ]
-    },
-    {
-      "module": "PrimeChoice",
-      "imports": [
-        "IntegralGrid"
-      ]
-    },
-    {
-      "module": "PrimeAxes",
-      "imports": [
-        "PrimeChoice"
-      ]
-    },
-    {
-      "module": "PrimeCorner",
-      "imports": [
-        "PrimeChoice"
-      ]
-    },
-    {
-      "module": "PrimeSeparation",
-      "imports": [
-        "PrimeAxes",
-        "PrimeCorner"
-      ]
-    },
-    {
-      "module": "PrimeEvaluation",
-      "imports": [
-        "PrimeSeparation"
-      ]
-    },
-    {
-      "module": "PrimeChart",
-      "imports": [
-        "PrimeSeparation"
-      ]
-    },
-    {
-      "module": "PrimeGroup",
-      "imports": [
-        "PrimeChart"
-      ]
-    },
-    {
-      "module": "PrimeGrid",
-      "imports": [
-        "PrimeChart"
-      ]
-    },
-    {
-      "module": "PrimeFamily",
-      "imports": [
-        "PrimeGrid",
-        "PrimeEvaluation",
-        "PrimeGroup",
-        "TensorUniversal"
-      ]
-    },
-    {
-      "module": "PlaneSupport",
-      "imports": [
-        "TorsionSpec",
-        "Mathlib.RingTheory.AdicCompletion.Noetherian"
-      ]
-    },
-    {
-      "module": "ExteriorLines",
-      "imports": [
-        "PlaneSupport",
-        "Mathlib.LinearAlgebra.ExteriorPower.Basis",
-        "Mathlib.LinearAlgebra.FreeModule.PID"
-      ]
-    },
-    {
-      "module": "PlaneRecovery",
-      "imports": [
-        "ExteriorLines"
-      ]
-    },
-    {
-      "module": "PairFactors",
-      "imports": [
-        "ExteriorLines"
       ]
     },
     {
@@ -216,6 +223,61 @@
         "PlaneSupport",
         "Mathlib.RingTheory.Localization.Away.Basic",
         "Mathlib.Algebra.Field.Subfield.Basic"
+      ]
+    },
+    {
+      "module": "IntegralColumns",
+      "imports": [
+        "AffineGroup"
+      ]
+    },
+    {
+      "module": "SupportChange",
+      "imports": [
+        "CechSupport"
+      ]
+    },
+    {
+      "module": "StalkPatching",
+      "imports": [
+        "DiscreteStalks"
+      ]
+    },
+    {
+      "module": "UniformAvoidance",
+      "imports": [
+        "TensorLimits",
+        "FiniteRowLimits",
+        "TorsionPlane",
+        "Mathlib.RingTheory.TensorProduct.Finite"
+      ]
+    },
+    {
+      "module": "PlaneObjects",
+      "imports": [
+        "TensorBridge",
+        "Mathlib.LinearAlgebra.ExteriorPower.Basis",
+        "Mathlib.LinearAlgebra.TensorProduct.Tower",
+        "Mathlib.NumberTheory.Padics.ProperSpace",
+        "Mathlib.RingTheory.Localization.Away.Basic",
+        "Mathlib.RingTheory.MvPowerSeries.Equiv",
+        "Mathlib.RingTheory.TensorProduct.Basic",
+        "Mathlib.RingTheory.TensorProduct.Finite"
+      ]
+    },
+    {
+      "module": "TorsionGrid",
+      "imports": [
+        "RankSix"
+      ]
+    },
+    {
+      "module": "ExteriorLines",
+      "imports": [
+        "PlaneObjects",
+        "PlaneSupport",
+        "Mathlib.LinearAlgebra.ExteriorPower.Basis",
+        "Mathlib.LinearAlgebra.FreeModule.PID"
       ]
     },
     {
@@ -232,63 +294,59 @@
       ]
     },
     {
-      "module": "GeneratorAction",
-      "imports": [
-        "TorsionSpec",
-        "Mathlib.NumberTheory.Multiplicity",
-        "Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots"
-      ]
-    },
-    {
-      "module": "CountableAvoidance",
-      "imports": [
-        "IntegralGrid",
-        "Mathlib.Order.Filter.Germ.Basic"
-      ]
-    },
-    {
-      "module": "OrderDetection",
-      "imports": [
-        "CountableAvoidance"
-      ]
-    },
-    {
-      "module": "PrimeCharacters",
-      "imports": [
-        "OrderDetection"
-      ]
-    },
-    {
-      "module": "PadicPlane",
-      "imports": [
-        "PrimeCharacters"
-      ]
-    },
-    {
-      "module": "CharacterEvaluation",
-      "imports": [
-        "PadicPlane"
-      ]
-    },
-    {
-      "module": "IntegralTensors",
-      "imports": [
-        "CharacterEvaluation"
-      ]
-    },
-    {
-      "module": "ArbitraryOrder",
-      "imports": [
-        "IntegralTensors",
-        "TensorUniversal"
-      ]
-    },
-    {
       "module": "CompletedMaps",
       "imports": [
         "TensorUniversal",
         "Mathlib.Topology.Algebra.ClopenNhdofOne",
         "Mathlib.Topology.LocallyConstant.Basic"
+      ]
+    },
+    {
+      "module": "PureColumns",
+      "imports": [
+        "IntegralColumns"
+      ]
+    },
+    {
+      "module": "CurveFields",
+      "imports": [
+        "LocalSteps",
+        "Mathlib.RingTheory.LaurentSeries",
+        "Mathlib.FieldTheory.Perfect"
+      ]
+    },
+    {
+      "module": "PrincipalStalks",
+      "imports": [
+        "StalkPatching",
+        "Mathlib.Data.DFinsupp.Module"
+      ]
+    },
+    {
+      "module": "FilteredAvoidance",
+      "imports": [
+        "UniformAvoidance",
+        "Mathlib.Data.Finsupp.Encodable",
+        "Mathlib.RingTheory.PolynomialAlgebra",
+        "Mathlib.RingTheory.Polynomial.Basic"
+      ]
+    },
+    {
+      "module": "IntegralGrid",
+      "imports": [
+        "TorsionGrid"
+      ]
+    },
+    {
+      "module": "PlaneRecovery",
+      "imports": [
+        "ExteriorLines"
+      ]
+    },
+    {
+      "module": "PairFactors",
+      "imports": [
+        "ExteriorLines"
       ]
     },
     {
@@ -304,10 +362,124 @@
       ]
     },
     {
+      "module": "TwoLifts",
+      "imports": [
+        "PureColumns"
+      ]
+    },
+    {
+      "module": "CurveForms",
+      "imports": [
+        "CurveFields",
+        "Mathlib.FieldTheory.Finite.Basic"
+      ]
+    },
+    {
+      "module": "LaurentDescent",
+      "imports": [
+        "CurveFields",
+        "Mathlib.RingTheory.Algebraic.Basic"
+      ]
+    },
+    {
+      "module": "OverlapStalks",
+      "imports": [
+        "PrincipalStalks",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "TransverseDenominator",
+      "imports": [
+        "PrincipalStalks"
+      ]
+    },
+    {
+      "module": "PrimeChoice",
+      "imports": [
+        "IntegralGrid"
+      ]
+    },
+    {
+      "module": "CountableAvoidance",
+      "imports": [
+        "IntegralGrid",
+        "Mathlib.Order.Filter.Germ.Basic"
+      ]
+    },
+    {
       "module": "OpenSubgroups",
       "imports": [
         "BalancedMaps",
         "Cosets"
+      ]
+    },
+    {
+      "module": "GeneratorIndex",
+      "imports": [
+        "TwoLifts",
+        "Mathlib.GroupTheory.Schreier"
+      ]
+    },
+    {
+      "module": "IntegralLines",
+      "imports": [
+        "PlaneRecovery",
+        "Mathlib.RingTheory.TensorProduct.Finite",
+        "Mathlib.LinearAlgebra.Dimension.Finrank"
+      ]
+    },
+    {
+      "module": "AxisWedges",
+      "imports": [
+        "PairFactors",
+        "Mathlib.LinearAlgebra.Alternating.Basic"
+      ]
+    },
+    {
+      "module": "LogCoordinates",
+      "imports": [
+        "CurveForms",
+        "Mathlib.RingTheory.Derivation.Basic",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "module": "KoszulLow",
+      "imports": [
+        "SupportChange",
+        "PlaneRecovery"
+      ]
+    },
+    {
+      "module": "DescendingFields",
+      "imports": [
+        "LaurentDescent"
+      ]
+    },
+    {
+      "module": "FiniteActionChecks",
+      "imports": [
+        "TwoLifts"
+      ]
+    },
+    {
+      "module": "PrimeAxes",
+      "imports": [
+        "PrimeChoice"
+      ]
+    },
+    {
+      "module": "PrimeCorner",
+      "imports": [
+        "PrimeChoice"
+      ]
+    },
+    {
+      "module": "OrderDetection",
+      "imports": [
+        "CountableAvoidance"
       ]
     },
     {
@@ -323,9 +495,303 @@
       ]
     },
     {
+      "module": "ProductLattice",
+      "imports": [
+        "GeneratorIndex"
+      ]
+    },
+    {
+      "module": "IntegralExterior",
+      "imports": [
+        "IntegralLines"
+      ]
+    },
+    {
+      "module": "AxisQuotient",
+      "imports": [
+        "AxisWedges"
+      ]
+    },
+    {
+      "module": "DoubleFractions",
+      "imports": [
+        "KoszulLow",
+        "Mathlib.RingTheory.Localization.Away.Basic"
+      ]
+    },
+    {
+      "module": "KoszulWedges",
+      "imports": [
+        "KoszulLow"
+      ]
+    },
+    {
+      "module": "LatticeBasis",
+      "imports": [
+        "IntegralLines"
+      ]
+    },
+    {
+      "module": "KernelTruncation",
+      "imports": [
+        "IntegralLines"
+      ]
+    },
+    {
+      "module": "OpenCoordinates",
+      "imports": [
+        "OpenSubgroups",
+        "Mathlib.GroupTheory.Schreier"
+      ]
+    },
+    {
+      "module": "PowerProducts",
+      "imports": [
+        "IntegralLines"
+      ]
+    },
+    {
+      "module": "KoszulExterior",
+      "imports": [
+        "KoszulLow",
+        "Mathlib.LinearAlgebra.CliffordAlgebra.Contraction"
+      ]
+    },
+    {
+      "module": "GridCycle",
+      "imports": [
+        "KoszulLow"
+      ]
+    },
+    {
+      "module": "FiniteVectorChecks",
+      "imports": [
+        "FiniteActionChecks"
+      ]
+    },
+    {
+      "module": "PrimeSeparation",
+      "imports": [
+        "PrimeAxes",
+        "PrimeCorner"
+      ]
+    },
+    {
+      "module": "PrimeCharacters",
+      "imports": [
+        "OrderDetection"
+      ]
+    },
+    {
       "module": "Survival",
       "imports": [
         "Transfer"
+      ]
+    },
+    {
+      "module": "AxisLines",
+      "imports": [
+        "AxisQuotient",
+        "PlaneRecovery"
+      ]
+    },
+    {
+      "module": "PlaneTensor",
+      "imports": [
+        "DoubleFractions",
+        "Mathlib.LinearAlgebra.ExteriorPower.Basis",
+        "Mathlib.LinearAlgebra.TensorProduct.Tower"
+      ]
+    },
+    {
+      "module": "RegularBlocks",
+      "imports": [
+        "KoszulWedges",
+        "Mathlib.RingTheory.Regular.RegularSequence"
+      ]
+    },
+    {
+      "module": "SaturatedLattice",
+      "imports": [
+        "LatticeBasis",
+        "Mathlib.LinearAlgebra.Dual.Defs"
+      ]
+    },
+    {
+      "module": "TransportLines",
+      "imports": [
+        "KoszulWedges"
+      ]
+    },
+    {
+      "module": "AlgebraicParameters",
+      "imports": [
+        "PowerProducts",
+        "Mathlib.NumberTheory.Padics.Hensel",
+        "Mathlib.RingTheory.PowerBasis",
+        "Mathlib.RingTheory.Polynomial.Eisenstein.Criterion",
+        "Mathlib.RingTheory.Polynomial.GaussLemma"
+      ]
+    },
+    {
+      "module": "PrimeEvaluation",
+      "imports": [
+        "PrimeSeparation"
+      ]
+    },
+    {
+      "module": "PrimeChart",
+      "imports": [
+        "PrimeSeparation"
+      ]
+    },
+    {
+      "module": "PadicPlane",
+      "imports": [
+        "PlaneObjects",
+        "PrimeCharacters"
+      ]
+    },
+    {
+      "module": "AmbientChange",
+      "imports": [
+        "Survival"
+      ]
+    },
+    {
+      "module": "ReadTop",
+      "imports": [
+        "PlaneTensor"
+      ]
+    },
+    {
+      "module": "KoszulBase",
+      "imports": [
+        "PlaneTensor",
+        "RegularBlocks",
+        "LocalClearing"
+      ]
+    },
+    {
+      "module": "PolynomialRegular",
+      "imports": [
+        "RegularBlocks",
+        "Mathlib.RingTheory.TensorProduct.MvPolynomial",
+        "Mathlib.RingTheory.RingHom.Flat"
+      ]
+    },
+    {
+      "module": "IndependentLogs",
+      "imports": [
+        "DegreeCharacters",
+        "SaturatedLattice",
+        "SeparatingDerivations",
+        "LogCoordinates"
+      ]
+    },
+    {
+      "module": "PrimeGroup",
+      "imports": [
+        "PrimeChart"
+      ]
+    },
+    {
+      "module": "PrimeGrid",
+      "imports": [
+        "PrimeChart"
+      ]
+    },
+    {
+      "module": "CharacterEvaluation",
+      "imports": [
+        "PadicPlane"
+      ]
+    },
+    {
+      "module": "AffineTopology",
+      "imports": [
+        "ProductLattice",
+        "PadicPlane"
+      ]
+    },
+    {
+      "module": "CyclicCoordinates",
+      "imports": [
+        "PadicPlane",
+        "Mathlib.Topology.Algebra.ClopenNhdofOne"
+      ]
+    },
+    {
+      "module": "LineDivision",
+      "imports": [
+        "KoszulBase"
+      ]
+    },
+    {
+      "module": "AxisElimination",
+      "imports": [
+        "KoszulBase"
+      ]
+    },
+    {
+      "module": "DiagonalFlat",
+      "imports": [
+        "PolynomialRegular",
+        "Mathlib.RingTheory.Localization.BaseChange",
+        "Mathlib.RingTheory.Regular.Flat"
+      ]
+    },
+    {
+      "module": "FlatCut",
+      "imports": [
+        "PolynomialRegular",
+        "Mathlib.RingTheory.TensorProduct.Quotient"
+      ]
+    },
+    {
+      "module": "PrimeFlatness",
+      "imports": [
+        "PolynomialRegular",
+        "Mathlib.RingTheory.Flat.TorsionFree",
+        "Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis",
+        "Mathlib.RingTheory.MvPolynomial.Localization",
+        "Mathlib.RingTheory.Localization.AtPrime.Basic",
+        "Mathlib.RingTheory.Regular.Flat"
+      ]
+    },
+    {
+      "module": "AdaptedFrames",
+      "imports": [
+        "KoszulBase",
+        "Mathlib.RingTheory.LocalRing.Module",
+        "Mathlib.RingTheory.Nakayama"
+      ]
+    },
+    {
+      "module": "FiniteExpansion",
+      "imports": [
+        "PolynomialRegular"
+      ]
+    },
+    {
+      "module": "DividedCycles",
+      "imports": [
+        "KoszulBase"
+      ]
+    },
+    {
+      "module": "PrimeFamily",
+      "imports": [
+        "PrimeGrid",
+        "PrimeEvaluation",
+        "PrimeGroup",
+        "TensorUniversal"
+      ]
+    },
+    {
+      "module": "IntegralTensors",
+      "imports": [
+        "CharacterEvaluation"
       ]
     },
     {
@@ -346,9 +812,88 @@
       ]
     },
     {
+      "module": "TranslationKernel",
+      "imports": [
+        "AffineTopology",
+        "AmbientChange"
+      ]
+    },
+    {
+      "module": "RegularRatios",
+      "imports": [
+        "DiagonalFlat",
+        "FlatCut"
+      ]
+    },
+    {
+      "module": "CurveRank",
+      "imports": [
+        "SeparatingDerivations",
+        "DescendingFields",
+        "PrimeFlatness"
+      ]
+    },
+    {
+      "module": "ExactAxes",
+      "imports": [
+        "AxisElimination"
+      ]
+    },
+    {
+      "module": "RegularCuts",
+      "imports": [
+        "FlatCut"
+      ]
+    },
+    {
+      "module": "LocalizedSuffix",
+      "imports": [
+        "LocalClearing",
+        "FlatCut",
+        "DiagonalFlat"
+      ]
+    },
+    {
+      "module": "ArbitraryOrder",
+      "imports": [
+        "IntegralTensors",
+        "TensorUniversal"
+      ]
+    },
+    {
       "module": "Iwasawa",
       "imports": [
         "StageApproximation"
+      ]
+    },
+    {
+      "module": "RingPresentations",
+      "imports": [
+        "SeriesFlat"
+      ]
+    },
+    {
+      "module": "ThickDiagonal",
+      "imports": [
+        "CechSupport",
+        "SeriesFlat",
+        "Mathlib.RingTheory.Regular.Flat"
+      ]
+    },
+    {
+      "module": "FullSupport",
+      "imports": [
+        "RegularRatios",
+        "PrimeFlatness",
+        "KoszulBase"
+      ]
+    },
+    {
+      "module": "FaithfulCurve",
+      "imports": [
+        "IndependentLogs",
+        "CurveRank",
+        "KernelTruncation"
       ]
     },
     {
@@ -359,9 +904,72 @@
       ]
     },
     {
-      "module": "RingPresentations",
+      "module": "ClosedCongruences",
       "imports": [
-        "SeriesFlat"
+        "AffineTopology",
+        "Iwasawa"
+      ]
+    },
+    {
+      "module": "PlaneFractions",
+      "imports": [
+        "DoubleFractions",
+        "ThickDiagonal"
+      ]
+    },
+    {
+      "module": "GroupWords",
+      "imports": [
+        "AdaptedFrames",
+        "FullSupport"
+      ]
+    },
+    {
+      "module": "LeadingRow",
+      "imports": [
+        "ThickDiagonal",
+        "Mathlib.RingTheory.MvPowerSeries.Inverse"
+      ]
+    },
+    {
+      "module": "PairRegularity",
+      "imports": [
+        "ThickDiagonal",
+        "Mathlib.RingTheory.Nakayama",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "SupportedLimit",
+      "imports": [
+        "ReadTop",
+        "ThickDiagonal",
+        "Mathlib.Algebra.Colimit.Module",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "InterchangeBlocks",
+      "imports": [
+        "ThickDiagonal",
+        "KoszulLow",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "OneVariableBalance",
+      "imports": [
+        "SeriesFlat",
+        "RingPresentations",
+        "RegularRatios"
+      ]
+    },
+    {
+      "module": "SeriesReduction",
+      "imports": [
+        "RingPresentations",
+        "SeriesFlat",
+        "Mathlib.RingTheory.MvPowerSeries.Ideal"
       ]
     },
     {
@@ -373,93 +981,81 @@
       ]
     },
     {
-      "module": "GroupEquations",
-      "imports": [
-        "PolynomialTensor",
-        "ArbitraryOrder"
-      ]
-    },
-    {
-      "module": "CyclotomicPeriod",
-      "imports": [
-        "Mathlib.NumberTheory.Multiplicity",
-        "Mathlib.GroupTheory.OrderOfElement",
-        "Mathlib.Data.Nat.Totient",
-        "Mathlib.Tactic.Ring",
-        "Mathlib.Tactic.NormNum",
-        "Mathlib.Data.ZMod.Basic"
-      ]
-    },
-    {
-      "module": "AffineGroup",
-      "imports": [
-        "CyclotomicPeriod",
-        "Mathlib.GroupTheory.PGroup",
-        "Mathlib.GroupTheory.SemidirectProduct"
-      ]
-    },
-    {
-      "module": "IntegralColumns",
-      "imports": [
-        "AffineGroup"
-      ]
-    },
-    {
-      "module": "PureColumns",
-      "imports": [
-        "IntegralColumns"
-      ]
-    },
-    {
-      "module": "TwoLifts",
-      "imports": [
-        "PureColumns"
-      ]
-    },
-    {
-      "module": "GeneratorIndex",
-      "imports": [
-        "TwoLifts",
-        "Mathlib.GroupTheory.Schreier"
-      ]
-    },
-    {
-      "module": "ProductLattice",
-      "imports": [
-        "GeneratorIndex"
-      ]
-    },
-    {
-      "module": "AffineTopology",
-      "imports": [
-        "ProductLattice",
-        "PadicPlane"
-      ]
-    },
-    {
-      "module": "ClosedCongruences",
-      "imports": [
-        "AffineTopology",
-        "Iwasawa"
-      ]
-    },
-    {
       "module": "ProEnvelope",
       "imports": [
         "ClosedCongruences"
       ]
     },
     {
-      "module": "AmbientChange",
+      "module": "PlaneTorsion",
       "imports": [
-        "Survival"
+        "PlaneFractions",
+        "PlaneSupport",
+        "Mathlib.LinearAlgebra.TensorProduct.Pi",
+        "Mathlib.LinearAlgebra.TensorProduct.Quotient",
+        "Mathlib.LinearAlgebra.TensorProduct.Tower"
       ]
     },
     {
-      "module": "TranslationKernel",
+      "module": "FullLines",
       "imports": [
-        "AffineTopology",
-        "AmbientChange"
+        "GroupWords",
+        "LineDivision"
+      ]
+    },
+    {
+      "module": "CurveParameter",
+      "imports": [
+        "LaurentDescent",
+        "LeadingRow",
+        "Mathlib.RingTheory.MvPowerSeries.Equiv",
+        "Mathlib.RingTheory.PowerSeries.WeierstrassPreparation",
+        "Mathlib.RingTheory.AdicCompletion.Completeness",
+        "Mathlib.RingTheory.MvPowerSeries.Ideal"
+      ]
+    },
+    {
+      "module": "SupportEquivalence",
+      "imports": [
+        "SupportedLimit"
+      ]
+    },
+    {
+      "module": "OpenZero",
+      "imports": [
+        "SupportedLimit"
+      ]
+    },
+    {
+      "module": "SupportedDetection",
+      "imports": [
+        "SupportedLimit"
+      ]
+    },
+    {
+      "module": "BasisMoves",
+      "imports": [
+        "GroupWords"
+      ]
+    },
+    {
+      "module": "WindowIsomorphism",
+      "imports": [
+        "SupportedLimit"
+      ]
+    },
+    {
+      "module": "AugmentedTotal",
+      "imports": [
+        "ModuleFractions",
+        "SupportedLimit"
+      ]
+    },
+    {
+      "module": "GroupEquations",
+      "imports": [
+        "PolynomialTensor",
+        "ArbitraryOrder"
       ]
     },
     {
@@ -472,10 +1068,60 @@
       ]
     },
     {
-      "module": "CyclicCoordinates",
+      "module": "KoszulStage",
       "imports": [
-        "PadicPlane",
-        "Mathlib.Topology.Algebra.ClopenNhdofOne"
+        "ThickDiagonal",
+        "KoszulLow",
+        "PolynomialTensor"
+      ]
+    },
+    {
+      "module": "ExactSupport",
+      "imports": [
+        "PlaneTorsion"
+      ]
+    },
+    {
+      "module": "FiniteInvariant",
+      "imports": [
+        "PlaneTorsion"
+      ]
+    },
+    {
+      "module": "CyclicCoefficients",
+      "imports": [
+        "PlaneTorsion"
+      ]
+    },
+    {
+      "module": "PuncturedProjection",
+      "imports": [
+        "ExactAxes",
+        "OpenZero"
+      ]
+    },
+    {
+      "module": "CorrectedFrame",
+      "imports": [
+        "FullLines"
+      ]
+    },
+    {
+      "module": "MarkedBasis",
+      "imports": [
+        "BasisMoves"
+      ]
+    },
+    {
+      "module": "ClearTotal",
+      "imports": [
+        "AugmentedTotal"
+      ]
+    },
+    {
+      "module": "TotalDifferential",
+      "imports": [
+        "AugmentedTotal"
       ]
     },
     {
@@ -487,6 +1133,33 @@
       ]
     },
     {
+      "module": "PlaneComparison",
+      "imports": [
+        "ReadTop",
+        "PlaneFractions",
+        "KoszulStage"
+      ]
+    },
+    {
+      "module": "ChartLift",
+      "imports": [
+        "KoszulStage"
+      ]
+    },
+    {
+      "module": "CyclicSupport",
+      "imports": [
+        "ExactSupport",
+        "CyclicCoefficients"
+      ]
+    },
+    {
+      "module": "TotalIsomorphism",
+      "imports": [
+        "ClearTotal"
+      ]
+    },
+    {
       "module": "MinimumGenerators",
       "imports": [
         "CyclicTensor",
@@ -494,53 +1167,1331 @@
       ]
     },
     {
+      "module": "OverlapLift",
+      "imports": [
+        "ChartLift"
+      ]
+    },
+    {
+      "module": "AxisProjection",
+      "imports": [
+        "AxisElimination",
+        "FullSupport",
+        "PolynomialTensor",
+        "PlaneComparison",
+        "Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors"
+      ]
+    },
+    {
+      "module": "SupportBridge",
+      "imports": [
+        "PlaneComparison",
+        "PlaneTorsion",
+        "OverlapLift"
+      ]
+    },
+    {
+      "module": "PlaneReduction",
+      "imports": [
+        "AxisProjection",
+        "SeriesReduction"
+      ]
+    },
+    {
+      "module": "OpenDivision",
+      "imports": [
+        "OpenZero",
+        "OverlapLift"
+      ]
+    },
+    {
+      "module": "PlaneOverlap",
+      "imports": [
+        "FullLines",
+        "PlaneReduction",
+        "LeadingRow",
+        "SupportBridge"
+      ]
+    },
+    {
+      "module": "CharacterJets",
+      "imports": [
+        "PlaneReduction",
+        "Mathlib.RingTheory.MvPowerSeries.PiTopology"
+      ]
+    },
+    {
+      "module": "OpenOne",
+      "imports": [
+        "OpenDivision"
+      ]
+    },
+    {
+      "module": "PlaneCharts",
+      "imports": [
+        "PlaneOverlap"
+      ]
+    },
+    {
+      "module": "LineCharacters",
+      "imports": [
+        "CharacterJets",
+        "GroupWords"
+      ]
+    },
+    {
+      "module": "OpenBoundary",
+      "imports": [
+        "OpenOne"
+      ]
+    },
+    {
+      "module": "OpenSpecialization",
+      "imports": [
+        "OpenOne"
+      ]
+    },
+    {
+      "module": "OpenTotal",
+      "imports": [
+        "ModuleFractions",
+        "OpenOne"
+      ]
+    },
+    {
+      "module": "MarkedWedges",
+      "imports": [
+        "PlaneCharts"
+      ]
+    },
+    {
+      "module": "ConnectingImage",
+      "imports": [
+        "OpenBoundary",
+        "ExactSupport",
+        "SupportBridge"
+      ]
+    },
+    {
+      "module": "IntegralConnecting",
+      "imports": [
+        "OpenBoundary"
+      ]
+    },
+    {
+      "module": "OpenTotalOne",
+      "imports": [
+        "OpenTotal"
+      ]
+    },
+    {
+      "module": "PrimitiveDirections",
+      "imports": [
+        "LineCharacters",
+        "MarkedWedges"
+      ]
+    },
+    {
+      "module": "ProjectedBoundary",
+      "imports": [
+        "ExactAxes",
+        "ConnectingImage"
+      ]
+    },
+    {
+      "module": "OpenFaces",
+      "imports": [
+        "IntegralConnecting"
+      ]
+    },
+    {
+      "module": "IntegralNumerators",
+      "imports": [
+        "MarkedWedges",
+        "LineDivision"
+      ]
+    },
+    {
+      "module": "OpenTotalZero",
+      "imports": [
+        "OpenTotalOne"
+      ]
+    },
+    {
+      "module": "IntegralRelators",
+      "imports": [
+        "PrimitiveDirections"
+      ]
+    },
+    {
+      "module": "CharacterIndependence",
+      "imports": [
+        "PrimitiveDirections"
+      ]
+    },
+    {
+      "module": "GraphPrimes",
+      "imports": [
+        "PrimitiveDirections"
+      ]
+    },
+    {
+      "module": "DenseAxes",
+      "imports": [
+        "PrimitiveDirections"
+      ]
+    },
+    {
+      "module": "CompactDivision",
+      "imports": [
+        "PrimitiveDirections"
+      ]
+    },
+    {
+      "module": "FormalCurve",
+      "imports": [
+        "FaithfulCurve",
+        "LaurentDescent",
+        "PrimitiveDirections"
+      ]
+    },
+    {
+      "module": "OpenOverlap",
+      "imports": [
+        "OpenFaces"
+      ]
+    },
+    {
+      "module": "StalkRepresentatives",
+      "imports": [
+        "TransverseDenominator",
+        "IntegralNumerators",
+        "OpenFaces"
+      ]
+    },
+    {
+      "module": "LineComparison",
+      "imports": [
+        "IntegralRelators"
+      ]
+    },
+    {
+      "module": "GraphCharacters",
+      "imports": [
+        "GraphPrimes",
+        "CharacterIndependence"
+      ]
+    },
+    {
+      "module": "LatticeCoordinates",
+      "imports": [
+        "IntegralLines",
+        "IntegralRelators"
+      ]
+    },
+    {
+      "module": "CharacterPairs",
+      "imports": [
+        "CompactDivision",
+        "DenseAxes"
+      ]
+    },
+    {
+      "module": "OpenPair",
+      "imports": [
+        "DenseAxes",
+        "CompletedMaps"
+      ]
+    },
+    {
+      "module": "PuncturedGerms",
+      "imports": [
+        "OpenOverlap",
+        "OverlapStalks"
+      ]
+    },
+    {
+      "module": "LineGeometry",
+      "imports": [
+        "GraphCharacters",
+        "LatticeBasis",
+        "LineComparison"
+      ]
+    },
+    {
+      "module": "LineGenerator",
+      "imports": [
+        "IntegralLines",
+        "GraphCharacters"
+      ]
+    },
+    {
+      "module": "SupportPairs",
+      "imports": [
+        "CharacterPairs",
+        "PairRegularity"
+      ]
+    },
+    {
+      "module": "EnlargeFractions",
+      "imports": [
+        "SupportedLimit",
+        "CharacterPairs",
+        "KoszulStage",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "LogarithmicJet",
+      "imports": [
+        "PrimitiveDirections",
+        "Mathlib.RingTheory.MvPowerSeries.Derivative",
+        "Mathlib.Tactic.LinearCombination",
+        "GraphCharacters"
+      ]
+    },
+    {
+      "module": "CosetBasis",
+      "imports": [
+        "OpenPair",
+        "Cosets",
+        "FiniteExpansion"
+      ]
+    },
+    {
+      "module": "StalkDecomposition",
+      "imports": [
+        "PuncturedGerms"
+      ]
+    },
+    {
+      "module": "JetWords",
+      "imports": [
+        "LineComparison"
+      ]
+    },
+    {
+      "module": "OneVariableCharacters",
+      "imports": [
+        "GraphCharacters",
+        "Mathlib.RingTheory.MvPowerSeries.Rename",
+        "Mathlib.RingTheory.PowerSeries.Order",
+        "Mathlib.RingTheory.PowerSeries.Inverse"
+      ]
+    },
+    {
+      "module": "PuncturedComparison",
+      "imports": [
+        "LineGeometry",
+        "FaithfulCurve",
+        "CurveParameter"
+      ]
+    },
+    {
+      "module": "LineRank",
+      "imports": [
+        "LineGenerator"
+      ]
+    },
+    {
+      "module": "CoordinatePresentation",
+      "imports": [
+        "GroupEquations",
+        "LineGeometry"
+      ]
+    },
+    {
+      "module": "KoszulWindows",
+      "imports": [
+        "SupportEquivalence",
+        "SupportPairs",
+        "KoszulExterior",
+        "PlaneComparison"
+      ]
+    },
+    {
+      "module": "FullRegular",
+      "imports": [
+        "SupportPairs",
+        "AxisProjection"
+      ]
+    },
+    {
+      "module": "MatrixCharts",
+      "imports": [
+        "OpenOne",
+        "EnlargeFractions"
+      ]
+    },
+    {
+      "module": "BoundaryIdentification",
+      "imports": [
+        "TransportLines",
+        "LineRank",
+        "LatticeCoordinates"
+      ]
+    },
+    {
+      "module": "VariableChange",
+      "imports": [
+        "DenseAxes",
+        "CoordinatePresentation"
+      ]
+    },
+    {
+      "module": "AllDegreeComparison",
+      "imports": [
+        "KoszulWindows",
+        "Mathlib.LinearAlgebra.TensorProduct.Tower"
+      ]
+    },
+    {
+      "module": "ExteriorReduction",
+      "imports": [
+        "KoszulWindows"
+      ]
+    },
+    {
+      "module": "KoszulTotal",
+      "imports": [
+        "TotalDifferential",
+        "FullRegular",
+        "KoszulWindows"
+      ]
+    },
+    {
+      "module": "SupportedPlane",
+      "imports": [
+        "ExactSupport",
+        "BoundaryIdentification",
+        "PuncturedComparison"
+      ]
+    },
+    {
+      "module": "EnlargeSupport",
+      "imports": [
+        "EnlargeFractions",
+        "AllDegreeComparison"
+      ]
+    },
+    {
+      "module": "WedgePrefix",
+      "imports": [
+        "ExteriorReduction"
+      ]
+    },
+    {
+      "module": "ChartClearing",
+      "imports": [
+        "RegularCuts",
+        "KoszulBase",
+        "ExteriorReduction"
+      ]
+    },
+    {
+      "module": "ExteriorCancellation",
+      "imports": [
+        "AllDegreeComparison"
+      ]
+    },
+    {
+      "module": "LatticeChange",
+      "imports": [
+        "SupportedPlane",
+        "LineGenerator"
+      ]
+    },
+    {
+      "module": "LatticeImage",
+      "imports": [
+        "AllDegreeComparison",
+        "SupportedPlane"
+      ]
+    },
+    {
+      "module": "FractionReduction",
+      "imports": [
+        "EnlargeSupport"
+      ]
+    },
+    {
+      "module": "PuncturedHomology",
+      "imports": [
+        "ConnectingImage",
+        "SupportedPlane"
+      ]
+    },
+    {
+      "module": "AxialKernel",
+      "imports": [
+        "WedgePrefix"
+      ]
+    },
+    {
+      "module": "ExteriorReading",
+      "imports": [
+        "ReadTop",
+        "WedgePrefix",
+        "AllDegreeComparison"
+      ]
+    },
+    {
+      "module": "ExteriorRows",
+      "imports": [
+        "WedgePrefix"
+      ]
+    },
+    {
+      "module": "LiftMarked",
+      "imports": [
+        "CorrectedFrame",
+        "IntegralNumerators",
+        "ChartClearing"
+      ]
+    },
+    {
+      "module": "ExteriorIsomorphism",
+      "imports": [
+        "WindowIsomorphism",
+        "WedgePrefix",
+        "KoszulWindows"
+      ]
+    },
+    {
+      "module": "GeneralComparison",
+      "imports": [
+        "LatticeChange",
+        "VariableChange"
+      ]
+    },
+    {
+      "module": "PrecisionReduction",
+      "imports": [
+        "LatticeImage"
+      ]
+    },
+    {
+      "module": "SupportReduction",
+      "imports": [
+        "FractionReduction",
+        "ExteriorReduction"
+      ]
+    },
+    {
+      "module": "ThickKernel",
+      "imports": [
+        "InterchangeBlocks",
+        "AxialKernel"
+      ]
+    },
+    {
+      "module": "PositiveKoszul",
+      "imports": [
+        "ExteriorRows",
+        "FlatCut"
+      ]
+    },
+    {
+      "module": "ReadLiftedBasis",
+      "imports": [
+        "ExteriorReading",
+        "MarkedBasis"
+      ]
+    },
+    {
+      "module": "PlaneTheorem",
+      "imports": [
+        "GeneralComparison",
+        "IntegralExterior"
+      ]
+    },
+    {
+      "module": "PrecisionComparison",
+      "imports": [
+        "PrecisionReduction",
+        "SupportReduction"
+      ]
+    },
+    {
+      "module": "FullTest",
+      "imports": [
+        "ThickKernel",
+        "ReadTop",
+        "ThickDiagonal"
+      ]
+    },
+    {
+      "module": "TransverseBlock",
+      "imports": [
+        "PositiveKoszul",
+        "FullSupport"
+      ]
+    },
+    {
+      "module": "DropExterior",
+      "imports": [
+        "ThickKernel"
+      ]
+    },
+    {
+      "module": "ReducedBasis",
+      "imports": [
+        "FiniteExpansion",
+        "AxisProjection",
+        "PrecisionReduction"
+      ]
+    },
+    {
+      "module": "ZerothBalance",
+      "imports": [
+        "VariableChange",
+        "PrecisionReduction"
+      ]
+    },
+    {
+      "module": "PlaneClassification",
+      "imports": [
+        "FiniteInvariant",
+        "PlaneTheorem"
+      ]
+    },
+    {
+      "module": "CyclicProjection",
+      "imports": [
+        "PlaneTheorem"
+      ]
+    },
+    {
+      "module": "FullImage",
+      "imports": [
+        "FullTest",
+        "ExteriorReading",
+        "SupportedDetection"
+      ]
+    },
+    {
+      "module": "LowCoordinates",
+      "imports": [
+        "FullTest"
+      ]
+    },
+    {
+      "module": "AcyclicProjection",
+      "imports": [
+        "DropExterior"
+      ]
+    },
+    {
+      "module": "FreeFractions",
+      "imports": [
+        "CosetBasis",
+        "ReducedBasis",
+        "FractionReduction",
+        "PlaneFractions"
+      ]
+    },
+    {
+      "module": "DenseLine",
+      "imports": [
+        "CyclicProjection",
+        "BalancedMaps"
+      ]
+    },
+    {
+      "module": "PowerLattice",
+      "imports": [
+        "PowerProducts",
+        "CyclicProjection"
+      ]
+    },
+    {
+      "module": "FullControl",
+      "imports": [
+        "FullImage",
+        "FullRegular",
+        "SupportPairs",
+        "LogarithmicJet"
+      ]
+    },
+    {
+      "module": "KoszulHomology",
+      "imports": [
+        "AcyclicProjection"
+      ]
+    },
+    {
+      "module": "KoszulCoefficients",
+      "imports": [
+        "DropExterior",
+        "LowCoordinates"
+      ]
+    },
+    {
+      "module": "IntegralProjection",
+      "imports": [
+        "ExteriorCancellation",
+        "LatticeCoordinates",
+        "FreeFractions",
+        "DenseAxes"
+      ]
+    },
+    {
+      "module": "OpenDimension",
+      "imports": [
+        "DenseLine",
+        "OpenCoordinates",
+        "FiniteTensor",
+        "PlaneClassification"
+      ]
+    },
+    {
+      "module": "NoOtherLines",
+      "imports": [
+        "PowerLattice",
+        "LineRank"
+      ]
+    },
+    {
+      "module": "CorrectedSections",
+      "imports": [
+        "FullControl"
+      ]
+    },
+    {
+      "module": "FullCoefficients",
+      "imports": [
+        "FullControl",
+        "PrecisionReduction"
+      ]
+    },
+    {
+      "module": "PairElimination",
+      "imports": [
+        "KoszulHomology",
+        "FullControl"
+      ]
+    },
+    {
+      "module": "ChartSpecialization",
+      "imports": [
+        "OpenSpecialization",
+        "KoszulCoefficients"
+      ]
+    },
+    {
+      "module": "CorrectedWord",
+      "imports": [
+        "LineRank",
+        "GroupWords",
+        "ExteriorReading",
+        "FullControl"
+      ]
+    },
+    {
+      "module": "DetectSupport",
+      "imports": [
+        "KoszulHomology",
+        "ChartClearing",
+        "LowCoordinates",
+        "StalkDecomposition"
+      ]
+    },
+    {
+      "module": "ActualAxes",
+      "imports": [
+        "AxisLines",
+        "NoOtherLines"
+      ]
+    },
+    {
+      "module": "FullComparison",
+      "imports": [
+        "CorrectedSections"
+      ]
+    },
+    {
+      "module": "IndependentElimination",
+      "imports": [
+        "CosetBasis",
+        "ReducedBasis",
+        "PairElimination"
+      ]
+    },
+    {
+      "module": "LinePair",
+      "imports": [
+        "StalkRepresentatives",
+        "StalkDecomposition",
+        "ChartSpecialization"
+      ]
+    },
+    {
+      "module": "ZerothReduction",
+      "imports": [
+        "ZerothBalance",
+        "FullCoefficients",
+        "Mathlib.RingTheory.TensorProduct.Quotient"
+      ]
+    },
+    {
+      "module": "PairTensor",
+      "imports": [
+        "ZerothBalance",
+        "PairElimination"
+      ]
+    },
+    {
+      "module": "PowerOrders",
+      "imports": [
+        "ActualAxes"
+      ]
+    },
+    {
+      "module": "FullLatticeComparison",
+      "imports": [
+        "FullComparison",
+        "LatticeImage",
+        "PrecisionReduction"
+      ]
+    },
+    {
+      "module": "FullEnlargement",
+      "imports": [
+        "FullComparison",
+        "EnlargeSupport"
+      ]
+    },
+    {
+      "module": "IsolatedGerms",
+      "imports": [
+        "LinePair"
+      ]
+    },
+    {
+      "module": "ChartElimination",
+      "imports": [
+        "OpenSpecialization",
+        "OpenBoundary",
+        "IndependentElimination",
+        "ExactAxes",
+        "LowCoordinates"
+      ]
+    },
+    {
+      "module": "FullTransport",
+      "imports": [
+        "FullComparison",
+        "ReadLiftedBasis",
+        "ExteriorIsomorphism"
+      ]
+    },
+    {
+      "module": "ExplicitFamily",
+      "imports": [
+        "PowerOrders",
+        "AlgebraicParameters",
+        "ArbitraryOrder"
+      ]
+    },
+    {
+      "module": "FullNaturality",
+      "imports": [
+        "FullEnlargement",
+        "SupportReduction"
+      ]
+    },
+    {
+      "module": "FullPunctured",
+      "imports": [
+        "PuncturedProjection",
+        "ProjectedBoundary",
+        "FullLatticeComparison",
+        "PuncturedHomology"
+      ]
+    },
+    {
+      "module": "CutRead",
+      "imports": [
+        "FullLatticeComparison"
+      ]
+    },
+    {
+      "module": "NaturalBasis",
+      "imports": [
+        "FullTransport",
+        "FullEnlargement"
+      ]
+    },
+    {
+      "module": "LocalizedComparison",
+      "imports": [
+        "TotalIsomorphism",
+        "KoszulTotal",
+        "FullEnlargement"
+      ]
+    },
+    {
+      "module": "ExplicitModule",
+      "imports": [
+        "CyclicCoefficients",
+        "ExplicitFamily"
+      ]
+    },
+    {
+      "module": "FullPrecision",
+      "imports": [
+        "FullNaturality",
+        "FullLatticeComparison",
+        "FullCoefficients"
+      ]
+    },
+    {
+      "module": "OrdinaryProjection",
+      "imports": [
+        "FullPunctured"
+      ]
+    },
+    {
+      "module": "LineRegularity",
+      "imports": [
+        "RegularCuts",
+        "FullPunctured",
+        "FullCoefficients"
+      ]
+    },
+    {
+      "module": "FaithfulLocalization",
+      "imports": [
+        "PositiveKoszul",
+        "RegularCuts",
+        "FullPunctured",
+        "FullCoefficients"
+      ]
+    },
+    {
+      "module": "PuncturedSurjection",
+      "imports": [
+        "ChartSpecialization",
+        "FullPunctured",
+        "FullCoefficients"
+      ]
+    },
+    {
+      "module": "LocalizedNaturality",
+      "imports": [
+        "LocalizedComparison",
+        "FullNaturality"
+      ]
+    },
+    {
+      "module": "OriginComparison",
+      "imports": [
+        "LowCoordinates",
+        "FullPrecision",
+        "FullPunctured",
+        "CutRead"
+      ]
+    },
+    {
+      "module": "AugmentedFace",
+      "imports": [
+        "OrdinaryProjection"
+      ]
+    },
+    {
+      "module": "GridVector",
+      "imports": [
+        "GridCycle",
+        "ExplicitModule"
+      ]
+    },
+    {
+      "module": "GraphLocalization",
+      "imports": [
+        "LineRegularity",
+        "GraphCharacters"
+      ]
+    },
+    {
+      "module": "AllPresentations",
+      "imports": [
+        "FullTransport",
+        "FullPrecision"
+      ]
+    },
+    {
+      "module": "OneVariableRegular",
+      "imports": [
+        "OneVariableCharacters",
+        "OneVariableBalance",
+        "LocalizedSuffix",
+        "FaithfulLocalization"
+      ]
+    },
+    {
+      "module": "MixedFactors",
+      "imports": [
+        "ExplicitModule",
+        "FiniteInvariant",
+        "Mathlib.LinearAlgebra.TensorProduct.Pi"
+      ]
+    },
+    {
+      "module": "ForgetSupport",
+      "imports": [
+        "OriginComparison",
+        "AugmentedFace"
+      ]
+    },
+    {
+      "module": "SupportedRow",
+      "imports": [
+        "IntegralConnecting",
+        "AugmentedFace"
+      ]
+    },
+    {
+      "module": "GridCoordinates",
+      "imports": [
+        "GridVector",
+        "CyclicSupport",
+        "OriginComparison"
+      ]
+    },
+    {
+      "module": "LocalLine",
+      "imports": [
+        "TransverseBlock",
+        "GraphLocalization"
+      ]
+    },
+    {
+      "module": "SupportSequence",
+      "imports": [
+        "IntegralConnecting",
+        "SupportedLimit",
+        "AugmentedFace"
+      ]
+    },
+    {
+      "module": "PuncturedPoints",
+      "imports": [
+        "GraphLocalization",
+        "LineGeometry",
+        "StalkSupport"
+      ]
+    },
+    {
+      "module": "OneVariableLifting",
+      "imports": [
+        "OneVariableRegular",
+        "DividedCycles",
+        "SeriesReduction",
+        "PuncturedHomology"
+      ]
+    },
+    {
+      "module": "SupportedHomology",
+      "imports": [
+        "AllPresentations",
+        "LocalizedNaturality"
+      ]
+    },
+    {
+      "module": "LatticeReading",
+      "imports": [
+        "ForgetSupport"
+      ]
+    },
+    {
+      "module": "GridEntries",
+      "imports": [
+        "GridCoordinates",
+        "IntegralGrid"
+      ]
+    },
+    {
+      "module": "AdaptedLines",
+      "imports": [
+        "LocalLine",
+        "LineGeometry"
+      ]
+    },
+    {
+      "module": "DescentOfCharts",
+      "imports": [
+        "SupportSequence",
+        "MatrixCharts"
+      ]
+    },
+    {
+      "module": "StalkIndex",
+      "imports": [
+        "PuncturedPoints",
+        "LineGenerator"
+      ]
+    },
+    {
+      "module": "LineCoordinates",
+      "imports": [
+        "OneVariableLifting",
+        "CompletedMaps"
+      ]
+    },
+    {
+      "module": "LineEquations",
+      "imports": [
+        "OneVariableLifting"
+      ]
+    },
+    {
+      "module": "LocalizedRow",
+      "imports": [
+        "OpenTotalZero",
+        "TotalIsomorphism",
+        "SupportSequence"
+      ]
+    },
+    {
+      "module": "FullSupportRow",
+      "imports": [
+        "LatticeReading",
+        "SupportedRow"
+      ]
+    },
+    {
+      "module": "GridFractions",
+      "imports": [
+        "GridEntries"
+      ]
+    },
+    {
+      "module": "PuncturedChange",
+      "imports": [
+        "DescentOfCharts"
+      ]
+    },
+    {
+      "module": "DiagonalClasses",
+      "imports": [
+        "DescentOfCharts",
+        "FullEnlargement",
+        "LowCoordinates"
+      ]
+    },
+    {
+      "module": "LineSupport",
+      "imports": [
+        "StalkIndex",
+        "DetectSupport",
+        "FaithfulLocalization",
+        "PuncturedSurjection"
+      ]
+    },
+    {
+      "module": "AdaptedRegular",
+      "imports": [
+        "AdaptedLines"
+      ]
+    },
+    {
+      "module": "FirstDirection",
+      "imports": [
+        "AdaptedLines",
+        "FullRegular"
+      ]
+    },
+    {
+      "module": "LineBalance",
+      "imports": [
+        "LineCoordinates",
+        "DenseLine"
+      ]
+    },
+    {
+      "module": "LocalizedLifting",
+      "imports": [
+        "PuncturedSurjection",
+        "LocalizedRow"
+      ]
+    },
+    {
+      "module": "ExplicitGrid",
+      "imports": [
+        "GridFractions"
+      ]
+    },
+    {
+      "module": "EqualSupports",
+      "imports": [
+        "PuncturedChange",
+        "LatticeReading"
+      ]
+    },
+    {
+      "module": "RowComparison",
+      "imports": [
+        "DiagonalClasses"
+      ]
+    },
+    {
+      "module": "PuncturedStalks",
+      "imports": [
+        "LineSupport"
+      ]
+    },
+    {
+      "module": "AdaptedGeneration",
+      "imports": [
+        "LiftMarked",
+        "StalkRepresentatives",
+        "JetWords",
+        "AdaptedRegular",
+        "FirstDirection"
+      ]
+    },
+    {
+      "module": "LineTheorem",
+      "imports": [
+        "LineBalance",
+        "LineEquations"
+      ]
+    },
+    {
+      "module": "DiagonalBoundary",
+      "imports": [
+        "RowComparison",
+        "EqualSupports"
+      ]
+    },
+    {
+      "module": "ChoosePoint",
+      "imports": [
+        "AdaptedGeneration",
+        "StalkIndex"
+      ]
+    },
+    {
+      "module": "IntegralExtension",
+      "imports": [
+        "EqualSupports",
+        "FractionReduction",
+        "FullPrecision"
+      ]
+    },
+    {
+      "module": "LineBoundary",
+      "imports": [
+        "CorrectedWord",
+        "DiagonalBoundary",
+        "FullPrecision"
+      ]
+    },
+    {
+      "module": "BoundaryReduction",
+      "imports": [
+        "DiagonalBoundary",
+        "PuncturedSurjection",
+        "FullNaturality"
+      ]
+    },
+    {
+      "module": "LineRepresentatives",
+      "imports": [
+        "ChoosePoint",
+        "LineSupport"
+      ]
+    },
+    {
+      "module": "IntegralImage",
+      "imports": [
+        "BoundaryReduction",
+        "FullSupportRow"
+      ]
+    },
+    {
+      "module": "IsolatedLine",
+      "imports": [
+        "LineRepresentatives",
+        "IsolatedGerms"
+      ]
+    },
+    {
+      "module": "SingleLineImage",
+      "imports": [
+        "JetWords",
+        "LineBoundary"
+      ]
+    },
+    {
+      "module": "FiniteImage",
+      "imports": [
+        "IntegralImage"
+      ]
+    },
+    {
+      "module": "DifferenceBasis",
+      "imports": [
+        "SingleLineImage"
+      ]
+    },
+    {
+      "module": "LineBasis",
+      "imports": [
+        "DifferenceBasis",
+        "StalkIndex"
+      ]
+    },
+    {
+      "module": "LocalizedBoundaryImage",
+      "imports": [
+        "FiniteImage",
+        "LocalizedLifting",
+        "PuncturedStalks"
+      ]
+    },
+    {
+      "module": "LineRealization",
+      "imports": [
+        "LineBasis"
+      ]
+    },
+    {
+      "module": "LineExtension",
+      "imports": [
+        "IntegralExtension",
+        "LineRealization",
+        "IntegralImage"
+      ]
+    },
+    {
       "module": "GroupRingTorsion",
       "imports": [
-        "IntegralGrid",
-        "TensorUniversal",
+        "FiniteGridChecks",
+        "FiniteWedgeChecks",
+        "GeneratorAction",
         "FiniteRelations",
-        "PrimeFamily",
-        "PlaneRecovery",
-        "PairFactors",
-        "LocalSteps",
         "CosetTensor",
         "OrderTransfer",
-        "GeneratorAction",
-        "CountableAvoidance",
-        "OrderDetection",
-        "PrimeCharacters",
-        "PadicPlane",
-        "CharacterEvaluation",
-        "IntegralTensors",
-        "ArbitraryOrder",
-        "CompletedMaps",
-        "Cosets",
-        "BalancedMaps",
-        "OpenSubgroups",
-        "FiniteTensor",
-        "Transfer",
-        "Survival",
-        "SeriesFlat",
-        "StageApproximation",
-        "Iwasawa",
-        "AxisDifference",
-        "RingPresentations",
-        "PolynomialTensor",
-        "GroupEquations",
-        "CyclotomicPeriod",
-        "AffineGroup",
-        "IntegralColumns",
-        "PureColumns",
-        "TwoLifts",
-        "GeneratorIndex",
-        "ProductLattice",
-        "AffineTopology",
-        "ClosedCongruences",
-        "ProEnvelope",
-        "AmbientChange",
-        "TranslationKernel",
-        "FixedEnvelope",
-        "MinimumGenerators"
+        "FilteredAvoidance",
+        "FiniteVectorChecks",
+        "PrimeFamily",
+        "MinimumGenerators",
+        "FormalCurve",
+        "PrecisionComparison",
+        "IntegralProjection",
+        "OpenDimension",
+        "ZerothReduction",
+        "PairTensor",
+        "ChartElimination",
+        "NaturalBasis",
+        "MixedFactors",
+        "SupportedHomology",
+        "ExplicitGrid",
+        "LineTheorem",
+        "IsolatedLine",
+        "LocalizedBoundaryImage",
+        "LineExtension"
       ]
     },
     {
@@ -1504,6 +3455,1589 @@
     "CyclicAmbient.from_coordinates",
     "CyclicAmbient.one_generator",
     "CyclicAmbient.noncyclic",
-    "CyclicAmbient.minimum_two"
+    "CyclicAmbient.minimum_two",
+    "SeriesLocal.sat_intro",
+    "SeriesLocal.sat_sat",
+    "SeriesLocal.sat_powers",
+    "SeriesLocal.Chart.of_onto",
+    "SeriesLocal.Chart.loc",
+    "SeriesLocal.Chart.quotient",
+    "SeriesLocal.sat_bot",
+    "SeriesLocal.local_test",
+    "SeriesLocal.pow_test",
+    "SeriesLocal.Extend.mem_image",
+    "SeriesLocal.Extend.clear",
+    "SeriesLocal.Extend.coord",
+    "SeriesLocal.Extend.ker",
+    "SeriesLocal.Extend.descend",
+    "SeriesLocal.Extend.image_top",
+    "CurveDescent.derivative_lt",
+    "CurveDescent.derivative_ne_zero",
+    "CurveDescent.independent_of_stable_ker",
+    "CurveDescent.chain_rule",
+    "CurveDescent.form_powers",
+    "CurveDescent.independent_with_loss",
+    "CurveDescent.degree_character",
+    "CurveDescent.norm_character",
+    "CurveDescent.separate",
+    "Support.Points.germ_eq_zero",
+    "Support.Points.germ_ne",
+    "Support.Points.fraction",
+    "Support.Points.cancel",
+    "Support.Points.divide",
+    "Support.Charts.cancel",
+    "Support.Charts.clear",
+    "Support.Charts.represent",
+    "Support.Charts.shift",
+    "Support.Charts.equal",
+    "Support.Charts.local_frac",
+    "Support.Charts.invert",
+    "Support.Charts.restrict_frac",
+    "Support.Charts.eventually_frac",
+    "Support.Charts.common",
+    "UniformAvoidance.commute",
+    "UniformAvoidance.equiv_regular",
+    "UniformAvoidance.into_limit",
+    "UniformAvoidance.limit_regular",
+    "UniformAvoidance.all_modules",
+    "UniformAvoidance.rows_le",
+    "UniformAvoidance.rows_mono",
+    "UniformAvoidance.allRows_mk",
+    "UniformAvoidance.allRows_inj",
+    "FiniteChecks.isolate",
+    "FiniteChecks.corner_choices",
+    "FiniteChecks.grid_count",
+    "FiniteChecks.grid_total",
+    "FiniteChecks.pivot",
+    "FiniteChecks.remainder_formula",
+    "FiniteChecks.footprint_size",
+    "FiniteChecks.separate_pairs",
+    "FiniteChecks.touched",
+    "FiniteChecks.divisor_value",
+    "FiniteChecks.divisor_power",
+    "FiniteChecks.divisor_example",
+    "FiniteChecks.family_total",
+    "Support.Low.boundary_iff",
+    "Support.Low.comparison_kernel",
+    "Support.Low.comparison_image",
+    "Support.Low.bounds_le",
+    "Support.Low.exact_support",
+    "Support.Low.exact_open",
+    "Support.Low.vanishing_open",
+    "Support.Low.exact_global",
+    "CurveDescent.maximal_avoiding",
+    "CurveDescent.simple_power",
+    "CurveDescent.generated_by",
+    "CurveDescent.coordinate",
+    "Support.Points.On.minimal",
+    "Support.Points.On.finite",
+    "Support.Points.On.zero",
+    "Support.Points.separate",
+    "Support.Points.On.torsion",
+    "Support.Points.On.isolate",
+    "Support.Change.det_trans",
+    "Support.Change.det_scale",
+    "Support.Change.adj",
+    "Support.Change.change_pair",
+    "Support.Low.change",
+    "Support.Low.transition_bounds",
+    "Support.Low.natural",
+    "Support.Low.Stage.lift",
+    "Support.Low.Stage.value",
+    "Support.Low.Stage.kernel",
+    "Support.Low.Stage.thick_zero",
+    "Support.Low.Stage.transition_value",
+    "Support.Low.Stage.exact_at_tensor",
+    "Support.Low.Stage.kill_enlarged",
+    "Support.Points.On.single",
+    "Support.Points.On.patch",
+    "UniformAvoidance.finite_kernels",
+    "UniformAvoidance.uniform_finite",
+    "UniformAvoidance.from_finite_rows",
+    "Support.Points.sum_finite",
+    "Support.Points.cancel_power",
+    "Support.Points.times_divide",
+    "Support.Points.On.localizes",
+    "Support.Points.On.principal_apply",
+    "UniformAvoidance.unit_diff",
+    "UniformAvoidance.noeth",
+    "UniformAvoidance.left_mul",
+    "UniformAvoidance.realize",
+    "UniformAvoidance.countable_bad",
+    "CurveDescent.free_powers",
+    "CurveDescent.independent_laurent",
+    "CurveDescent.core",
+    "Support.Points.On.mul",
+    "Support.Points.On.glue",
+    "Support.Points.On.overlap",
+    "Support.Points.On.denominator",
+    "Support.Points.On.local_surjection",
+    "PlaneKoszul.wedge",
+    "PlaneKoszul.induction",
+    "PlaneKoszul.db",
+    "PlaneKoszul.bc",
+    "PlaneKoszul.cycle_of_third",
+    "Support.from_coeff",
+    "Support.multiple_ideal",
+    "Support.push_multiples",
+    "PlaneKoszul.cover",
+    "PlaneKoszul.third_le",
+    "PlaneKoszul.thin",
+    "PlaneKoszul.computed",
+    "PlaneKoszul.comparison_apply",
+    "CurveDescent.mem_tier",
+    "CurveDescent.tier_zero",
+    "CurveDescent.down",
+    "CurveDescent.perfect_core",
+    "CurveDescent.first_drop",
+    "CurveDescent.lost_direction",
+    "CurveDescent.stable_forms",
+    "FiniteChecks.geometric_tel",
+    "FiniteChecks.geometric_clear",
+    "FiniteChecks.comm_block_eq",
+    "FiniteChecks.comm_pure",
+    "FiniteChecks.cleared_eq",
+    "FiniteChecks.scaled_output",
+    "FiniteChecks.single_output",
+    "FiniteChecks.admissible",
+    "FiniteChecks.action_total",
+    "PrincipalParts.clear",
+    "PrincipalParts.rep",
+    "PrincipalParts.shift",
+    "PrincipalParts.raw_eq",
+    "PrincipalParts.first",
+    "PrincipalParts.second",
+    "PrincipalParts.transition",
+    "PrincipalParts.represent",
+    "PrincipalParts.zero_of_num",
+    "PrincipalParts.zero_iff",
+    "PrincipalParts.common",
+    "PrincipalParts.System.respects",
+    "PrincipalParts.System.value_at",
+    "PrincipalParts.System.descend_at",
+    "PrincipalParts.System.lift_at",
+    "PrincipalParts.System.restrictLift_at",
+    "PlaneKoszul.wed_add",
+    "PlaneKoszul.wed_smul",
+    "PlaneKoszul.wed_neg",
+    "PlaneKoszul.wed_add'",
+    "PlaneKoszul.wed_smul'",
+    "PlaneKoszul.wed_self",
+    "PlaneKoszul.wed_zero",
+    "PlaneKoszul.in_sq",
+    "PlaneKoszul.sq_mono",
+    "PlaneKoszul.square_top",
+    "PlaneKoszul.square_bot",
+    "PlaneKoszul.split_step",
+    "PlaneKoszul.split_sq",
+    "PlaneKoszul.diff_mem",
+    "PlaneKoszul.triple_mem",
+    "PlaneKoszul.homotopy",
+    "PlaneKoszul.scalar_on_cycle",
+    "PlaneDiagonal.split_lattice",
+    "PlaneDiagonal.separated_basis",
+    "PlaneDiagonal.distinguish",
+    "CurveDescent.plane_matrix",
+    "CurveDescent.reduce_rows",
+    "CurveDescent.truncation",
+    "CompletedMaps.transport_fg",
+    "CompletedMaps.transport_dense",
+    "CompletedMaps.dense_open",
+    "CompletedMaps.fg_open",
+    "CompletedMaps.open_coordinates",
+    "PowerPlane.A_zero",
+    "PowerPlane.B_zero",
+    "PowerPlane.independence",
+    "PowerPlane.evalA_zero",
+    "PowerPlane.evalB_zero",
+    "PowerPlane.product_eval",
+    "PowerPlane.product_unique",
+    "KoszulExterior.prepend_val",
+    "KoszulExterior.contraction_pure",
+    "KoszulExterior.contract_mem",
+    "KoszulExterior.square_zero",
+    "KoszulExterior.prefix_rule",
+    "KoszulExterior.first_rule",
+    "KoszulExterior.pure_rule",
+    "KoszulExterior.send_multiple",
+    "KoszulExterior.thin",
+    "PowerPlane.grid_cycle",
+    "FiniteChecks.monomial_correct",
+    "FiniteChecks.vector_correct",
+    "FiniteChecks.action_correct",
+    "FiniteChecks.action_mono",
+    "FiniteChecks.action_mul",
+    "FiniteChecks.action_one",
+    "FiniteChecks.output_vector",
+    "PlaneTensor.ext2_apply",
+    "PlaneTensor.ext2_wed",
+    "PlaneTensor.exterior_wedge",
+    "PlaneTensor.exterior_basis",
+    "PlaneTensor.Compatible.on_tmul",
+    "PlaneKoszul.exact_empty",
+    "PlaneKoszul.ExactLow.enlarge",
+    "PlaneKoszul.ExactLow.adjoin",
+    "PlaneKoszul.block_append",
+    "PlaneKoszul.block_sep",
+    "PlaneKoszul.block_ideal",
+    "PlaneKoszul.cancel_regular",
+    "PlaneKoszul.on_regular",
+    "PlaneKoszul.on_coordinates",
+    "PlaneKoszul.block_top",
+    "PlaneKoszul.exact_regular",
+    "PlaneKoszul.line_classes",
+    "CurveDescent.into_saturation",
+    "CurveDescent.closed_saturation",
+    "CurveDescent.finite_saturation",
+    "CurveDescent.common_power",
+    "CurveDescent.saturation_size",
+    "PlaneLines.map_pair",
+    "PlaneLines.square_pair",
+    "PlaneLines.span_pairs",
+    "PlaneLines.contains_pair",
+    "PlaneLines.line_le",
+    "PlaneLines.move_lines",
+    "PowerPlane.eisenstein",
+    "PowerPlane.rational_irreducible",
+    "PowerPlane.unit_root",
+    "PowerPlane.parameter_degree",
+    "PowerPlane.independent_of_degree",
+    "PrincipalParts.readTop_apply",
+    "PrincipalParts.readTop_basis",
+    "PrincipalParts.readTop_scale",
+    "PrincipalParts.readTop_grows",
+    "PrincipalParts.extract_tmul",
+    "PrincipalParts.extract_readTop",
+    "PrincipalParts.readTop_zero_iff",
+    "PrincipalParts.readTop_kernel",
+    "PrincipalParts.readTop_lift",
+    "PrincipalParts.readTop_surj",
+    "PrincipalParts.readTop_commute",
+    "SeriesLocal.vectors_apply",
+    "SeriesLocal.vector_basis",
+    "SeriesLocal.wedge_map",
+    "SeriesLocal.wedge_basis",
+    "SeriesLocal.form_vectors",
+    "SeriesLocal.diff_wedges",
+    "SeriesLocal.triple_vectors",
+    "SeriesLocal.on_span",
+    "SeriesLocal.sq_span",
+    "SeriesLocal.square_image",
+    "SeriesLocal.diff_range",
+    "SeriesLocal.third_image",
+    "SeriesLocal.Extend.image_mono",
+    "SeriesLocal.Chart.vector_descent",
+    "SeriesLocal.Chart.wedge_descent",
+    "SeriesLocal.Chart.cycles_one",
+    "SeriesLocal.Chart.cycles_two",
+    "DiagonalRegular.cancel_iff",
+    "DiagonalRegular.of_factors",
+    "DiagonalRegular.equations",
+    "DiagonalRegular.delta_ne",
+    "DiagonalRegular.regular_deltas",
+    "DiagonalRegular.regular_extra",
+    "CurveDescent.value_injective",
+    "CurveDescent.value_ne_zero",
+    "CurveDescent.value_zero",
+    "CurveDescent.value_add",
+    "CurveDescent.value_nsmul",
+    "CurveDescent.no_torsion",
+    "CurveDescent.log_kernel",
+    "CurveDescent.logs_prime",
+    "CurveDescent.logs_independent",
+    "CurveDescent.infinite_order",
+    "CurveDescent.saturation_free",
+    "SeriesLocal.divisible_third",
+    "SeriesLocal.divisible_mul",
+    "SeriesLocal.local_line",
+    "SeriesLocal.smaller_primes",
+    "SeriesLocal.line_generation",
+    "SeriesLocal.ComplexMap.commute",
+    "SeriesLocal.ComplexMap.preserves",
+    "SeriesLocal.ComplexMap.onto",
+    "SeriesLocal.ComplexMap.cycle_one",
+    "SeriesLocal.ComplexMap.cycle_two",
+    "SeriesLocal.Axes.split",
+    "SeriesLocal.Axes.forget_apply",
+    "SeriesLocal.Axes.forget_zero",
+    "SeriesLocal.Axes.forget_onto",
+    "SeriesLocal.Axes.single_form",
+    "SeriesLocal.Axes.split_kernel",
+    "SeriesLocal.Axes.lift_one",
+    "SeriesLocal.Axes.lift_two",
+    "DiagonalRegular.transfer",
+    "DiagonalRegular.poly_X",
+    "DiagonalRegular.poly_C",
+    "DiagonalRegular.poly_flat",
+    "DiagonalRegular.rel_map",
+    "DiagonalRegular.flat_rel",
+    "DiagonalRegular.flat_extra",
+    "DiagonalRegular.base_factor",
+    "DiagonalRegular.localized",
+    "DiagonalRegular.localized_extra",
+    "DiagonalRegular.flat_quot",
+    "DiagonalRegular.cut",
+    "DiagonalRegular.modulo",
+    "DiagonalRegular.commute_cancel",
+    "DiagonalRegular.power_cancel",
+    "DiagonalRegular.thicken",
+    "DiagonalRegular.reduce_iff",
+    "DiagonalRegular.thick_quotient",
+    "DiagonalRegular.flat_pid",
+    "DiagonalRegular.through_pid",
+    "DiagonalRegular.polynomial_flat",
+    "DiagonalRegular.full_flat",
+    "DiagonalRegular.rename_coeff",
+    "DiagonalRegular.one_missing",
+    "DiagonalRegular.eval_under",
+    "DiagonalRegular.unit_at",
+    "DiagonalRegular.prime_flat",
+    "SeriesLocal.coords_apply",
+    "SeriesLocal.jac_local",
+    "SeriesLocal.words_span",
+    "SeriesLocal.make_basis",
+    "SeriesLocal.blocks",
+    "SeriesLocal.change_frame",
+    "SeriesLocal.frame_classes",
+    "PlaneDiagonal.Expansion.transport",
+    "PlaneDiagonal.Expansion.flat",
+    "PlaneDiagonal.Expansion.reduce",
+    "CyclicKoszul.wedge_onto",
+    "CyclicKoszul.differential_divisible",
+    "CyclicKoszul.lift_divided",
+    "CyclicKoszul.quotient_regular",
+    "DiagonalRegular.unit_factor",
+    "DiagonalRegular.ratio_factor",
+    "DiagonalRegular.regular_ratios",
+    "DiagonalRegular.regular_local",
+    "DiagonalRegular.reverse_cut",
+    "DiagonalRegular.line_regular",
+    "CurveDescent.recover",
+    "CurveDescent.project_independent",
+    "CurveDescent.almost_of_large_family",
+    "CurveDescent.almost_of_size",
+    "SeriesLocal.ComplexMap.exact_of_pair",
+    "SeriesLocal.Axes.exact_drop",
+    "SeriesLocal.ComplexMap.send_cycle",
+    "SeriesLocal.ComplexMap.Exact.lift_cycle",
+    "DiagonalRegular.move_first",
+    "DiagonalRegular.factor_cancel",
+    "DiagonalRegular.factor_first",
+    "DiagonalRegular.regular_suffix",
+    "DiagonalRegular.reduce_flat",
+    "CyclicKoszul.quotient_away",
+    "Support.quotient_zero",
+    "Support.regular_iff",
+    "Support.middle_pi",
+    "Support.middle_free",
+    "Support.coord_regular",
+    "Support.both_regular",
+    "PlaneDiagonal.box_iff",
+    "PlaneDiagonal.approximate",
+    "PlaneDiagonal.mu_left",
+    "PlaneDiagonal.mu_right",
+    "PlaneDiagonal.lift_box",
+    "PlaneDiagonal.difference",
+    "PlaneDiagonal.diagonal",
+    "PlaneDiagonal.contraction",
+    "PlaneDiagonal.diagonalEquiv_mk",
+    "DiagonalRegular.form_basis",
+    "DiagonalRegular.clear_unit",
+    "DiagonalRegular.clear_regular",
+    "DiagonalRegular.off_line",
+    "DiagonalRegular.equal_coords",
+    "DiagonalRegular.retained",
+    "DiagonalRegular.clear_at",
+    "DiagonalRegular.left_regular",
+    "DiagonalRegular.along_line",
+    "CurveDescent.truncation_form",
+    "CurveDescent.curve_in_subfield",
+    "CurveDescent.lift_units",
+    "CurveDescent.almost_map",
+    "CurveDescent.curve_bound",
+    "PrincipalParts.exp_false",
+    "PrincipalParts.exp_true",
+    "PrincipalParts.rect",
+    "PrincipalParts.rect_zero",
+    "PrincipalParts.rect_grow",
+    "PrincipalParts.rect_single",
+    "PrincipalParts.coefficients_at",
+    "PrincipalParts.coeff_injective",
+    "PrincipalParts.coeff_onto",
+    "PrincipalParts.expansion_at",
+    "PrincipalParts.level_zero",
+    "PrincipalParts.action",
+    "PrincipalParts.principal_free",
+    "SeriesLocal.all_relations",
+    "SeriesLocal.make_words",
+    "SeriesLocal.Words.map",
+    "SeriesLocal.Words.diagonal",
+    "SeriesLocal.words",
+    "PlaneDiagonal.in_corner",
+    "PlaneDiagonal.split_axis",
+    "PlaneDiagonal.first_row",
+    "PlaneDiagonal.leading_term",
+    "Support.middle_inside",
+    "Support.regular_of_middle",
+    "Support.middle_lift",
+    "Support.cc_jacobson",
+    "Support.middle_coordinates",
+    "Support.nextPair_det",
+    "Support.Low.step_mk",
+    "Support.Low.directed",
+    "Support.Low.representative",
+    "PrincipalParts.separate",
+    "PrincipalParts.exact_denominator",
+    "Support.Blocks.middle_mod",
+    "Support.Blocks.cancel_mod",
+    "Support.Blocks.on_support",
+    "Support.coordinate",
+    "Support.OnSupport.free",
+    "CyclicKoszul.variable_balance",
+    "CyclicKoszul.raw_projection",
+    "CyclicKoszul.single_projection",
+    "SeriesReduction.residue_onto",
+    "SeriesReduction.residue_kernel",
+    "SeriesReduction.residue_polys",
+    "SeriesReduction.both_reduction",
+    "PlaneTorsion.mem",
+    "PlaneTorsion.array_tmul",
+    "PlaneTorsion.push_tmul",
+    "PlaneTorsion.natural",
+    "PlaneTorsion.push_onto",
+    "PlaneTorsion.push_injective",
+    "PlaneTorsion.in_range",
+    "PlaneTorsion.right_exact",
+    "PlaneTorsion.full_torsion",
+    "PlaneTorsion.tor_range",
+    "PlaneTorsion.push_kernel",
+    "PlaneTorsion.divisible",
+    "PlaneTorsion.saturated",
+    "PlaneTorsion.identify",
+    "PlaneTorsion.comparison",
+    "SeriesLocal.under_line",
+    "SeriesLocal.at_generic",
+    "SeriesLocal.generic_two",
+    "SeriesLocal.of_frame",
+    "SeriesLocal.full_blocks",
+    "SeriesLocal.full_line",
+    "CurveDescent.degree_bound",
+    "CurveDescent.regular_reduction",
+    "CurveDescent.finite_curve",
+    "CurveDescent.inject_X",
+    "CurveDescent.finite_curve_map",
+    "CurveDescent.inner_axis",
+    "CurveDescent.local_parameter",
+    "CurveDescent.plane_core",
+    "Support.Low.calculate",
+    "Support.Low.Calculation.vanishes",
+    "Support.Low.Calculation.project_mk",
+    "Support.Low.Calculation.projects",
+    "Support.Low.Calculation.value",
+    "Support.Low.Calculation.inj",
+    "Support.Low.Calculation.onto",
+    "Support.shift_zero",
+    "Support.shift_add",
+    "Support.Low.diff_apply",
+    "Support.Low.diff_shift",
+    "Support.Low.cycle_shift",
+    "Support.Low.pushZero_mk",
+    "Support.Low.zeroAt_zero",
+    "Support.Low.openRestriction_kernel",
+    "Support.Low.Detects.project_mk",
+    "Support.Low.Detects.projects",
+    "Support.Low.Detects.value",
+    "Support.Low.Detects.inj",
+    "Support.Low.Detects.image",
+    "Support.Low.lift_cycle",
+    "BasisMoves.shear_apply",
+    "BasisMoves.shear_cancel",
+    "BasisMoves.shear_at",
+    "BasisMoves.shear_other",
+    "BasisMoves.shear_repr",
+    "BasisMoves.shear_repr_other",
+    "BasisMoves.decrease",
+    "BasisMoves.cost_drop",
+    "BasisMoves.smallest",
+    "BasisMoves.minimal_coord",
+    "BasisMoves.coord_sum",
+    "BasisMoves.primitive",
+    "BasisMoves.insert",
+    "BasisMoves.basis_induction",
+    "Support.Low.Iso.takes_bounds",
+    "Support.Low.Iso.compatible",
+    "Support.Low.Iso.forward_mk",
+    "Support.Low.Iso.inverse",
+    "Support.Low.Iso.onSupport_mk",
+    "Support.Low.fractions_cycle",
+    "Support.Low.fractions_boundary",
+    "Support.Low.compat",
+    "Support.Change.det_powers",
+    "PlaneDiagonal.thin_d",
+    "PlaneDiagonal.planeStage",
+    "PlaneDiagonal.grows",
+    "PlaneDiagonal.on_box",
+    "PlaneDiagonal.on_scalar",
+    "PlaneDiagonal.on_diagonal",
+    "PlaneDiagonal.diagonal_diff",
+    "PlaneDiagonal.diagonal_system",
+    "PlaneDiagonal.system_range",
+    "PlaneTorsion.Supported.torsion",
+    "PlaneTorsion.Supported.transfer",
+    "PlaneTorsion.exact_support",
+    "PlaneTorsion.p_primary",
+    "PlaneTorsion.bounded",
+    "PlaneTorsion.finite_torsion",
+    "PlaneTorsion.mem_sat",
+    "PlaneTorsion.le_sat",
+    "PlaneTorsion.sat_map_kernel",
+    "PlaneTorsion.sat_map_onto",
+    "PlaneTorsion.sat_span",
+    "PrincipalParts.generator_killed",
+    "PrincipalParts.scalar_generator",
+    "PrincipalParts.scalar_ker",
+    "PrincipalParts.generator_onto",
+    "PrincipalParts.generator_kernel",
+    "SeriesLocal.ComplexMap.chain_shift",
+    "SeriesLocal.ComplexMap.chain_mul",
+    "SeriesLocal.ComplexMap.Exact.open_iff",
+    "SeriesLocal.ComplexMap.Exact.open_cycle",
+    "SeriesLocal.ComplexMap.Exact.cancel",
+    "SeriesLocal.initial_blocks",
+    "SeriesLocal.at_full_prime",
+    "SeriesLocal.full_frame",
+    "SeriesLocal.switch_sign",
+    "SeriesLocal.change_entry",
+    "SeriesLocal.marked_shear",
+    "SeriesLocal.marked_neg",
+    "SeriesLocal.marked_permute",
+    "SeriesLocal.marked_all",
+    "SeriesLocal.marked_equiv",
+    "Support.Low.clear_cycle",
+    "Support.Low.total_rep",
+    "Support.Low.clear_at",
+    "Support.Low.clear_boundary",
+    "Support.Charts.loc_base",
+    "Support.Charts.restrict_base",
+    "Support.Charts.loc_restrict",
+    "Support.Charts.loc_square",
+    "Support.Charts.differential_square",
+    "Support.Low.outgoing_kernel",
+    "Support.Low.incoming_range",
+    "PlaneDiagonal.levels",
+    "PlaneDiagonal.psi_at",
+    "PlaneDiagonal.symbol_kernel",
+    "PlaneDiagonal.symbol_enlarge",
+    "PlaneDiagonal.symbol_lift",
+    "PlaneDiagonal.all_symbols",
+    "PlaneDiagonal.psi_symbol",
+    "PlaneDiagonal.psi_zero",
+    "PlaneDiagonal.psi_value",
+    "PlaneDiagonal.represented",
+    "PlaneDiagonal.symbol_zero",
+    "PlaneDiagonal.same_symbol",
+    "PlaneDiagonal.support_exact",
+    "Support.Low.negligible_b",
+    "Support.Low.negligible_p",
+    "Support.Low.pair_shift",
+    "Support.Low.pair_rel",
+    "Support.Low.negligible_firstLift",
+    "Support.Low.pull_first",
+    "Support.Low.axis_killed",
+    "Support.Low.negligible_transverse",
+    "Support.Low.transverse_eliminate",
+    "Support.Low.patch_pair",
+    "Support.Low.line_transverse",
+    "Support.Low.axis_first",
+    "Support.Low.line_first",
+    "Support.Low.open_lift",
+    "PlaneTorsion.single_kernel",
+    "PlaneTorsion.single_range",
+    "PlaneTorsion.single_equiv",
+    "Support.Low.fractions_value",
+    "Support.Low.fractions_injective",
+    "Support.Low.fractions_surjective",
+    "Support.Low.iterate_row",
+    "Support.Low.overlap",
+    "Support.Low.divide_overlap",
+    "Support.Low.strip_pair",
+    "Support.Low.change_thick",
+    "Support.Low.divide",
+    "PlaneDiagonal.quotient_exists",
+    "PlaneDiagonal.project_onto",
+    "PlaneDiagonal.project_left",
+    "PlaneDiagonal.project_right",
+    "PlaneDiagonal.project_ratio",
+    "PlaneDiagonal.project_zero",
+    "PlaneDiagonal.project_ker",
+    "PlaneDiagonal.flat_variables",
+    "PlaneDiagonal.project_middle",
+    "PlaneDiagonal.tail_apply",
+    "PlaneDiagonal.tail_system",
+    "PlaneDiagonal.project_one",
+    "PlaneDiagonal.project_two",
+    "PlaneDiagonal.clear_line",
+    "PlaneDiagonal.adjust",
+    "PlaneDiagonal.symbol_scale",
+    "PlaneDiagonal.mark_lift",
+    "PlaneDiagonal.read_error",
+    "PlaneDiagonal.div_step",
+    "PlaneDiagonal.zero_realized",
+    "PlaneDiagonal.annihilate",
+    "PlaneDiagonal.from_charts",
+    "PlaneDiagonal.residue_X",
+    "PlaneDiagonal.residue_onto",
+    "PlaneDiagonal.residue_kernel",
+    "PlaneDiagonal.residue_polys",
+    "PlaneDiagonal.both_reduction",
+    "PlaneDiagonal.modBoth_onto",
+    "PlaneDiagonal.modBoth_kernel",
+    "PlaneDiagonal.modBoth_left",
+    "PlaneDiagonal.modBoth_right",
+    "PlaneDiagonal.full_reduction",
+    "PlaneDiagonal.modFull_left",
+    "PlaneDiagonal.modFull_right",
+    "PlaneDiagonal.project_mod",
+    "PlaneDiagonal.reduced_apply",
+    "PlaneDiagonal.modFull_ratio",
+    "PlaneDiagonal.modBoth_diff",
+    "PlaneDiagonal.modBoth_tail",
+    "PlaneDiagonal.modBoth_zero",
+    "PlaneDiagonal.modBoth_chart",
+    "Support.Low.strip_open",
+    "Support.Low.cancel_open",
+    "Support.Low.cancel_power",
+    "Support.Low.regular_of_cancel",
+    "Support.Low.lift_exact",
+    "Support.Low.regular_open",
+    "SeriesLocal.prime_descent",
+    "SeriesLocal.prime_overlap",
+    "PlaneDiagonal.axis_reduced",
+    "PlaneDiagonal.overlap",
+    "CharacterJets.poly_rows",
+    "CharacterJets.nat_rows",
+    "CharacterJets.realize",
+    "CharacterJets.closed_rows",
+    "Support.Low.near_iff",
+    "Support.Low.higher",
+    "Support.Low.discard_near",
+    "Support.Low.shift_near",
+    "Support.Low.shift_discarded",
+    "Support.Low.pushOne_mk",
+    "Support.Low.one_same",
+    "Support.Low.one_rep",
+    "Support.Low.reduce_value",
+    "Support.Low.lift_of_cancel",
+    "Support.Low.lift_open_one",
+    "PlaneDiagonal.pulled_iff",
+    "PlaneDiagonal.into_pulled",
+    "PlaneDiagonal.reduced_axes",
+    "PlaneDiagonal.pulled_bound",
+    "PlaneDiagonal.pulled_lift",
+    "PlaneDiagonal.chart_criterion",
+    "PlaneDiagonal.unit_zero",
+    "PlaneDiagonal.unit_add",
+    "PlaneDiagonal.unit_inv",
+    "PlaneDiagonal.unit_nat",
+    "PlaneDiagonal.unit_continuous",
+    "PlaneDiagonal.rows",
+    "PlaneDiagonal.diag_left",
+    "PlaneDiagonal.diag_right",
+    "PlaneDiagonal.diag_ratio",
+    "PlaneDiagonal.line_parameter",
+    "PlaneDiagonal.letters_apply",
+    "PlaneDiagonal.diff_letters",
+    "PlaneDiagonal.line_jet",
+    "Support.Low.near_zero",
+    "Support.Low.Reading.level_mk",
+    "Support.Low.Reading.agree",
+    "Support.Low.Reading.value",
+    "Support.Low.Reading.image",
+    "Support.Low.Specializes.atOne_mk",
+    "Support.Low.Specializes.atOne_shift",
+    "Support.Low.Specializes.induced",
+    "Support.Low.Specializes.bijective",
+    "Support.Charts.later",
+    "Support.Charts.later_of_le",
+    "Support.Charts.exhaust",
+    "Support.Charts.clear_chart",
+    "Support.Low.open_at",
+    "Support.Low.open_square",
+    "Support.Low.open_image",
+    "PlaneDiagonal.divided_wedge",
+    "PlaneDiagonal.wed_congr",
+    "PlaneDiagonal.records_box",
+    "PlaneDiagonal.records_wedge",
+    "PlaneDiagonal.marked_wedge",
+    "PlaneDiagonal.raise_pair",
+    "PlaneDiagonal.raise_two",
+    "PlaneDiagonal.cross_powers",
+    "PlaneDiagonal.cross_map",
+    "PlaneDiagonal.cross_generator",
+    "Support.Low.identify_boundary",
+    "PlaneDiagonal.reading",
+    "PlaneDiagonal.connecting_image",
+    "Support.Low.restrict_value",
+    "Support.Low.global_to_open",
+    "Support.Low.Reading.integral_value",
+    "Support.Low.Reading.exact_first",
+    "Support.Low.Reading.exact_support",
+    "Support.Low.near_iff_zero",
+    "Support.Low.fraction_one",
+    "Support.Low.chart_one_exhaust",
+    "Support.Low.chart_one_bounds",
+    "Support.Low.one_value",
+    "Support.Low.one_injective",
+    "Support.Low.one_surjective",
+    "PlaneDiagonal.unit_axis",
+    "PlaneDiagonal.axis_parameter",
+    "PlaneDiagonal.unit_const_scalar",
+    "PlaneDiagonal.build_axes",
+    "PlaneDiagonal.unit_const",
+    "PlaneDiagonal.direction_corner",
+    "PlaneDiagonal.direction_dvd",
+    "PlaneDiagonal.special_pow",
+    "PlaneDiagonal.special_dvd",
+    "PlaneDiagonal.divides_prime_power",
+    "PlaneDiagonal.special_pow_dvd",
+    "PlaneDiagonal.direction_add",
+    "PlaneDiagonal.coord_in",
+    "PlaneDiagonal.graph_cross",
+    "SeriesLocal.ComplexMap.read_projection",
+    "SeriesLocal.ComplexMap.boundary_projection",
+    "Support.Low.faces_mk",
+    "Support.Low.faces_match",
+    "Support.Low.faces_shift",
+    "Support.Low.lift_faces",
+    "SeriesLocal.marked",
+    "SeriesLocal.local_numerator",
+    "Support.Low.under_cycle",
+    "Support.Low.zero_value",
+    "Support.Low.zero_injective",
+    "Support.Low.zero_surjective",
+    "PlaneDiagonal.line_mem",
+    "PlaneDiagonal.records_word",
+    "PlaneDiagonal.lift_relation",
+    "PlaneDiagonal.projected_pair",
+    "PlaneDiagonal.all_realized",
+    "PlaneDiagonal.grid_separates",
+    "PlaneDiagonal.pick_self",
+    "PlaneDiagonal.pick_other",
+    "PlaneDiagonal.read_char",
+    "PlaneDiagonal.read_multiple",
+    "PlaneDiagonal.symbol_independent",
+    "PlaneDiagonal.special_nonzero",
+    "PlaneDiagonal.independent_values",
+    "PlaneDiagonal.independent_chars",
+    "PlaneDiagonal.reduced_ne_one",
+    "PlaneDiagonal.prime_constant",
+    "PlaneDiagonal.corner_prime",
+    "PlaneDiagonal.column_succ",
+    "PlaneDiagonal.column_injective",
+    "PlaneDiagonal.project_rows",
+    "PlaneDiagonal.one_axis",
+    "PlaneDiagonal.graph_coord",
+    "PlaneDiagonal.graph_avoids",
+    "PlaneDiagonal.graph_prime",
+    "PlaneDiagonal.closed_nonunits",
+    "PlaneDiagonal.area_span",
+    "PlaneDiagonal.area_swap",
+    "PlaneDiagonal.unit_pair",
+    "PlaneDiagonal.frame",
+    "PlaneDiagonal.mark_two",
+    "PlaneDiagonal.dense_axes",
+    "PlaneDiagonal.continuous_frame",
+    "PlaneDiagonal.uniform_decay",
+    "PlaneDiagonal.cut_cont",
+    "PlaneDiagonal.compact_step",
+    "PlaneDiagonal.polynomial_pair",
+    "CurveDescent.no_scalar_torsion",
+    "CurveDescent.plane_retract",
+    "CurveDescent.rank_two_estimate",
+    "CurveDescent.trdeg_bound",
+    "CurveDescent.laurent_core",
+    "Support.Low.faces_kernel",
+    "Support.Low.overlap_kernel",
+    "SeriesLocal.specialization_smul",
+    "SeriesLocal.represent_stalk",
+    "PlaneDiagonal.reduced_wedge",
+    "PlaneDiagonal.reduced_dvd",
+    "PlaneDiagonal.reduce_rel",
+    "PlaneDiagonal.accept_wedge",
+    "PlaneDiagonal.special_jets",
+    "PlaneDiagonal.along_graph",
+    "PlaneDiagonal.with_geometry",
+    "PlaneDiagonal.component_axis",
+    "PlaneDiagonal.axis_one",
+    "PlaneDiagonal.graph_ne",
+    "PlaneDiagonal.split_graph",
+    "PlaneDiagonal.valuation_divides",
+    "PlaneDiagonal.factor_graph",
+    "PlaneDiagonal.contains_graph",
+    "PlaneDiagonal.axisUnit_independent",
+    "PlaneDiagonal.graph_restrict",
+    "PlaneDiagonal.independent_off",
+    "PlaneDiagonal.tail_entry",
+    "PlaneDiagonal.tail_pure",
+    "PlaneDiagonal.tail_axis",
+    "PlaneDiagonal.eval_axis",
+    "PlaneDiagonal.tail_injective",
+    "PlaneDiagonal.tail_surjective",
+    "PlaneDiagonal.coordinates_apply",
+    "PlaneDiagonal.rank_kernel",
+    "PlaneDiagonal.powered_pair",
+    "PlaneDiagonal.in_pair",
+    "PlaneDiagonal.contain_axis",
+    "PlaneDiagonal.common_axis",
+    "PlaneDiagonal.left_mem",
+    "PlaneDiagonal.common_difference",
+    "PlaneDiagonal.pair_continuous",
+    "PlaneDiagonal.adj_left",
+    "PlaneDiagonal.adj_right",
+    "PlaneDiagonal.pair_faithful",
+    "PlaneDiagonal.pair_open",
+    "PlaneDiagonal.pair_equiv",
+    "Support.Low.StalkData.value_spec",
+    "Support.Low.StalkData.value_shift",
+    "Support.Low.StalkData.finite",
+    "Support.Low.StalkData.germs_at",
+    "PlaneDiagonal.transverse_zero",
+    "PlaneDiagonal.transverse_scalar",
+    "PlaneDiagonal.normalized",
+    "PlaneDiagonal.direction_kernel",
+    "PlaneDiagonal.line_of_graph",
+    "PlaneDiagonal.line_if_contains",
+    "PlaneDiagonal.line_if_identified",
+    "PlaneDiagonal.axes_letters",
+    "PlaneDiagonal.via_curves",
+    "IntegralLines.inc_injective",
+    "IntegralLines.inc_smul",
+    "IntegralLines.line_span",
+    "IntegralLines.component_injective",
+    "IntegralLines.on_line",
+    "IntegralLines.integral_generator",
+    "PlaneDiagonal.SupportPair.pair_flat",
+    "PlaneDiagonal.SupportPair.diagonal_mem",
+    "PlaneDiagonal.SupportPair.contraction",
+    "PlaneDiagonal.map_pair",
+    "PlaneDiagonal.from_box",
+    "PlaneDiagonal.axis_in_residue",
+    "PlaneDiagonal.p_jacobson",
+    "PlaneDiagonal.character_pair",
+    "PlaneDiagonal.common_mod",
+    "PlaneDiagonal.reduced_pair",
+    "PlaneDiagonal.prime_power_pair",
+    "Support.Change.determinant_mod",
+    "Support.Change.same_target",
+    "Support.Change.later",
+    "Support.Change.any_target",
+    "Support.Enlargement.findLevel",
+    "Support.Enlargement.part_value",
+    "Support.Enlargement.value",
+    "Support.Enlargement.refl",
+    "Support.Enlargement.trans",
+    "Support.Enlargement.invert",
+    "PlaneDiagonal.partial_map",
+    "PlaneDiagonal.partial_continuous",
+    "PlaneDiagonal.partial_axis",
+    "PlaneDiagonal.log_character",
+    "PlaneDiagonal.log_changed",
+    "PlaneDiagonal.jet_pure",
+    "PlaneDiagonal.jet_left",
+    "PlaneDiagonal.jet_right",
+    "PlaneDiagonal.diag_mul",
+    "PlaneDiagonal.jet_mul",
+    "PlaneDiagonal.jet_one",
+    "PlaneDiagonal.jet_ratio",
+    "PlaneDiagonal.jet_axis",
+    "PlaneDiagonal.coset_expansion",
+    "PlaneDiagonal.pair_expansion",
+    "Support.Low.StalkData.onto",
+    "Support.Low.StalkData.injective",
+    "Support.Low.StalkData.restrict",
+    "PlaneDiagonal.jets_for",
+    "PlaneDiagonal.jet_discrepancy",
+    "CyclicKoszul.symbol_generator",
+    "CyclicKoszul.symbolMod_generator",
+    "CyclicKoszul.symbolMod_independent",
+    "CyclicKoszul.independent_symbol",
+    "CyclicKoszul.units_away",
+    "PlaneDiagonal.faithful_axis",
+    "PlaneDiagonal.geometry",
+    "PlaneDiagonal.comparison",
+    "IntegralLines.pure_line",
+    "IntegralLines.evaluate_pure",
+    "IntegralLines.decompose_line",
+    "IntegralLines.zero_intersection",
+    "IntegralLines.lift_injective",
+    "IntegralLines.line_rank",
+    "PlaneDiagonal.agree_letters",
+    "PlaneDiagonal.agreement",
+    "PlaneDiagonal.presentation_equiv",
+    "PlaneDiagonal.linear_presentation",
+    "KoszulExterior.lower_square",
+    "KoszulExterior.lower_thin",
+    "PlaneDiagonal.SupportPair.all_degrees",
+    "DiagonalRegular.delta_cancel",
+    "DiagonalRegular.all_deltas",
+    "DiagonalRegular.all_rel",
+    "PlaneDiagonal.flat_full",
+    "PlaneDiagonal.project_regular",
+    "PlaneDiagonal.full_parameter",
+    "Support.Change.charts_comp",
+    "Support.Change.charts_next",
+    "Support.Change.syzygies",
+    "Support.Change.difference",
+    "Support.Low.change_diff",
+    "Support.Low.change_open_boundary",
+    "Support.Low.same_change",
+    "Support.Low.same_supported",
+    "PlaneLines.compare_pairs",
+    "PlaneDiagonal.relation_lift",
+    "PlaneDiagonal.relators_in",
+    "PlaneDiagonal.actual_pair",
+    "PlaneDiagonal.cont_frame",
+    "PlaneDiagonal.opposite",
+    "PlaneDiagonal.variables_char",
+    "PlaneDiagonal.normalize_apply",
+    "PlaneDiagonal.normal_injective",
+    "PlaneDiagonal.normalized_letters",
+    "PlaneDiagonal.represents_subgroup",
+    "PlaneDiagonal.SupportPair.comparison_value",
+    "PrincipalParts.onExterior_tmul",
+    "PrincipalParts.onExterior_inj",
+    "KoszulExterior.span",
+    "KoszulExterior.send_pure",
+    "KoszulExterior.send_basis",
+    "KoszulExterior.send_repr",
+    "KoszulExterior.send_prepend",
+    "KoszulExterior.send_boundary",
+    "KoszulExterior.send_lower",
+    "KoszulExterior.send_again",
+    "KoszulExterior.below_zero",
+    "KoszulExterior.total_kernel",
+    "KoszulExterior.total_range",
+    "PlaneDiagonal.total_cycles",
+    "PlaneLines.from_pairs",
+    "PlaneLines.Sequence.move",
+    "PlaneLines.Sequence.torsion",
+    "PlaneDiagonal.tail_diagonal",
+    "PlaneDiagonal.exact_comparison",
+    "PlaneDiagonal.via_support",
+    "PlaneDiagonal.actual_support",
+    "PlaneDiagonal.model_support",
+    "Support.Change.det_send",
+    "Support.Enlargement.tensor_apply",
+    "Support.Enlargement.exterior",
+    "Support.Enlargement.read",
+    "PlaneDiagonal.SupportPair.natural",
+    "PlaneDiagonal.SupportPair.enlarge_value",
+    "KoszulExterior.pre_zero",
+    "KoszulExterior.pre_add",
+    "KoszulExterior.pre_smul",
+    "KoszulExterior.pre_self",
+    "KoszulExterior.pre_swap",
+    "KoszulExterior.pre_multi",
+    "KoszulExterior.pre_map",
+    "KoszulExterior.zero_map",
+    "KoszulExterior.pre_generators",
+    "KoszulExterior.initial_rule",
+    "KoszulExterior.pre_cycle",
+    "KoszulExterior.pre_derivative",
+    "SeriesLocal.Chart.factor",
+    "SeriesLocal.reduced_chart",
+    "KoszulExterior.commutes",
+    "KoszulExterior.range_descends",
+    "KoszulExterior.clear_positive",
+    "PrincipalParts.exterior_scalar",
+    "PrincipalParts.exterior_cancellation",
+    "PrincipalParts.exterior_cancel_inj",
+    "PlaneLines.sequence_change",
+    "PlaneDiagonal.kernel_change",
+    "PlaneDiagonal.U_change",
+    "PlaneDiagonal.W_change",
+    "PlaneDiagonal.support_change",
+    "PlaneDiagonal.supported_image",
+    "PlaneDiagonal.kernelBasis_val",
+    "PlaneDiagonal.lattice_image",
+    "PlaneDiagonal.integral_image",
+    "PlaneDiagonal.changed_diagonal",
+    "PlaneDiagonal.finite_image",
+    "PrincipalParts.changeBase_value",
+    "PrincipalParts.changeBase_onto",
+    "PrincipalParts.changeBase_scale",
+    "PrincipalParts.changeBase_zero",
+    "PrincipalParts.changeBase_support",
+    "PrincipalParts.reduceTensor_tmul",
+    "PrincipalParts.reduceTensor_onto",
+    "PrincipalParts.reduceTensor_inclusion",
+    "PrincipalParts.reduceTensor_support",
+    "PlaneDiagonal.natRegular",
+    "PlaneDiagonal.punctured_input",
+    "PlaneDiagonal.regular_terms",
+    "PlaneDiagonal.lift_punctured",
+    "PlaneDiagonal.no_punctured_torsion",
+    "PlaneDiagonal.boundary_punctured",
+    "PlaneDiagonal.exact_open_restriction",
+    "KoszulExterior.Split.ext_left",
+    "KoszulExterior.Split.ext_zero",
+    "KoszulExterior.Split.axial_iff",
+    "KoszulExterior.Split.pre_axial",
+    "KoszulExterior.Split.projected_of",
+    "KoszulExterior.Split.projected",
+    "KoszulExterior.Split.kernel",
+    "KoszulExterior.Split.double",
+    "KoszulExterior.Split.double_mod",
+    "KoszulExterior.Split.swap",
+    "KoszulExterior.Split.contract_axis",
+    "KoszulExterior.Congruent.exterior",
+    "KoszulExterior.Congruent.read",
+    "KoszulExterior.extend_apply",
+    "KoszulExterior.extend_basis",
+    "KoszulExterior.read_corrected",
+    "KoszulExterior.Rows.all_zero",
+    "KoszulExterior.Rows.initial",
+    "KoszulExterior.Rows.extend",
+    "KoszulExterior.Rows.previous",
+    "KoszulExterior.Rows.split_last",
+    "KoszulExterior.Rows.last_pre",
+    "KoszulExterior.Rows.supported",
+    "KoszulExterior.Rows.vanishes",
+    "KoszulExterior.Rows.read_last",
+    "KoszulExterior.Rows.pre_in",
+    "KoszulExterior.Rows.full",
+    "SeriesLocal.two_cuts",
+    "SeriesLocal.reduced_frame",
+    "SeriesLocal.marked_after_cuts",
+    "KoszulExterior.map_boundary",
+    "KoszulExterior.map_lower",
+    "PlaneDiagonal.PlaneSupported.formula'",
+    "PlaneDiagonal.PlaneSequence.formula",
+    "PlaneDiagonal.PlaneSupported.move",
+    "PlaneDiagonal.supported_in_frame",
+    "PlaneDiagonal.general_comparison",
+    "PlaneDiagonal.series_onto",
+    "PlaneDiagonal.image_polys",
+    "PlaneDiagonal.reduce_both",
+    "PlaneDiagonal.Reduction.diagonal",
+    "PlaneDiagonal.Reduction.send_diff",
+    "PlaneDiagonal.Reduction.send_form",
+    "PlaneDiagonal.onto_power",
+    "PlaneDiagonal.precision_kernel",
+    "PlaneDiagonal.precision_both",
+    "PlaneDiagonal.reduceSeries_onto",
+    "KoszulExterior.send_cycle",
+    "KoszulExterior.send_bound",
+    "PrincipalParts.reduceTensor_scale",
+    "PlaneDiagonal.read_reduced",
+    "PlaneDiagonal.SupportPair.natural_reduction",
+    "PlaneDiagonal.SupportPair.reduction_onto",
+    "PlaneDiagonal.SupportPair.left_power",
+    "PlaneDiagonal.SupportPair.reduction_value",
+    "KoszulExterior.Split.erase",
+    "KoszulExterior.Split.erase_other",
+    "KoszulExterior.Split.contracted_zero",
+    "KoszulExterior.Split.pure_kernel",
+    "KoszulExterior.Split.exact_projection",
+    "KoszulExterior.Split.thick_kernel",
+    "KoszulExterior.Rows.at_zero",
+    "KoszulExterior.Rows.next_cycle",
+    "KoszulExterior.Rows.positive",
+    "KoszulExterior.Rows.acyclic",
+    "KoszulExterior.linear_same",
+    "KoszulExterior.lift_letter",
+    "KoszulExterior.exterior_id",
+    "KoszulExterior.read_lifted",
+    "PlaneDiagonal.finite_lattice",
+    "PlaneDiagonal.dense_lattice",
+    "PlaneDiagonal.covers_lattice",
+    "PlaneDiagonal.plane_theorem",
+    "PlaneDiagonal.array_of_formula",
+    "PlaneDiagonal.additive_formula",
+    "PlaneDiagonal.general_array",
+    "PlaneDiagonal.no_torsion_of_vanishing",
+    "PlaneDiagonal.torsion_free_of_vanishing",
+    "PlaneDiagonal.lattice_closure",
+    "PlaneDiagonal.compatible",
+    "PlaneDiagonal.precision_comparison",
+    "KoszulExterior.diagonal_zero",
+    "KoszulExterior.thick_zero",
+    "KoszulExterior.coeff_contained",
+    "KoszulExterior.regular_module",
+    "KoszulExterior.full_test",
+    "KoszulExterior.Rows.block_homology",
+    "KoszulExterior.send_onto",
+    "KoszulExterior.send_ker",
+    "KoszulExterior.drop_pre",
+    "KoszulExterior.drop_boundary",
+    "PlaneDiagonal.reduced_basis",
+    "PlaneDiagonal.flat_substitution",
+    "PlaneDiagonal.zero_rel",
+    "PlaneDiagonal.zero_presents",
+    "PlaneDiagonal.basis_balance",
+    "PlaneDiagonal.integral_zeroth",
+    "PlaneDiagonal.image_balance",
+    "PlaneDiagonal.finite_zeroth",
+    "PlaneTorsion.classify",
+    "PlaneDiagonal.covers_image",
+    "PlaneDiagonal.dense_image",
+    "PlaneDiagonal.image_range",
+    "PlaneDiagonal.image_fg",
+    "PlaneDiagonal.image_rank",
+    "PlaneDiagonal.image_equiv",
+    "PlaneDiagonal.horizontal_mem",
+    "PlaneDiagonal.off_horizontal",
+    "PlaneDiagonal.horizontal_only",
+    "PlaneDiagonal.free_if_cyclic_projection",
+    "KoszulExterior.Controlled.detects",
+    "KoszulExterior.Controlled.descent",
+    "KoszulExterior.Controlled.lift",
+    "KoszulExterior.Controlled.full_image",
+    "KoszulExterior.one_pre",
+    "KoszulExterior.wed_pre",
+    "KoszulExterior.lower_one",
+    "KoszulExterior.lower_two",
+    "KoszulExterior.lower_three",
+    "KoszulExterior.third_eq",
+    "KoszulExterior.compare_cycle",
+    "KoszulExterior.decode",
+    "KoszulExterior.same_thick",
+    "KoszulExterior.encode_bounds",
+    "KoszulExterior.no_denominator",
+    "KoszulExterior.ordinary_pair",
+    "KoszulExterior.Split.drop_onto",
+    "KoszulExterior.Split.drop_kernel",
+    "PrincipalParts.parts_mul",
+    "PrincipalParts.entry_mul",
+    "PrincipalParts.entry_basis",
+    "PrincipalParts.combine_entry",
+    "PrincipalParts.split_entry",
+    "PrincipalParts.split_component",
+    "PrincipalParts.split_bijective",
+    "PrincipalParts.free_of_expansion",
+    "PlaneDiagonal.free_integral",
+    "PlaneDiagonal.free_finite",
+    "CyclicAmbient.line_finite",
+    "CyclicAmbient.line_dense",
+    "CyclicAmbient.extra_free",
+    "CyclicAmbient.dense_line",
+    "PowerPlane.basis_entry",
+    "PowerPlane.r_zero",
+    "PowerPlane.r_succ",
+    "PowerPlane.s_zero",
+    "PowerPlane.s_succ",
+    "PowerPlane.axes",
+    "PowerPlane.u_image",
+    "PowerPlane.w_image",
+    "PowerPlane.first_zero",
+    "PowerPlane.second_zero",
+    "PowerPlane.embed_injective",
+    "PowerPlane.embed_dense",
+    "PowerPlane.rank_word",
+    "PlaneDiagonal.eliminate_two",
+    "PlaneDiagonal.fullSplit",
+    "PlaneDiagonal.full_diag",
+    "PlaneDiagonal.standard_blocks",
+    "PlaneDiagonal.standard_control",
+    "KoszulExterior.induces_of",
+    "KoszulExterior.Projection.on_cycles",
+    "KoszulExterior.Projection.Strict.lifts",
+    "KoszulExterior.Projection.Strict.reflect",
+    "KoszulExterior.Projection.Strict.quasi",
+    "KoszulExterior.Split.projection",
+    "KoszulExterior.coefficient_zero",
+    "KoszulExterior.vector_zero",
+    "KoszulExterior.send_zero",
+    "KoszulExterior.send_differential",
+    "KoszulExterior.third_onto",
+    "PlaneDiagonal.eval_adjugate",
+    "PlaneDiagonal.adjugate_first",
+    "PlaneDiagonal.adjugate_second",
+    "PlaneDiagonal.adjugate_ker",
+    "PlaneDiagonal.scaled_left",
+    "PlaneDiagonal.integral_projection",
+    "CyclicAmbient.open_line",
+    "CyclicAmbient.finite_or_open_line",
+    "PlaneDiagonal.finite_multiplicity",
+    "PlaneDiagonal.open_plane",
+    "PlaneDiagonal.horizontal_iff",
+    "PlaneDiagonal.vertical_iff",
+    "PlaneDiagonal.collinear",
+    "PowerPlane.off_axes",
+    "PowerPlane.off_rank",
+    "PlaneDiagonal.jet_support",
+    "PlaneDiagonal.jet_correction",
+    "PlaneDiagonal.corrected_tail",
+    "PlaneDiagonal.full_basis",
+    "PlaneDiagonal.corrected_member",
+    "PlaneDiagonal.corrected_section",
+    "PlaneDiagonal.image_constants",
+    "PlaneDiagonal.reduce_full",
+    "PlaneDiagonal.FullReduction.diagonal",
+    "PlaneDiagonal.FullReduction.send_ratio",
+    "PlaneDiagonal.FullReduction.send_form",
+    "PlaneDiagonal.precision_full",
+    "SeriesLocal.Axes.quasi",
+    "SeriesLocal.Axes.quotient_quasi",
+    "SeriesLocal.Axes.flat_quasi",
+    "PlaneDiagonal.coordinate_quasi",
+    "KoszulExterior.chart_onto",
+    "KoszulExterior.chart_zero",
+    "KoszulExterior.chart_shift",
+    "KoszulExterior.chart_diff",
+    "KoszulExterior.chart_near",
+    "KoszulExterior.chart_high",
+    "KoszulExterior.chart_specializes",
+    "KoszulExterior.congruent_letters",
+    "KoszulExterior.wed_read",
+    "PlaneDiagonal.discrepancy_on_line",
+    "PlaneDiagonal.word_lift",
+    "PlaneDiagonal.corrected_word",
+    "KoszulExterior.support_criterion",
+    "KoszulExterior.Detected.all",
+    "KoszulExterior.Detected.first",
+    "KoszulExterior.Detected.second",
+    "AxisWedges.sum_axes",
+    "AxisWedges.sum_vertical",
+    "AxisWedges.in_horizontal",
+    "AxisWedges.in_vertical",
+    "PowerPlane.on_tail",
+    "PowerPlane.axis_tail",
+    "PowerPlane.project_le",
+    "PowerPlane.project_mem",
+    "PowerPlane.project_horizontal",
+    "PowerPlane.v_image",
+    "PowerPlane.v_tail",
+    "PowerPlane.project_vertical",
+    "PlaneDiagonal.full_comparison",
+    "PlaneDiagonal.flat_pair_regular",
+    "PlaneDiagonal.regular_integral_pair",
+    "PlaneDiagonal.regular_finite_pair",
+    "PlaneDiagonal.eliminate_integral",
+    "PlaneDiagonal.eliminate_finite",
+    "Support.Low.one_point",
+    "SeriesLocal.linePair_faces",
+    "SeriesLocal.linePair_germs",
+    "PlaneDiagonal.residue_base",
+    "PlaneDiagonal.tensor_zeroth",
+    "PlaneDiagonal.zeroth_specializes",
+    "PlaneDiagonal.ratio_balance",
+    "PlaneDiagonal.pair_agree",
+    "PlaneDiagonal.two_polynomials",
+    "PlaneDiagonal.pair_tensor",
+    "PowerPlane.projected_rank",
+    "PowerPlane.projected_rel",
+    "PowerPlane.to_blocks",
+    "PowerPlane.finite_factors",
+    "PowerPlane.orders",
+    "PlaneDiagonal.standard_letters",
+    "PlaneDiagonal.changed_letters",
+    "PlaneDiagonal.integral_full",
+    "PlaneDiagonal.finite_full",
+    "PlaneDiagonal.FullComparison.same_image",
+    "PlaneDiagonal.FullComparison.representation",
+    "PlaneDiagonal.FullComparison.on_class",
+    "PlaneDiagonal.FullComparison.natural",
+    "PlaneDiagonal.FullComparison.enlarge_value",
+    "SeriesLocal.isolated_of_generation",
+    "SeriesLocal.ComplexMap.project_shift",
+    "SeriesLocal.ComplexMap.discard_test",
+    "SeriesLocal.ComplexMap.chart_bijection",
+    "SeriesLocal.ComplexMap.on_punctured",
+    "KoszulExterior.Induces.reflect",
+    "SeriesLocal.Axes.on_two",
+    "SeriesLocal.Axes.reflects_two",
+    "SeriesLocal.Axes.eliminate_on_open",
+    "SeriesLocal.Axes.axes_zero",
+    "SeriesLocal.Axes.open_quasi",
+    "PlaneDiagonal.punctured_integral_pair",
+    "PlaneDiagonal.punctured_finite_pair",
+    "PlaneDiagonal.lift_change",
+    "PlaneDiagonal.transport_full",
+    "PowerPlane.all_after_reduction",
+    "PowerPlane.rank_six",
+    "PowerPlane.group_span",
+    "PowerPlane.six_range",
+    "PowerPlane.explicit_six",
+    "PowerPlane.explicit_family",
+    "PowerPlane.realize",
+    "PlaneDiagonal.FullComparison.read_reduced",
+    "PlaneDiagonal.FullComparison.power",
+    "PlaneDiagonal.FullComparison.natural_reduction",
+    "PlaneDiagonal.FullComparison.reduction_onto",
+    "PlaneDiagonal.FullComparison.reduction_value",
+    "PlaneDiagonal.FullComparison.preserves",
+    "PlaneDiagonal.axially_exact",
+    "PlaneDiagonal.full_regular",
+    "PlaneDiagonal.full_cancel",
+    "PlaneDiagonal.full_lift_punctured",
+    "PlaneDiagonal.full_no_punctured_torsion",
+    "PlaneDiagonal.full_boundary_punctured",
+    "PlaneDiagonal.two_send",
+    "PlaneDiagonal.projected_basis",
+    "PlaneDiagonal.cut_read",
+    "Support.Low.from_representatives",
+    "PlaneDiagonal.basis_class",
+    "PlaneDiagonal.natural_basis",
+    "PlaneDiagonal.FullComparison.transport_sign",
+    "PlaneDiagonal.FullComparison.total_class",
+    "PlaneDiagonal.FullComparison.same_fractions",
+    "PlaneDiagonal.FullComparison.total_read",
+    "PlaneDiagonal.FullComparison.total_overlap",
+    "PlaneDiagonal.represents_image",
+    "PlaneDiagonal.given_axes",
+    "PowerPlane.rank_six_module",
+    "PlaneDiagonal.lattice_split",
+    "PlaneDiagonal.full_precision_comparison",
+    "SeriesLocal.ComplexMap.Exact.quotient",
+    "PlaneDiagonal.quotient_equiv",
+    "PlaneDiagonal.ordinary_mk",
+    "DiagonalRegular.residue_block",
+    "DiagonalRegular.line_cut",
+    "PlaneDiagonal.precision_block",
+    "DiagonalRegular.left_regular_block",
+    "PlaneDiagonal.faithful_regular",
+    "PlaneDiagonal.faithful_vanishes",
+    "PlaneDiagonal.off_line_vanishing",
+    "KoszulExterior.on_open",
+    "PlaneDiagonal.punctured_surjection",
+    "PlaneDiagonal.FullComparison.square",
+    "PlaneDiagonal.FullComparison.total_natural",
+    "PlaneDiagonal.FullComparison.total_enlarge_value",
+    "PlaneDiagonal.FullComparison.total_reduces",
+    "PlaneDiagonal.FullComparison.total_reduction_value",
+    "PrincipalParts.onExterior_comp",
+    "PlaneTorsion.ExactSupport.pull",
+    "PlaneDiagonal.origin_full",
+    "PlaneDiagonal.section_exact",
+    "PlaneDiagonal.origin_symbol",
+    "PlaneDiagonal.origin_onto",
+    "PlaneDiagonal.projected_face",
+    "PlaneDiagonal.symbol_face",
+    "Support.Low.restriction_image",
+    "PlaneTorsion.ExactSupport.post",
+    "PowerPlane.unique_lift",
+    "PowerPlane.period",
+    "PowerPlane.remainder",
+    "PowerPlane.gen_eq",
+    "PowerPlane.split_h",
+    "PowerPlane.split_z",
+    "PowerPlane.gen_vector",
+    "PlaneDiagonal.graph_transverse",
+    "PlaneDiagonal.graph_is_prime",
+    "PlaneDiagonal.local_chart",
+    "PlaneDiagonal.integral_full_basis",
+    "PlaneDiagonal.finite_full_basis",
+    "PlaneDiagonal.basis_precision_comparison",
+    "CyclicKoszul.regular_raw",
+    "CyclicKoszul.regular_away",
+    "CyclicKoszul.exact_away",
+    "CyclicKoszul.lift_multiple",
+    "PlaneTorsion.scalar_factor",
+    "PowerPlane.module_orders",
+    "PlaneDiagonal.origin_value",
+    "PlaneDiagonal.forget_value",
+    "PlaneDiagonal.forget_exact",
+    "PlaneDiagonal.restriction_exact",
+    "Support.Low.Presentation.exact",
+    "Support.Low.Presentation.reduced",
+    "PowerPlane.relations_in_columns",
+    "PowerPlane.prescribed_vector",
+    "PlaneDiagonal.line_regular_block",
+    "PlaneDiagonal.rows_vanish",
+    "PlaneDiagonal.line_homology",
+    "PlaneDiagonal.line_lemma",
+    "Support.Low.at_step",
+    "Support.Low.local_vanish",
+    "Support.Low.bottom_local",
+    "Support.Low.boundaryAt_mk",
+    "Support.Low.commute_level",
+    "Support.Low.connect_value",
+    "Support.Low.connect_kernel",
+    "Support.Low.bottom_kernel",
+    "Support.Low.support_row",
+    "PlaneDiagonal.line_cover",
+    "PlaneDiagonal.away_injective",
+    "PlaneDiagonal.same_point",
+    "PlaneDiagonal.above_special",
+    "PlaneDiagonal.word_point",
+    "PlaneDiagonal.point_area",
+    "CyclicKoszul.all_jets",
+    "CyclicKoszul.entry_divides",
+    "CyclicKoszul.reduction",
+    "CyclicKoszul.lift_cycles",
+    "CyclicKoszul.saturated",
+    "CyclicKoszul.zeroth_torsion_free",
+    "PlaneDiagonal.FullComparison.localized",
+    "PlaneDiagonal.integral_supported_homology",
+    "PlaneDiagonal.finite_supported_homology",
+    "PlaneDiagonal.fraction_value",
+    "PlaneDiagonal.read_lattice",
+    "PlaneDiagonal.pair_origin",
+    "PlaneDiagonal.origin_zero",
+    "PowerPlane.diff_coeff",
+    "PowerPlane.row_eval",
+    "PowerPlane.horizontal_eq",
+    "PowerPlane.mixed_eq",
+    "PowerPlane.vertical_diagonal",
+    "PowerPlane.grid_lift",
+    "PlaneDiagonal.transverse_unit",
+    "PlaneDiagonal.adapted_basis",
+    "PlaneDiagonal.adapted_cuts",
+    "PlaneDiagonal.every_line",
+    "Support.Enlargement.agree",
+    "Support.Enlargement.descend",
+    "Support.Low.compose_enlarge",
+    "Support.Low.local_change",
+    "PlaneDiagonal.in_line_of_det",
+    "PlaneDiagonal.point_characterization",
+    "PlaneDiagonal.point_spec",
+    "PlaneDiagonal.met_iff",
+    "CyclicKoszul.one_variable_ext",
+    "CyclicKoszul.restrict_dvd",
+    "CyclicKoszul.cont_in",
+    "CyclicKoszul.cont_out",
+    "CyclicKoszul.back_forward",
+    "CyclicKoszul.back_ax",
+    "CyclicKoszul.back_rename",
+    "CyclicKoszul.forward_coordinate",
+    "CyclicKoszul.series_element",
+    "CyclicKoszul.equations_rel",
+    "CyclicKoszul.present_zero",
+    "Support.Low.transfer_exact",
+    "Support.Low.chart_row",
+    "Support.Low.chart_bottom",
+    "Support.Low.chart_connect",
+    "Support.Low.chart_insert",
+    "Support.Low.chart_first",
+    "Support.Low.chart_last",
+    "PlaneDiagonal.origin_presentation",
+    "PlaneDiagonal.exact_support_row",
+    "PlaneDiagonal.reduced_image",
+    "PowerPlane.lift_column",
+    "PowerPlane.read_oriented",
+    "PowerPlane.read_rectangle",
+    "PowerPlane.grid_face",
+    "PowerPlane.prescribed_grid",
+    "Support.Low.mapOne_mk",
+    "Support.Low.same_one",
+    "Support.Low.next_one",
+    "Support.Low.compose_one",
+    "Support.Low.open_change",
+    "Support.Low.natural_boundary",
+    "Support.Low.natural_first",
+    "Support.Low.mapZero_mk",
+    "Support.Low.same_zero",
+    "Support.Low.next_zero",
+    "Support.Low.compose_zero",
+    "Support.Low.zero_change",
+    "Support.Low.natural_zero",
+    "Support.Low.row_natural",
+    "Support.Low.read_classes",
+    "PlaneDiagonal.FullComparison.classes",
+    "KoszulExterior.encode_transition",
+    "PlaneDiagonal.on_faithful",
+    "PlaneDiagonal.detects_lines",
+    "PlaneDiagonal.regular_frame",
+    "PlaneDiagonal.first_direction",
+    "PlaneDiagonal.first_regular",
+    "CyclicKoszul.scalar_mem",
+    "CyclicKoszul.element_mem",
+    "CyclicKoszul.basis_agree",
+    "CyclicKoszul.line_balance",
+    "KoszulExterior.change_value",
+    "KoszulExterior.OpenSurjection.charts",
+    "PlaneDiagonal.localized_lifting",
+    "PlaneDiagonal.localized_regular",
+    "PlaneTorsion.tor_move",
+    "PlaneTorsion.restrict_apply",
+    "PowerPlane.integral_grid",
+    "Support.Low.row_comp",
+    "Support.Low.row_refl",
+    "Support.Low.row_left_inverse",
+    "Support.Low.row_iso",
+    "PlaneDiagonal.full_enlargement",
+    "PlaneDiagonal.axial_enlargement",
+    "PlaneDiagonal.same_special_support",
+    "Support.Low.into_zero",
+    "KoszulExterior.zero_class",
+    "PlaneDiagonal.FullComparison.coordinates",
+    "PlaneDiagonal.detected_finite",
+    "PlaneDiagonal.finite_data",
+    "PlaneDiagonal.finite_chart",
+    "PlaneDiagonal.line_restriction",
+    "PlaneDiagonal.adapted_generation",
+    "CyclicKoszul.line_unit",
+    "CyclicKoszul.choose_line",
+    "CyclicKoszul.cont_scale",
+    "CyclicKoszul.inverse_scale",
+    "CyclicKoszul.chart_element",
+    "CyclicKoszul.normalized_independent",
+    "CyclicKoszul.coordinates",
+    "CyclicKoszul.pure_coordinates",
+    "CyclicKoszul.line_free",
+    "Support.Low.natural_values",
+    "Support.Low.delta_values",
+    "PlaneDiagonal.FullComparison.Coordinates.bijection",
+    "PlaneDiagonal.FullComparison.Coordinates.apply_at",
+    "PlaneDiagonal.FullComparison.Coordinates.delta_at",
+    "PlaneDiagonal.FullComparison.Coordinates.enlarges",
+    "PlaneDiagonal.FullComparison.Coordinates.delta_enlarges",
+    "PlaneDiagonal.choose_point",
+    "Support.Low.extension_iff",
+    "Support.Enlargement.mod_span",
+    "Support.Enlargement.mod_reflect",
+    "Support.Enlargement.mod_tensor",
+    "PlaneDiagonal.axial_mod",
+    "PlaneDiagonal.punctured_pair",
+    "PlaneDiagonal.corrected_top",
+    "PlaneDiagonal.line_delta",
+    "PlaneDiagonal.integral_line_delta",
+    "Support.Low.connect_range",
+    "PlaneDiagonal.reduce_relations",
+    "PlaneDiagonal.reduce_range",
+    "KoszulExterior.OpenSurjection.values",
+    "PlaneDiagonal.FullComparison.Coordinates.commutes",
+    "PlaneDiagonal.FullComparison.Coordinates.image",
+    "PlaneDiagonal.local_representative",
+    "PlaneDiagonal.originCoordinates",
+    "PlaneDiagonal.boundary_face",
+    "PlaneDiagonal.integral_connecting_image",
+    "KoszulExterior.two_supports",
+    "PlaneDiagonal.avoids_direction",
+    "PlaneDiagonal.support_at_direction",
+    "PlaneDiagonal.isolated_line",
+    "KoszulExterior.read_square",
+    "PlaneDiagonal.discrepancy_letter",
+    "PlaneDiagonal.marks_on_line",
+    "PlaneDiagonal.jet_square",
+    "PlaneDiagonal.delta_single",
+    "PlaneDiagonal.special_coordinates",
+    "PlaneDiagonal.finite_connecting_image",
+    "IntegralLines.difference_independent",
+    "IntegralLines.difference_span",
+    "PlaneDiagonal.difference_value",
+    "PlaneDiagonal.difference_basis",
+    "PlaneDiagonal.basis_minimum",
+    "PlaneDiagonal.line_basis",
+    "PlaneDiagonal.FullComparison.Coordinates.chart_delta_value",
+    "PlaneDiagonal.FullComparison.Coordinates.chart_delta_range",
+    "PlaneDiagonal.integral_chart_image",
+    "PlaneDiagonal.finite_chart_image",
+    "PlaneDiagonal.chart_forget",
+    "PlaneDiagonal.chart_stalk_restriction",
+    "PrincipalParts.realize_pair_sum",
+    "Support.Low.allowed_zero",
+    "Support.Low.allowed_add",
+    "PlaneDiagonal.corrected_jet_member",
+    "PlaneDiagonal.allowed_pair",
+    "PlaneDiagonal.line_realization",
+    "PlaneDiagonal.axis_complement",
+    "PlaneDiagonal.one_line_image",
+    "Support.adjust_lift",
+    "PlaneDiagonal.FullComparison.Coordinates.extend_at",
+    "PlaneDiagonal.FullComparison.Coordinates.correct_open",
+    "PlaneDiagonal.axial_full",
+    "PlaneDiagonal.line_extension"
   ]
 }

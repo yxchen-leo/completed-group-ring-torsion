@@ -1,5 +1,6 @@
 module
 
+public import PlaneObjects
 public import PlaneSupport
 public import Mathlib.LinearAlgebra.ExteriorPower.Basis
 public import Mathlib.LinearAlgebra.FreeModule.PID
@@ -17,12 +18,6 @@ variable {p : ℕ} [hp : Fact p.Prime]
 local notation "D" => PadicInt p
 variable {V ι : Type} [AddCommGroup V] [Module (PadicInt p) V]
   [Module.Free (PadicInt p) V] [Module.Finite (PadicInt p) V]
-
-noncomputable def line (W : Submodule D V) : Submodule D (⋀[D]^2 V) :=
-  LinearMap.range (exteriorPower.map 2 W.subtype)
-
-noncomputable def boundaries (W : ι → Submodule D V) : Submodule D (⋀[D]^2 V) :=
-  ⨆ i, line (W i)
 
 theorem small (W : Submodule D V) (h : finrank D W ≤ 1) : line W = ⊥ := by
   have h₀ : finrank D (⋀[D]^2 W) = 0 := by

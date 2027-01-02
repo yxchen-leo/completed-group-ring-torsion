@@ -244,3 +244,115 @@ theorem minimum_two (p : ℕ) [Fact p.Prime] :
   CyclicAmbient.minimum_two p
 
 end GroupRingTorsionClaim
+
+noncomputable section
+namespace PlaneDiagonal
+open OMA.S_mo_300445 AllOrders PlaneAlgebra IntegralLines PlaneTorsion Module AddCommGroup
+open scoped TensorProduct
+variable {p : ℕ} [hp : Fact p.Prime] (Γ : Subgroup (Plane p))
+local notation "D" => PadicInt p
+local notation "S" => MvPowerSeries Bool D
+local notation "j" => Submodule.subtype (lattice Γ)
+
+attribute [local instance] TensorBalance.groupRingAlgebra TensorBalance.ringTower
+attribute [local instance 2000] AllOrders.tensorCommRing
+set_option synthInstance.maxSize 1024
+set_option synthInstance.maxHeartbeats 95000
+set_option maxHeartbeats 320000
+
+/-- Comparison in the plane, with the frame, chart and left action specified
+on generators. The kernel is the image of the line relations and the
+image is saturated with respect to every positive integer. -/
+theorem supported_tensor (hg : Γ.FG) (hd : Dense (Γ : Set (Plane p))) :
+    finrank D (V j) + 2 = finrank ℤ (lattice Γ) ∧
+    ∃ (f : (D × D) ≃ₗ[D] (D × D)) (e : S ≃ₐ[D] Complete p) (L : S →+* M Γ),
+      (∀ i, e (1 + MvPowerSeries.X i) = groupElement D (Multiplicative.ofAdd (f (coordAxis p i)))) ∧
+      (∀ a, L a = e a ⊗ₜ[MonoidAlgebra D Γ] 1) ∧
+      let _ := RingHom.toAlgebra (R := S) («S» := M Γ) L
+      PlaneSupported j (M Γ) ∧ TorsionFormula j (M Γ) := by
+  obtain ⟨hr,f,hs,ht⟩ := plane_theorem Γ hg hd
+  refine ⟨hr,f,(variablesOf f).trans (iwasawa p).symm,leftAction Γ (variablesOf f),?_,
+    fun _ => rfl,hs,ht⟩
+  · intro i
+    have he : char (.ofAdd (coordAxis p i)) = 1 + MvPowerSeries.X i := by
+      cases i
+      · exact iwasawa_axis false
+      · exact iwasawa_axis true
+    rw [← he,AlgEquiv.trans_apply,variables_char]
+    exact (iwasawa p).symm_apply_apply _
+end PlaneDiagonal
+end
+
+noncomputable section
+namespace GroupRingTorsionClaim
+open PlaneDiagonal AddCommGroup
+variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
+    {p : ℕ} [hp : Fact p.Prime] (Γ : Subgroup G)
+local notation "D" => PadicInt p
+
+attribute [local instance 2000] subalgebraAdd
+set_option synthInstance.maxSize 1024
+set_option synthInstance.maxHeartbeats 115000
+set_option maxHeartbeats 390000
+
+/-- This also covers noncommutative ambient groups with an open p-adic line. -/
+theorem dimension_one [T1Space G] (hg : Γ.FG) (hd : Dense (Γ : Set G))
+    (h : Finite G ∨ ∃ U : Subgroup G, IsOpen (U : Set G) ∧ Nonempty (U ≃ₜ* Multiplicative D)) :
+    IsAddTorsionFree (BalancedTensor D Γ) :=
+  CyclicAmbient.finite_or_open_line Γ hg hd h
+
+/-- Torsion of the original tensor when the compact group has an open
+p-adic plane. The subgroup need not be normal. -/
+theorem dimension_two (U : Subgroup G) (hg : Γ.FG) (hd : Dense (Γ : Set G))
+    (ho : IsOpen (U : Set G)) (f : U ≃ₜ* AllOrders.Plane p) :
+    let Δ := (Γ.comap U.subtype).map f.toMonoidHom
+    Nonempty (((G ⧸ U) →₀ ((ℕ × ℕ) →₀ ↥(torsion (invariant (lattice Δ).subtype)))) ≃+
+      ↥(torsion (BalancedTensor D Γ))) :=
+  PlaneDiagonal.open_plane Γ U hg hd ho f
+
+end GroupRingTorsionClaim
+end
+
+noncomputable section
+namespace PowerPlane
+open AllOrders PlaneAlgebra PlaneDiagonal PlaneTorsion AddCommGroup Module
+open scoped TensorProduct
+variable {p n : ℕ} [hp : Fact p.Prime] (t : PadicInt p) (a : Fin n → ℕ)
+local notation "D" => PadicInt p
+local notation "S" => MvPowerSeries Bool D
+local notation "H" => PrincipalParts.Plane D
+local notation "Γ" => group t a
+attribute [local instance] TensorBalance.groupRingAlgebra TensorBalance.ringTower
+attribute [local instance 2000] AllOrders.tensorCommRing
+set_option synthInstance.maxSize 1024
+set_option synthInstance.maxHeartbeats 140000
+set_option maxHeartbeats 460000
+
+/-- Mixed exponents, with the standard axes and the left action. This
+includes the zero exponents and the empty product of pairs. -/
+theorem mixed_tensor (h : Independent t n) :
+    ∃ (e : S ≃ₐ[D] Complete p) (L : S →+* M Γ),
+      (∀ i, e (1 + MvPowerSeries.X i) = groupElement D (Multiplicative.ofAdd (coordAxis p i))) ∧
+      (∀ a, L a = e a ⊗ₜ[MonoidAlgebra D Γ] 1) ∧
+      let _ := RingHom.toAlgebra (R := S) («S» := M Γ) L
+      Nonempty ((∀ i, H ⧸ PrincipalParts.multiples p (pairOrder a i)) ≃ₗ[S] tor S (M Γ)) := by
+  refine ⟨(iwasawa p).symm,ringL Γ,?_,fun _ => rfl,module_orders t a h⟩
+  intro i
+  rw [← iwasawa_axis,AlgEquiv.symm_apply_apply]
+  cases i <;> rfl
+
+/-- The explicit six generators can use the same algebraic parameter
+throughout the family. The reduction detects each nonzero class. -/
+theorem explicit_torsion (p : ℕ) [Fact p.Prime] :
+    ∃ z : PadicInt p, Independent z 2 ∧
+      (∃ q c : ℕ, q.Prime ∧ 9 ≤ q ∧ z^q = (c : PadicInt p)) ∧
+      ∀ k : ℕ, 0 < k →
+        let Δ := PrimeGrid.gamma (p^k) z (-(z^3)) (z^2) (-(z^6))
+        Δ.FG ∧ Dense (Δ : Set (Plane p)) ∧ Nonempty (Multiplicative (Fin 6 → ℤ) ≃* Δ) ∧
+        finrank ℤ (lattice Δ) = 6 ∧
+        ∃ f : (ℕ →₀ ZMod (p^k)) ≃+ ↥(torsion (M Δ)),
+          ∀ u, u ≠ 0 → ∀ w, (f u).val ≠ (p^k) • w :=
+  explicit_family p
+
+end PowerPlane
+end

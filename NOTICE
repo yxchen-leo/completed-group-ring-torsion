@@ -1,5 +1,5 @@
 Torsion in algebraic tensor products of completed group rings
-Lean sources of repository release v1.2.0
+Lean sources of repository release v1.3.0
 
 Copyright 2026–2027 Chen Yanxi for the new material.
 The files in this snapshot are distributed under the Apache License,
@@ -18,10 +18,11 @@ https://github.com/lefttosolve2/open-math-agents/pull/141155
 https://github.com/lefttosolve2/open-math-agents/pull/254589
 https://github.com/lefttosolve2/open-math-agents/pull/307328
 
-This edition includes the Lean 4.35.0 port, arbitrary prime-power examples,
-the comparison with power series, the open-subgroup decompositions and
-the proof of the two-generator minimum. It also includes algebraic
-deductions for the plane classification with explicit hypotheses.
+The Lean 4.35.0 development extends the binary proof with the prime-power
+family, the full comparison on the punctured plane and with support, the
+general left-module formula, explicit examples, the two minima and the
+results on open subgroups. The curve proof adapts a descending-field
+argument from Piotr Kowalski, arXiv:1402.1951v3, Proposition 3.2.
 
 Full source and development history
-https://github.com/yxchen-leo/completed-group-ring-torsion/tree/ad2e43b66a7c091160f1bf4497c9b03b45a87027
+https://github.com/yxchen-leo/completed-group-ring-torsion/tree/0d310924d50f7fb525c5aa76ee4b0e25dfd87400
