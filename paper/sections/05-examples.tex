@@ -71,8 +71,42 @@ entire torsion as
            M_{\tor}\simeq H^2_I(A)/mH^2_I(A)
                     \simeq\bigoplus_{j,k\ge1}\Z/m\Z .
 \]
-In particular these explicit generators give a second proof of
-Theorem~\ref{th:exist}.
+In particular the reduction $M_{\tor}\to M/mM$ is injective.
+If $mu\in M_{\tor}$, then $m^2u=0$, so $u$ itself is torsion and
+$mu=0$. These generators give a second proof of Theorem~\ref{th:exist}.
+
+\head{The classes of the negative monomials}
+We now identify each element of the grid from
+Section~\ref{ss:2} in this description. Put
+\[
+ \lambda=mZ_1\wedge Z_2-Z_1\wedge U_2-U_1\wedge Z_2.
+\]
+Choose $-\lambda$ as the generator modulo $B$. With this choice,
+the inverse isomorphism sends the class of $x^{-j}y^{-k}$ to
+$T_{jk}$ for every $j,k\ge1$.
+
+To see this, eliminate the two coordinate entries in the Koszul
+complex. The projection of $V$ to the other four coordinates is an
+isomorphism, carrying $U_i,Z_i$ to the corresponding basis vectors.
+In the shorter complex write $H_i=E_{u_i}$ and
+$S_i=(1+t_i)E_{w_i}$, so $\partial H_i=h_i$ and $\partial S_i=s_i$.
+Retain $q=x^j$, $v=y^k$ and $B_i,C_i,g_i$ from Section~\ref{ss:2}.
+Put
+\[
+\begin{aligned}
+ u&=C_2(H_1-mS_1)-C_1(H_2-mS_2),\\
+ z&=B_2H_1-B_1H_2-qB_1^2g_1S_2+qB_2^2g_2S_1,\\
+ w&=S_2\wedge H_1-S_1\wedge H_2+mS_1\wedge S_2.
+\end{aligned}
+\]
+Substitution of $h_i=qB_i(m+qB_i g_i)$ and $s_i=qB_i-vC_i$
+gives $\partial u=qT_{jk}$, $\partial z=vT_{jk}$ and
+$\partial w=qz-vu$ in $E$. Thus
+$(T_{jk},u/q,z/v,-w/(qv))$ is a cycle by \eqref{eq:augmented}.
+On the diagonal $1+t_i$ goes to $1$, so the overlap component
+corresponds to $-x^{-j}y^{-k}\otimes\lambda$ under
+Lemma~\ref{lem:support}. Its image in degree zero is $T_{jk}$,
+as asserted.
 
 \head{Different orders in one group}
 For $r\ge2$ take $t\in D$ of degree at least $(r+1)^2$ over $\Q$,
@@ -106,8 +140,13 @@ coefficients for a single pair is $(m_i m_j,m_i,m_j)$, so
       \big((\ex2 V)/B\big)_{\tor}
           \simeq\bigoplus_{i<j}D/\big(p^{\min(a'_i,a'_j)}\big).
 \]
-For example, exponents $1,2,3$ give two copies of $D/pD$ and one
-of $D/p^2D$ in the finite module.
+Equivalently, writing $H=H^2_I(A)$ and $d_{ij}=\min(a'_i,a'_j)$,
+we have an isomorphism of left $A$-modules
+\[
+ M_{\tor}\simeq\bigoplus_{i<j} H/p^{d_{ij}}H.
+\]
+A zero exponent gives a zero summand. For example, exponents $1,2,3$
+give two copies of $D/pD$ and one of $D/p^2D$ in the finite module.
 
 \head{Products with arbitrary pro-$p$ groups}
 If a pro-$p$ group $H$ has a finitely generated dense subgroup

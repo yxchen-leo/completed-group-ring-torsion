@@ -1,18 +1,26 @@
 # Version history
 
+## Repository release v1.3.0 · 2 January 2027
+
+The [plane formula](lean/Solution.lean#L266) is now proved for every finitely generated dense subgroup of the p-adic plane as a theorem about the original algebraic tensor, with its left module structure. The proof constructs the coordinate change, computes the support kernel from all lines and proves saturation of the image.
+
+* Sections 3 and 4 now have a [comparison in all exterior degrees](lean/SupportedHomology.lean), integral and reduced, together with the curve estimate, stalks, connecting images and the lift from the punctured plane. The article fixes the overlap sign and gives the determinant rule for a change of support.
+* Section 5 includes the sharp rank threshold, an [identification of the grid classes](lean/ExplicitGrid.lean), mixed orders, the one-variable calculation and the consequences for open lines and planes. The direct prime-power family and two-generator construction are independent of the classification.
+* The [formal proof guide](docs/theorem-map.md) lists 139 separately compared statements, comprising the prior 75, the 50 supplemental proofs and 14 additional results. All 2,670 named theorems and lemmas are included in the axiom audit and kernel replay. The [programs](computations/README.md) and corresponding formal identities and counts are checked separately.
+
 ## Repository release v1.2.0 · 1 January 2027
 
 The [paper](output/pdf/GroupRingTorsion.pdf) and [Lean proof](lean/PrimeFamily.lean#L132) describe a common parameter choice for all positive exponents at a fixed prime. The dense rank-six subgroup varies with the scaling. The countable direct sum embeds in the original algebraic tensor and survives reduction.
 
-Fifty-five new Lean modules include finite witnesses, countable avoidance, the prime-power grid, recovery from supported boundary data, exterior squares, localization, elementary factors and transfer. They also cover the power series isomorphism, both open-subgroup formulas, a single torsion-free virtually abelian group for each prime and the exclusion of one generator. The proof of the exact [two-generator minimum](lean/MinimumGenerators.lean) uses a direct retraction independent of the plane classification. The [theorem map](docs/theorem-map.md) lists the hypotheses of the later deductions and the remaining written arguments.
+Fifty-five new Lean modules include finite witnesses, countable avoidance, the prime-power grid, recovery from supported boundary data, exterior squares, localization, elementary factors and transfer. They also cover the power series isomorphism, both open-subgroup formulas, a single torsion-free virtually abelian group for each prime and the exclusion of one generator. The proof of the exact [two-generator minimum](lean/MinimumGenerators.lean) uses a direct retraction independent of the plane classification. The [v1.2.0 theorem map](https://github.com/yxchen-leo/completed-group-ring-torsion/blob/v1.2.0/docs/theorem-map.md) lists the hypotheses of the later deductions and the remaining written arguments.
 
-The [verification record](verification/README.md) covers 75 independent statement comparisons (the original 16 and 59 additions), 1,023 axiom reports, kernel replay, the finite tests and both manuscript source archives.
+The [v1.2.0 verification record](https://github.com/yxchen-leo/completed-group-ring-torsion/blob/v1.2.0/verification/README.md) covers 75 independent statement comparisons (the original 16 and 59 additions), 1,023 axiom reports, kernel replay, the finite tests and both manuscript source archives.
 
 ## Repository release v1.1.0 · 20 December 2026
 
 The [paper](output/pdf/GroupRingTorsion.pdf) clarifies the order test, the maps on homology with support, the choice of parameters for different orders and the integral factor in the two-generator construction. The computation now traces the signed commutator to the scaled vectors in every basis position.
 
-The formal proof moves to Lean 4.35.0. The new [theorem map](docs/theorem-map.md) distinguishes the 16 separately compared statements from the 181 auxiliary proofs and the paper arguments. The earlier [catalogue submission](https://github.com/lefttosolve2/open-math-agents/pull/307328) was merged on 19 December 2026.
+The formal proof moves to Lean 4.35.0. The [v1.1.0 theorem map](https://github.com/yxchen-leo/completed-group-ring-torsion/blob/v1.1.0/docs/theorem-map.md) distinguishes the 16 separately compared statements from the 181 auxiliary proofs and the paper arguments. The earlier [catalogue submission](https://github.com/lefttosolve2/open-math-agents/pull/307328) was merged on 19 December 2026.
 
 ## Repository release v1.0.1 · 18 December 2026
 

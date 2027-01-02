@@ -1,5 +1,6 @@
 module
 
+public import PlaneObjects
 public import PrimeCharacters
 
 /-!
@@ -14,9 +15,6 @@ noncomputable section
 open OMA.S_mo_300445 Topology Filter
 open scoped Padic TensorProduct
 variable {p : ℕ} [hp : Fact p.Prime]
-
-abbrev Plane (p : ℕ) [Fact p.Prime] := Multiplicative (ℤ_[p] × ℤ_[p])
-abbrev Complete (p : ℕ) [Fact p.Prime] := ↥(Completed ℤ_[p] (Plane p))
 
 noncomputable def hor (a : ℤ_[p]) : (Plane p) := Multiplicative.ofAdd (a,0)
 noncomputable def ver (a : ℤ_[p]) : (Plane p) := Multiplicative.ofAdd (0,a)

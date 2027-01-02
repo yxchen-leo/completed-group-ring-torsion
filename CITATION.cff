@@ -7,13 +7,20 @@ type: software
 authors:
 - family-names: Chen
   given-names: Yanxi
-version: 1.2.0
-date-released: '2027-01-01'
-abstract: For every prime p and e ≥ 1, there is a dense rank-six subgroup of the p-adic plane for which
-  the algebraic tensor square of the completed plane ring over the subgroup ring contains a countable direct
-  sum of cyclic groups of order p^e. The sum remains embedded modulo p^e. For each p one fixed torsion-free
-  virtually abelian pro-p group realizes all these orders with two abstract generators. One generator never
-  suffices. We also verify open-subgroup decompositions and conditional steps in the plane classification.
+version: 1.3.0
+date-released: '2027-01-02'
+abstract: Let p be prime and D the p-adic integers. For a pro-p group G and a finitely generated dense subgroup
+  Γ we study the algebraic tensor square of D[[G]] over the ordinary group ring D[Γ]. It can have additive
+  torsion. For G = D² let V be the kernel of the evaluation from D ⊗_ℤ Γ to D², and let W_ℓ be the intersection
+  of V with D ⊗_ℤ (Γ ∩ ℓ) for each line ℓ in the rational p-adic plane. As a left module the torsion is
+  the tensor over D of the two-variable principal parts with the torsion of (∧² V)/(∑_ℓ ∧² W_ℓ). The minimum
+  rank for nonzero torsion in the plane is six. One algebraic parameter per prime gives rank-six examples
+  for every e ≥ 1 whose full torsion is a countably infinite direct sum of cyclic groups of order p^e, still
+  embedded after reduction modulo p^e. In the mixed family with independent initial powers each pair of
+  exponents contributes a principal-parts quotient by p to the smaller exponent. The tensor is torsion-free
+  when G is finite or has an open p-adic line. Over all pro-p groups the minimum number of abstract generators
+  of Γ for nonzero torsion is two. At each prime a fixed torsion-free virtually abelian group realizes all
+  orders p^e with varying two-generated dense subgroups.
 keywords:
 - completed group rings
 - algebraic tensor products
@@ -29,5 +36,5 @@ preferred-citation:
   - family-names: Chen
     given-names: Yanxi
   year: 2027
-  notes: Manuscript revised 1 January 2027, version 1.2.0. All rights reserved.
-  url: https://github.com/yxchen-leo/completed-group-ring-torsion/blob/v1.2.0/output/pdf/GroupRingTorsion.pdf
+  notes: Manuscript revised 2 January 2027, version 1.3.0. All rights reserved.
+  url: https://github.com/yxchen-leo/completed-group-ring-torsion/blob/v1.3.0/output/pdf/GroupRingTorsion.pdf

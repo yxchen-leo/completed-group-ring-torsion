@@ -117,11 +117,20 @@ for homology in total degree $i$, the Koszul degree minus the \v Cech degree.
 
 For $H_i^J(\Kz)$ use the augmented complex starting with $\Kz$ in
 \v Cech degree zero, followed by the two terms above in degrees $1,2$.
-In particular there is an exact sequence
+For clarity, a degree-$i$ tuple $(t,u,v,w)$ has components in
+$\Kz_i$, $(\Kz_{i+1})_f$, $(\Kz_{i+1})_h$ and $(\Kz_{i+2})_{fh}$.
+Writing restrictions implicitly, its differential is
+\begin{equation}\label{eq:augmented}
+ (\partial t,\ t-\partial u,\ t-\partial v,\ v-u+\partial w).
+\end{equation}
+The projection to $t$ gives the exact sequence
 \begin{equation}\label{eq:row}
  H_1(\Kz)\to H_1(U_J,\Kz)\xrightarrow{\delta_J} H_0^J(\Kz)
        \longrightarrow H_0(\Kz)\longrightarrow H_0(U_J,\Kz).
 \end{equation}
+Here $\delta_J$ takes a punctured cycle $(u,v,w)$, for which
+$v-u=\partial w$, to the class of $(0,u,v,-w)$. We fix this choice
+of sign throughout.
 For $J\subset I$ we have $V(I)\subset V(J)$ and $U_J\subset U_I$.
 In \eqref{eq:row} we use restriction on the opens and the map from
 support in $V(I)$ to support in $V(J)$. Indeed the augmented complexes
@@ -135,13 +144,15 @@ We next compute the supported term before mapping to $M$.
 We put $\ex{r}L=\ex{r}V=0$ for $r<0$.
 
 \begin{lem}\label{lem:support}
-Put $\Sh_J(S)=S_{fh}/(S_f+S_h)$. The map induced by $\mu$ embeds
+Put $\Sh_J(S)=S_{fh}/(S_f+S_h)$. For every $i\in\Z$ the map
+which applies $\mu$ to the overlap component of \eqref{eq:augmented}
+and passes to principal parts embeds
 $H_i^J(\Kz)$ in $\Sh_J(S)\otimes_D\ex{i+2}L$ with image
 \[
               \Sh_J(S)\otimes_D\ex{i+2}V.
 \]
 These identifications commute with reduction of coefficients and
-enlargement of support.
+enlargement of support. The exterior powers are taken over $D$.
 \end{lem}
 
 \begin{proof}
@@ -155,9 +166,12 @@ is concentrated in degree two. Taking it first gives
 \[
  H_i^J(\Kz)=\varinjlim_N H_{i+2}\big(\Kz/(f^N,h^N)\Kz\big),
 \]
-with transitions multiplication by $fh$. Indeed
+with transitions given by multiplication by $fh$. For $i<-2$ both
+sides vanish since the Koszul degrees are nonnegative. For the
+displayed identification, recall that
 $\Sh_J(S)=\varinjlim S/(f^N,h^N)$ by fractions with denominator
-$f^N h^N$ and filtered colimits are exact. The quotient acts on the
+$f^N h^N$ and that filtered colimits are exact
+\cite[Tag \stag{00DB}]{Stacks}. The quotient acts on the
 \emph{left} factor. We calculate each of these homology groups next.
 
 
@@ -203,10 +217,36 @@ These images form a basis of $P\otimes_D V$. Since the first pair
 is regular, the resulting homology is the exterior algebra over $P$
 on the remaining generators, with image $P\otimes_D\ex{\bullet}V$.
 
-Taking the direct limit gives the lemma. Naturality follows from the
-single chain map $\mu$ on the full complex and the split inclusion
-$V\subset L$.
+Taking the direct limit gives the lemma. In these coordinates a
+cycle whose overlap is $w/(fh)^N$ maps to $[\mu(w)/(fh)^N]$ with
+the exterior generators read in $L$. Changing a representative adds
+a restriction from one chart or a Koszul boundary, killed by the two
+successive maps. The single chain map $\mu$ on the full complex
+commutes with coefficient change and with restriction to a common
+refinement. The inclusion $V\subset L$ splits over $D$, so tensoring
+its exterior powers with principal parts preserves injectivity, also
+after reduction. This proves the asserted naturality.
 \end{proof}
+
+\head{Changing denominators}
+Here is the enlargement map used in Section~\ref{sec:local}.
+Given $N\ge1$, choose $M$ large enough that
+$(f^M,h^M)^{\mathsf t}=C(x^N,y^N)^{\mathsf t}$ for a two-by-two
+matrix $C$ over $S$. This is possible since $f,h\in(x,y)$.
+The map $\Sh_I(S)\to\Sh_J(S)$ is
+\[
+ \left[\frac{z}{x^Ny^N}\right]\longmapsto
+ \left[\frac{\det(C)z}{f^Mh^M}\right].
+\]
+Indeed the change of generators on the two-term Koszul factors
+acts by $C$ on the two middle numerators and by $\det(C)$ on
+the overlap. It fixes the augmentation. The formula is independent
+of $C$ since the difference of two choices of a row is a multiple
+of $(-y^N,x^N)$ by regularity. Replacing one row at a time changes
+the determinant by an element of $(f^M,h^M)$. Passing to a larger
+$M$ multiplies the numerator by the corresponding power of $fh$.
+These changes compose by multiplication of determinants, so equal
+radicals give inverse maps in the two directions.
 
 \subsection{A descending-field estimate over a formal curve}\label{ss:9}
 To determine the kernel of the map from supported homology we

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import hashlib
 import json
 import os
@@ -13,6 +13,7 @@ import tempfile
 
 import check_axioms
 import check_comparator
+import index_theorems
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,8 +88,8 @@ def environment(work: Path, mathlib: Path | None) -> tuple[dict, dict]:
 def inspect(audit: dict, config: dict, files: dict) -> list[str]:
     targets = config["theorem_names"]
     names = [*targets, *audit["additional_theorems"]]
-    need(len(targets) == 75 and len(names) == 1023 and len(set(names)) == len(names)
-         and all(re.fullmatch(r"[A-Za-z0-9_.]+", n) for n in names),
+    need(len(targets) == 139 and len(names) == 2670 and len(set(names)) == len(names)
+         and all(re.fullmatch(r"[A-Za-z0-9_.']+", n) for n in names),
          "Invalid or incomplete list of theorems")
     need(config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution"
          and config["definition_names"] == []
@@ -110,8 +111,10 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
         if name == "Challenge":
             need(len(text.splitlines()) <= 1000 and len(text.encode("utf-8")) <= 102400,
                  "Challenge exceeds the standalone submission limit")
-            need(imports and all(m == "Mathlib" or m.startswith("Mathlib.") for m in imports)\
-                 and len(re.findall(r"(?m)^\s*sorry\s*$", text)) == len(targets),
+            need(imports and all(m == "Mathlib" or m.startswith("Mathlib.") for m in imports)
+                 and len(re.findall(r"(?m)^theorem ", text)) == len(targets)
+                 and len(re.findall(r"(?m):= by sorry$", text)) == len(targets)
+                 and len(re.findall(r"\bsorry\b", text)) == len(targets),
                  "Challenge must contain exactly the listed independent proof obligations")
         else:
             forbidden = r"\b(sorry|admit|sorryAx|axiom|native_decide|ofReduceBool|ofReduceNat|unsafe)\b"
@@ -123,6 +126,7 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
     audit_source = (PACKAGE / "Audit.lean").read_text("utf-8")
     reported = re.findall(r"(?m)^#print axioms (\S+)$", audit_source)
     need(reported == names, "Audit.lean is out of sync with the theorem inventory")
+    index_theorems.table(audit, targets)
     return names
 
 
@@ -139,28 +143,37 @@ def compile_modules(audit: dict, work: Path, lean: Path, env: dict, jobs: int) -
         need(not result.returncode and obj.is_file(), result.stdout or f"Failed {module}")
         warnings = [line for line in result.stdout.splitlines() if "warning:" in line]
         if module == "Challenge":
-            need(len(warnings) == len(load("comparator.json")["theorem_names"]) and all("declaration uses " in line and "sorry" in line
-                                           for line in warnings), result.stdout)
+            need(len(warnings) == len(load("comparator.json")["theorem_names"])
+                 and all("declaration uses " in line and "sorry" in line
+                         for line in warnings), result.stdout)
         else:
             need(not warnings, result.stdout)
 
-    # Submit each module only once its imports have been scheduled. Dependencies
-    # refer to earlier entries by inspect(), so workers cannot wait in a cycle.
-    def after_imports(row: dict, predecessors: list) -> None:
-        for task in predecessors:
-            task.result()
-        build(row)
-
+    # Only runnable modules occupy a worker. Prefer the longest dependency
+    # chains. A failed check prevents dependent modules from being started.
+    rows = {row["module"]: row for row in audit["modules"]}
+    remaining = {m: set(row["imports"]) & rows.keys() for m, row in rows.items()}
+    depth = dict.fromkeys(rows, 0)
+    for name in reversed(rows):
+        for parent in remaining[name]:
+            depth[parent] = max(depth[parent], depth[name] + 1)
+    waiting = {}
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        pending = {}
-        for row in audit["modules"]:
-            deps = [pending[m] for m in row["imports"] if m in pending]
-            pending[row["module"]] = pool.submit(after_imports, row, deps)
-        for module, task in pending.items():
-            task.result()
-            print("BUILD", module, flush=True)
-            if module == "Challenge":
-                print("Challenge contains intentional placeholders outside the proof graph.")
+        while remaining or waiting:
+            ready = [m for m, deps in remaining.items() if not deps]
+            ready.sort(key=depth.get, reverse=True)
+            for module in ready[:jobs - len(waiting)]:
+                del remaining[module]
+                waiting[pool.submit(build, rows[module])] = module
+            need(waiting, "Cycle in proof imports")
+            for task in wait(waiting, return_when=FIRST_COMPLETED).done:
+                module = waiting.pop(task)
+                task.result()
+                print("BUILD", module, flush=True)
+                if module == "Challenge":
+                    print("Challenge contains intentional placeholders outside the proof graph.")
+                for deps in remaining.values():
+                    deps.discard(module)
 
 
 def arguments(parser: argparse.ArgumentParser) -> None:

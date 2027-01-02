@@ -34,5 +34,262 @@
     },
     "revised_sha256": "8945a7e79c175770496cdce51112138ca26d5653bf134d5a710d55b71a3adca9",
     "comparison": "The witness argument has been ported to Lean 4.35.0, including module headers, names, imports and proof syntax. The choice of parameters excludes integral dependencies. The separate RankSix and TorsionGrid modules supply the rank-six grid. The submitted negation remains OMA.disproof."
+  },
+  "supplement": {
+    "source": "Author's 50 supplemental proofs prepared alongside version 1.2.0",
+    "archive_sha256": "dca067e52d976c7a078859f9e10810703e18116fafec750a30b321006e182da9",
+    "comparison": "All 50 declaration texts agree, including proof bodies. Seven modules agree byte for byte. In IntegralLines, eight shared definitions now come from PlaneObjects and the opening description records the change. The hashes cover the UTF-8 declarations without final line breaks.",
+    "declarations": [
+      {
+        "name": "IntegralLines.split_kernel",
+        "file": "lean/IntegralLines.lean",
+        "sha256": "146f5ce7c2fba978d6132ccc0e6e2fb3ff9bebe9d2af9b817a28509a6dc0ad1d"
+      },
+      {
+        "name": "IntegralLines.split_W",
+        "file": "lean/IntegralLines.lean",
+        "sha256": "658be2cce4f5930718aabb42f148d34ded8c50cff111fa99d4b5ac76305fb5ff"
+      },
+      {
+        "name": "IntegralLines.line_disjoint",
+        "file": "lean/IntegralLines.lean",
+        "sha256": "9e9fa33abfd24453caf33dcd02dfab91021612e4029dd36e2c7dfae47373ffd8"
+      },
+      {
+        "name": "IntegralLines.pair_bound",
+        "file": "lean/IntegralLines.lean",
+        "sha256": "1c74128cf8cbaf2d16d014211c604d185d9c6cefe061033a558409701136adb4"
+      },
+      {
+        "name": "IntegralLines.rank_cost",
+        "file": "lean/IntegralLines.lean",
+        "sha256": "748bb39915f201c8a9c557061064b0cce31b6fd3cfe31d71af3455d4138fef01"
+      },
+      {
+        "name": "IntegralLines.unique_large",
+        "file": "lean/IntegralLines.lean",
+        "sha256": "50594233460afd2ba804ac0ff09e4347c2930af1ab913ca650fcbf6b4de4ee5c"
+      },
+      {
+        "name": "IntegralLines.one_large",
+        "file": "lean/IntegralExterior.lean",
+        "sha256": "08bd733db8c1c6ac69611a5868e9d678c717e31afba71bec486e90f7d2601a59"
+      },
+      {
+        "name": "IntegralLines.free_quotient",
+        "file": "lean/IntegralExterior.lean",
+        "sha256": "df71652d60adaaa51c518be9716a7040ccb98d2f96a1d89c76636444f426b640"
+      },
+      {
+        "name": "IntegralLines.torsion_vanish",
+        "file": "lean/IntegralExterior.lean",
+        "sha256": "fe7af9a0ba0a570753bb330f9f97a80810ff54af62b807e2e2399d3f798e115f"
+      },
+      {
+        "name": "IntegralLines.rank_five_exterior",
+        "file": "lean/IntegralExterior.lean",
+        "sha256": "56a1e3f806d0a585e61e0cfaf749ccac8c8845b703b682ff8a015e5a70aedc6f"
+      },
+      {
+        "name": "IntegralLines.rank_five_with_data",
+        "file": "lean/IntegralExterior.lean",
+        "sha256": "fd42da09049f5fa02ed8b49bc6eac5df85884a064f6bad8f93a885ec654c89f4"
+      },
+      {
+        "name": "AxisWedges.minor_wedge",
+        "file": "lean/AxisWedges.lean",
+        "sha256": "31750f27945e3f621f8fc8933a835a513899bef30da11af69a134ca26771cd93"
+      },
+      {
+        "name": "AxisWedges.normalize",
+        "file": "lean/AxisWedges.lean",
+        "sha256": "2a28e03b2b014e83a9cb774dcd275ff4f30c0bbe8bcf1c64fcda2eec0e449661"
+      },
+      {
+        "name": "AxisWedges.sep",
+        "file": "lean/AxisWedges.lean",
+        "sha256": "0889f7f748bc689745f67129ca10ca34359735793fd9efcd0dbe26ca69dedeb0"
+      },
+      {
+        "name": "AxisWedges.first_hor",
+        "file": "lean/AxisWedges.lean",
+        "sha256": "c0e8f3b4b6366907bdd35c0bb68164fc5249f3deca14c96d6645a6829695e656"
+      },
+      {
+        "name": "AxisWedges.first_prim",
+        "file": "lean/AxisWedges.lean",
+        "sha256": "1ddb2fc8adaa692f1f6a31bbecc722f7ab653b73bf56e1bfc11a79e2ac4b67e6"
+      },
+      {
+        "name": "AxisWedges.mixed_hor",
+        "file": "lean/AxisWedges.lean",
+        "sha256": "1b1634cf87c5b2b18e25447a1eeb6d7a76e7173b45952c147379d0c325c5a473"
+      },
+      {
+        "name": "AxisWedges.mixed_prim",
+        "file": "lean/AxisWedges.lean",
+        "sha256": "839debb82657dda40b526b5ce6cf76879f972db5304d47ff73d705ed8e485cdd"
+      },
+      {
+        "name": "AxisWedges.h_read",
+        "file": "lean/AxisQuotient.lean",
+        "sha256": "a5db379fdadd2f7ad4af309659434661ac882324b7f0dbdc29950d2264b61db7"
+      },
+      {
+        "name": "AxisWedges.h_zero",
+        "file": "lean/AxisQuotient.lean",
+        "sha256": "f59afc2d78f125ae54edd284b3ebee033c440cc22129a8c0b3e7282d87c02ccf"
+      },
+      {
+        "name": "AxisWedges.v_read",
+        "file": "lean/AxisQuotient.lean",
+        "sha256": "21930d1ea45cfa7a6067b9c10c2341622a42d80a9910c4d6f522a47784b34c3f"
+      },
+      {
+        "name": "AxisWedges.v_zero",
+        "file": "lean/AxisQuotient.lean",
+        "sha256": "bc81ed4e66121f059edbf8e5782834d33cb9f9fb71dababdaf25865def6e40ea"
+      },
+      {
+        "name": "AxisWedges.difference",
+        "file": "lean/AxisQuotient.lean",
+        "sha256": "1f67faa716d03b3619952ee49fb1d97dfcefd8acf9c704b42b4e37fed0f309eb"
+      },
+      {
+        "name": "AxisWedges.span_iff",
+        "file": "lean/AxisQuotient.lean",
+        "sha256": "5b9fcde59f0900db7ae5cfd0c5b28009a1c17c7d0b8253dade976a7031214607"
+      },
+      {
+        "name": "AxisWedges.in_rel",
+        "file": "lean/AxisQuotient.lean",
+        "sha256": "d2c5385624bd57bf84f2f8d33374eda7ed3ef3f907b8b4cbe4914177d0128b82"
+      },
+      {
+        "name": "AxisWedges.project",
+        "file": "lean/AxisQuotient.lean",
+        "sha256": "23672a982833d79b48ab53b9c471ef4657589e2dd4c60617ede5c1241cbc4ff6"
+      },
+      {
+        "name": "AxisWedges.elementary",
+        "file": "lean/AxisQuotient.lean",
+        "sha256": "f7fe6a7ae36db9351d96a0348b0643d1a8f773df0fc235f6d7cd8426ab579e71"
+      },
+      {
+        "name": "AxisWedges.line_eq",
+        "file": "lean/AxisLines.lean",
+        "sha256": "3b5c0f0a7ff3004a4fce0ffd8543e77a01af81032294affb8c7ef4941773b337"
+      },
+      {
+        "name": "AxisWedges.rel_eq",
+        "file": "lean/AxisLines.lean",
+        "sha256": "67c95e9fc83b7aac70b40446866faf2214364249b3d2f4e10060dc3b6b408606"
+      },
+      {
+        "name": "AxisWedges.boundaries_eq",
+        "file": "lean/AxisLines.lean",
+        "sha256": "8c4366e1afe37267901656160c1068e5a0c364be8fa30dbbeec489b46fc95b02"
+      },
+      {
+        "name": "AxisWedges.axes_torsion",
+        "file": "lean/AxisLines.lean",
+        "sha256": "2420c0f2963ae62baf502221456d40f90c860782841721dbe938720d9f939bbc"
+      },
+      {
+        "name": "AxisWedges.formula_with_data",
+        "file": "lean/AxisLines.lean",
+        "sha256": "3e72bb46f376c756b51fc3bce9b69bc61e3e5962a8d64644f6814c725b53ff8a"
+      },
+      {
+        "name": "CurveFields.mem",
+        "file": "lean/CurveFields.lean",
+        "sha256": "57f2660e3bee70be83ea8935d716f764b8f32a151345282ffec4d1c531582735"
+      },
+      {
+        "name": "CurveFields.order_eq",
+        "file": "lean/CurveFields.lean",
+        "sha256": "047e7dd7f1292d385c06a79c1ad91589210c772be85d052961859ee60ff65c35"
+      },
+      {
+        "name": "CurveFields.decreasing",
+        "file": "lean/CurveFields.lean",
+        "sha256": "4d74acfb5d4073c572e2bc5331705a601d78dfc251bbd62a31721969b463dd66"
+      },
+      {
+        "name": "CurveFields.constant_mem",
+        "file": "lean/CurveFields.lean",
+        "sha256": "65294c9f1a6374d369184a491b29c5c42ba08ef6ad1593fb9d2a801568a4a38b"
+      },
+      {
+        "name": "CurveFields.intersection",
+        "file": "lean/CurveFields.lean",
+        "sha256": "4dff8db150b78f2dcc956b067fa02b37133e88e09bbb70c7a5e3c82edf95c0ba"
+      },
+      {
+        "name": "CurveFields.antitone",
+        "file": "lean/CurveFields.lean",
+        "sha256": "510a31c8e198bfecd1db79f1b4f397b96806413dcdfc8ea4e2c78990b1f22d48"
+      },
+      {
+        "name": "CurveFields.common",
+        "file": "lean/CurveFields.lean",
+        "sha256": "5ac94ddd44a50b295871fd3f4127256f73a1cf0ec0e2b755894d77649475ba9e"
+      },
+      {
+        "name": "CurveFields.proper_power",
+        "file": "lean/CurveFields.lean",
+        "sha256": "631b813658d6eb14bd2d90b46b4b297f21e6b6a8297e498dc8dd6ee22940f309"
+      },
+      {
+        "name": "CurveFields.independent_at",
+        "file": "lean/CurveFields.lean",
+        "sha256": "39b12ad2ea78db3869fdf809cf3d3d592cc717311d8302dab79eeaa31c300f2c"
+      },
+      {
+        "name": "CurveFields.dimension",
+        "file": "lean/CurveFields.lean",
+        "sha256": "13381dd72a3f272dbd1c1a3e7daecf981db669e6ae2da64e08e089280e78e572"
+      },
+      {
+        "name": "CurveForms.extend",
+        "file": "lean/CurveForms.lean",
+        "sha256": "73c7bc92e0755e3456ff7a6a7030bcf69c8e88bea4bf379587314a1978cbcf9b"
+      },
+      {
+        "name": "CurveForms.log_independent",
+        "file": "lean/CurveForms.lean",
+        "sha256": "61ddb98bc23de1222b5572e983da699152bb24bc7b9f28676693d8b0bed5db4d"
+      },
+      {
+        "name": "LogCoordinates.derive_coefficients",
+        "file": "lean/LogCoordinates.lean",
+        "sha256": "4cefa5ba65abd97653fa15aeb7790bf3de261abebf7efc39607e0cb0811dbd8a"
+      },
+      {
+        "name": "LogCoordinates.unit_power",
+        "file": "lean/LogCoordinates.lean",
+        "sha256": "6f355a59ad537b90afe673b1265c9835d46bb09b602fe33d6487b095de4d3ce9"
+      },
+      {
+        "name": "LogCoordinates.interpolate",
+        "file": "lean/LogCoordinates.lean",
+        "sha256": "b78bf39ff3b8b8975322d34c00f4cac5c09d03c63a074f5f4e213a85e473ce8f"
+      },
+      {
+        "name": "LogCoordinates.linear_term",
+        "file": "lean/LogCoordinates.lean",
+        "sha256": "11ad8f1a2aa985aa9b9d61a972a93592a7b44061558a0b520dc8a33156fad3d3"
+      },
+      {
+        "name": "LogCoordinates.log_identity",
+        "file": "lean/LogCoordinates.lean",
+        "sha256": "fbc912645b00171e6896a681d0758f8e478e08b8a034ed27e436ed87ec5030b6"
+      },
+      {
+        "name": "LogCoordinates.extend_log_forms",
+        "file": "lean/LogCoordinates.lean",
+        "sha256": "723c91e1e4965a51afbb1d6d881d1d76f7025c566c8e8cf4e5b040131ab671bb"
+      }
+    ]
   }
 }

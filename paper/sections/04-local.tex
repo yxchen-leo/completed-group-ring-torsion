@@ -4,13 +4,14 @@ the punctured plane. We first determine where this homology can be
 nonzero modulo $p^a$. The calculation at each such point will give
 both an integral lift and its boundary.
 \subsection{Where positive homology can occur}\label{ss:11}
-Let $k=\F_p$, $D_a=D/p^aD$ and $S_a=D_a[[x,y]]$.
+Let $k=\F_p$, $R_a=D/p^aD$ and $S_a=R_a[[x,y]]$.
 Write $\Kz_a$ for the corresponding complex and
 $U=\Spec S_a\setminus V(I)$. Its points are the generic point of
 $\Spec S_1$ and the height-one primes of $S_1$.
-At the generic point the map $k[\G]\to S_1$ is injective.
-Indeed every finite set of distinct group elements remains
-distinct in some finite quotient of $G$.
+The generic point contracts to zero in $k[\G]$. Indeed every
+finite set of distinct group elements remains distinct in some
+finite quotient of $G$, so $k[\G]\to S_1$ is injective.
+For the next two cases fix a height-one prime $P$ of $S_1$.
 
 Suppose first that $P$ contains $[g]-1$ for some nonzero $g\in\G$.
 Write $g=p^s g_0$ with $g_0$ primitive in $G$. In characteristic $p$,
@@ -23,8 +24,11 @@ Distinct lines give distinct primes, as the resulting quotient is the
 completed group algebra of $G/Dg_0$.
 
 Suppose now that no $[g]-1$ for $0\ne g\in\G$ belongs to $P$.
-Put $K=\fr(S_1/P)$. Since $P\ne(x)$, Weierstrass preparation
-in $y$ gives a finite extension of $k((x))$. Its valuation ring
+Put $K=\fr(S_1/P)$. We have $x\notin P$, since $e_1\in\G$.
+As $P$ is nonzero of height one and $P\ne(x)$, some element of
+$P$ has nonzero image modulo $x$. Weierstrass preparation in $y$
+therefore makes $S_1/P$ finite over $k[[x]]$, so $K$ is a finite
+extension of $k((x))$. Its valuation ring
 is a complete discrete valuation ring with finite residue field $k'$.
 By the equal-characteristic coefficient field theorem
 \cite[Tag \stag{032A}]{Stacks}, expansion in a uniformizer $s$ gives
@@ -42,7 +46,7 @@ contraction $\mathfrak q=P\cap k[\G]$, Lemma~\ref{lem:curve} gives
  \operatorname{ht}(\mathfrak q)\le1,
 \]
 since $k[\G]$ is a Laurent polynomial ring in $n$ variables.
-At the generic point the contraction is zero. Hence, away from the
+Combining this with the generic case, we see that away from the
 $P_\ell$ with $\G_\ell\ne0$, the local ring $k[\G]_{\mathfrak q}$
 is a field or a discrete valuation ring. The module $(S_1)_P$ is
 torsion-free over it, hence flat. The diagonal Koszul resolution gives
@@ -75,7 +79,7 @@ possible by density. The other vectors are denoted $\eta_j$.
 
 Put $f=[\alpha]-1$, $h=[\beta]-1$ and eliminate $\alpha,\beta$
 as in Section~\ref{ss:6}. The resulting Koszul complex $\Lk_a$
-has coefficient ring $E'_a=S_a\otimes_{D_a[f,h]}S_a$.
+has coefficient ring $E'_a=S_a\otimes_{R_a[f,h]}S_a$.
 For all $N\ge1$,
 \[
  d_{\g_i}\in f^N E'_a\qquad\text{since }[\g_i]=(1+f)^{c_i}.
@@ -93,10 +97,10 @@ $E_{\g_i}\wedge E_{\g_j}$.
 \end{lem}
 \begin{proof}
 We filter first by $f$ and then by $p$.
-Since $f$ is regular and $E'_a/f$ is flat over $D_a$, the graded
+Since $f$ is regular and $E'_a/f$ is flat over $R_a$, the graded
 pieces reduce the assertion to $a=N=1$. Flatness follows from
 that of $E'_a$ over $S_a$ and the finite free description of $S_a$
-over $D_a[[f,h]]$.
+over $R_a[[f,h]]$.
 
 Put $w=[p^{-s}\alpha]-1$. Then $w,h$ are coordinates and modulo $p$
 we have $f=w^{p^s}$. After quotienting by $f$ and inverting $h$, the
@@ -205,17 +209,17 @@ all other points of $U$ apart from $P_\ell$. Hence $\xi$ reduces to the
 prescribed stalk class at $P_\ell$ and to zero at all other stalks.
 
 The vectors $v_i=E_{\g_i}-c_iE_\alpha$ form a basis of $W_\ell$,
-since $\g_i=c_i\alpha$ in $D^2$. Up to the common sign of the
-connecting map, we have
+since $\g_i=c_i\alpha$ in $D^2$. With the connecting map fixed
+after \eqref{eq:row}, we have
 \begin{equation}\label{eq:delta}
              \delta_J(\xi)=
-\left[\frac{\mu(\widetilde\lambda)}{f^N h^M}\right]\otimes v_i\wedge v_j
+-\left[\frac{\mu(\widetilde\lambda)}{f^N h^M}\right]\otimes v_i\wedge v_j
                \quad\text{in }\Sh_J(A)\otimes_D\ex2 V .
 \end{equation}
 
 Indeed, projection away from $\alpha,\beta$ commutes with $\mu$ on
 coefficients. In the reduced complex the image under $\mu$ of the
-boundary is the fraction from $b$, with exterior vector
+boundary is the fraction from $-b$, with exterior vector
 $E_{\g_i}\wedge E_{\g_j}$. This follows directly from the augmented
 \v Cech complex, since the Koszul differential becomes zero under
 $\mu$. The projection
@@ -244,7 +248,7 @@ For the reverse inclusion, every coefficient in $\Sh_J(S_a)$ can be
 written as a fraction with denominator $f^Nh^M$. Choose its numerator
 in the left copy, and use the basis wedges of each $W_\ell$ in
 \eqref{eq:delta}. The supported modules agree because $I$ and $J$
-have the same radical over $D_a$.
+have the same radical over $R_a$.
 
 To exclude torsion on $U_I$ we must also lift the classes themselves.
 Over $D$ the open set $U_J$ used for \eqref{eq:linecycle} can be

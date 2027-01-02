@@ -28,14 +28,6 @@ def verify(package: Path, work: Path, env: dict[str, str], tools: dict[str, Path
     spec = json.loads((package / "comparator.json").read_text("utf-8"))
     targets = spec["theorem_names"]
     challenge, solution = work / "Challenge.export", work / "Solution.export"
-    for name, out, supplement in (("Challenge", challenge, []), ("Solution", solution, other)):
-        print(f"EXPORT {name} with dependencies", flush=True)
-        with out.open("xb") as stream:
-            proc = subprocess.run([tools["leanexport"], name, "--", *BUILTINS, *targets,
-                                   *spec["permitted_axioms"], *supplement],
-                                  cwd=package, env=env, stdout=stream, stderr=subprocess.PIPE)
-        if proc.returncode or proc.stderr or not out.stat().st_size:
-            raise SystemExit(f"Could not export {name}\n{proc.stderr.decode('utf-8', 'replace')}")
     # Compile a separate checker using only the pinned toolchain's Lake libraries.
     # It reads the exported data and does not import either project module.
     check_env = dict(env, LEAN_PATH=str(Path(env["LEAN_SYSROOT"]) / "lib" / "lean"))
@@ -45,9 +37,25 @@ def verify(package: Path, work: Path, env: dict[str, str], tools: dict[str, Path
     run([tools["lean"], "-j1", "-c", "CheckTypes.c", code.name], work, check_env)
     run([tools["leanc"], "-O2", "-o", checker, "CheckTypes.c", "-lLake", "-lLeanExport"],
         work, check_env)
+
+    def names(label: str, values: list[str]) -> Path:
+        path = work / (label + ".names")
+        path.write_text("".join(value + "\n" for value in values), encoding="utf-8", newline="\n")
+        return path
+
+    for name, out, supplement in (("Challenge", challenge, []), ("Solution", solution, other)):
+        print(f"EXPORT {name} with dependencies", flush=True)
+        constants = [*BUILTINS, *targets, *spec["permitted_axioms"], *supplement]
+        args = [tools["leanexport"], name, "--", *constants]
+        if os.name == "nt" and len(subprocess.list2cmdline(args)) > 32000:
+            args = [checker, "--export", name, names(name, constants)]
+        with out.open("xb") as stream:
+            proc = subprocess.run(args, cwd=package, env=env, stdout=stream, stderr=subprocess.PIPE)
+        if proc.returncode or proc.stderr or not out.stat().st_size:
+            raise SystemExit(f"Could not export {name}\n{proc.stderr.decode('utf-8', 'replace')}")
     expect = (f"Lake.Check matched {len(targets)} statements and checked "
               f"{len(targets) + len(other)} theorem dependencies.")
-    run([checker, challenge, solution, ",".join(other), *targets], work, check_env, expect)
+    run([checker, challenge, solution, names("targets", targets), names("audit", other)], work, check_env, expect)
     print("REPLAY exported solution in an empty kernel environment", flush=True)
     run([tools["leanchecker"], "--from-export", solution], work, check_env,
         "Lean default kernel accepts the solution")

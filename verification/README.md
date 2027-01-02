@@ -1,23 +1,36 @@
 # Verification record
 
-Version 1.2.0 · [Manifest](manifest.json) · [SHA-256 inventory](SHA256SUMS) · [How to reproduce the checks](../docs/reproducibility.md)
+Version 1.3.0 · [Manifest](manifest.json) · [SHA-256 inventory](SHA256SUMS) · [Reproduction instructions](../docs/reproducibility.md)
+
+## Formal proofs
 
 | Check | Result |
 | --- | --- |
-| [Fresh build](lean.log) | 66 modules built from the pinned Lean and Mathlib sources with cached dependencies |
-| Axiom audit | 1,023 declarations, each using a subset of `Classical.choice`, `Quot.sound` and `propext` |
-| Independent comparison | `Lake.Check` matched the 75 selected statements and their referenced definitions |
-| Kernel replay | `leanchecker --from-export` accepted the solution with all audited declarations and their dependencies |
-| [Finite examples](computations.log) | The recorded output agrees with the new run |
-| [Manuscript](paper.log) | Tectonic compiled the manuscript from source and again from a fresh extraction |
-| [Margins](../scripts/check_pdf.py) | All 22 pages passed the one-inch check, including running heads and page numbers |
+| [Fresh compilation](lean.log) | 343 Lean modules, rebuilt with pinned dependencies and no project build artifacts |
+| Independent comparison | Lake.Check matched all 139 statements and checked their referenced definitions |
+| Axiom audit | All 2,670 named theorems and lemmas use a subset of `Classical.choice`, `Quot.sound` and `propext` |
+| Kernel replay | `leanchecker --from-export` accepted the solution and the audited declarations with their dependencies in an empty environment |
+| [Supplement](provenance.json) | All 50 theorem texts, including proofs, agree with the supplement. Seven of the eight files are unchanged. |
 
-The separate `Challenge.lean` file contains 75 deliberate placeholders. The solution imports none of them. The comparison used the public Lake libraries and Lean kernel on Windows. The optional Linux comparator has its own CI output. The [theorem map](../docs/theorem-map.md) describes the relation of the formal statements to the mathematics in the paper.
+[Challenge](../lean/Challenge.lean) contains the 139 deliberate placeholders and imports Mathlib alone. The solution imports none of them. There are no proof placeholders in the solution or its library. The 139 statements consist of the previous 75, the 50 supplemental results and 14 additional results. Another 2,531 named theorems and lemmas are in the axiom audit and replay. The [theorem map](../docs/theorem-map.md) and [index](../docs/lean-index.md) identify both sets.
 
-Run `python scripts/verify_release.py` to check the file inventory. The manifest covers the source files, PDF and logs. The checksum list also covers the manifest and excludes itself. Checksums establish file identity. They make no claim about mathematical novelty or peer review.
+A second full build from a fresh extraction of the ancillary source archive reproduced the same module set, axiom reports, statement comparisons and successful kernel replay. Only the order of parallel builds changed. The local comparison and replay used Lean 4.35.0 on Windows. The [workflow](../.github/workflows/verify.yml) runs a separate Linux build and requests the additional Lake comparator when unprivileged namespaces are available.
 
-## Two source archives
+## Manuscript and independent computations
 
-The release attachment `paper-source.zip` contains the TeX sources for the article. Its digest is `3d775478c0c7755f2e591d70df659bb1e1b308a2f547107c9cbbc6a95d550c42`. Rebuilding from an isolated extraction with the recorded environment produced a byte-identical PDF with SHA-256 `a1e236f256e0e1d20fce46d042891cb37cdb8c59313b1bfdaec3d0acbfaa47d0`.
+The [article](../output/pdf/GroupRingTorsion.pdf) was rebuilt from source and from both source archives. The three PDFs were byte-identical with the recorded environment. The [paper log](paper.log) includes ink margins for all 24 pages, including running heads and page numbers.
 
-Running `python scripts/package_arxiv.py --test` also includes the Lean library, verification scripts and programs for the examples. The resulting `GroupRingTorsion-arXiv.zip` has 95 files. Its SHA-256 is `08a8ac422046bebd6642448aed94057ba6c6e264ef05b69e8ee584db5fc3ca3f`. Both source archives are included in the release.
+The [finite checks](computations.log) reproduce all 12,727 marked grid tests, 4,080 sets of wedge parameters and 19,008 scaled outputs. The [corresponding proofs](../computations/README.md) establish the counts and algebraic identities. The execution of the Python programs is checked separately.
+
+## Release files
+
+| File | Contents | SHA-256 |
+| --- | --- | --- |
+| `GroupRingTorsion.pdf` | 24-page article | `a5e7c2fec78ffd796c8754f21eca869e9fd10dd5e587ba87ef5334e985f97a8c` |
+| `paper-source.zip` | Ten TeX files with `main.tex` at the top level | `0a6122b00ecc59b73e0549e040a560ff826a73d485835e4ffd1656dca85474a6` |
+| `GroupRingTorsion-arXiv.zip` | 373 files, including all Lean sources, checks and ancillary programs | `aa48c3fbfad0ddff0207fa090e59ffb567d0b7cf5f9b912c58a16aa0cd634236` |
+| `SHA256SUMS.txt` | Digests of the preceding three files | `75680d297a05dae1c4250e8360f7aeb526f83f5def10e784acd6b8da74f1050e` |
+
+The manuscript ZIP with ancillary files is a reproduction package. Its name implies no submission to a preprint service. The [release page](https://github.com/yxchen-leo/completed-group-ring-torsion/releases/tag/v1.3.0) supplies both source archives.
+
+Run `python -B scripts/verify_release.py` to check the repository inventory, recorded proof scope, 50 supplemental proof digests and generated declaration index. The manifest covers all tracked files except itself and the checksum list. The checksum list also covers the manifest. File identity and formal verification address different questions. Neither establishes priority or peer review.

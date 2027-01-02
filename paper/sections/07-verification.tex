@@ -2,8 +2,10 @@
 \label{ss:24}
 Jaikin's question concerns the algebraic tensor product, whereas
 the Lean statement \cite{OMA} tests membership in a submodule.
-We first compare these formulations, then distinguish the submitted
-counterexample from the further results proved for this paper.
+We compare the formulations, then describe the proof of the
+classification in the companion Lean library. The original submission
+\cite{Lean} supplies the binary counterexample. The general results
+below belong to the companion development.
 
 \head{The balancing submodule}
 For $S=D[[G]]$ let $R_\G$ be the $D$-span in $S\otimes_D S$
@@ -71,8 +73,11 @@ the ordinary tensor product over the subgroup ring.
 
 Here are three points in the verification. First, for the general
 avoidance lemma, \texttt{FiniteRelations} implements the finite proof
-in Section~\ref{ss:4}. For power series over $D_m$ the construction
-uses a second argument. It records all simultaneous values of linear
+in Section~\ref{ss:4}. The alternate proof by filtered colimits
+also appears in the library. In \texttt{UniformAvoidance.universal}
+one countable exceptional set works for all modules before
+specialization to the polynomial ring. For power series over $D_m$
+the construction uses the following coefficient argument. It records all simultaneous values of linear
 functionals on the right factors. A coefficient of the new list is
 one such functional value on the old list. Choosing a functional
 for each coefficient gives a linear map to the series ring. This
@@ -97,28 +102,77 @@ and the multiple by $m$. A term of maximal $i+j$ now gives the
 contradiction from a single nonzero coefficient. The argument requires
 no cancellation of $m$ in the tensor product.
 
-\head{Scope of the later sections}
-The formal proof of the family gives a subgroup of the torsion.
-Identifying all torsion requires additional work.
-The companion proves the descending-field step for a fixed finite
-system, the regular-pair calculation, a lifting argument for the
-support diagram, and integral recovery from the boundary and
-cycle-lifting data in \texttt{PlaneLines.Data}. It proves the
-rank obstruction from the rational spans and integral splittings,
-and computes the elementary divisors of the disjoint blocks of
-Section~\ref{ss:18}. The construction of the supported complexes,
-the curve estimate in full, the calculation of the local homology
-and the identification of these data for every dense subgroup
-remain arguments in the text.
+\head{Homology with support}
+The formal comparison uses the full balancing complex over both
+coefficient rings. In \texttt{SupportedHomology}, an exterior
+degree $r\ge0$ corresponds to total degree $r-2$. One basis of
+$\G$ determines coordinates on the plane. The Koszul basis can be
+chosen independently, and the directions defining $f,h$ need only
+have nonzero determinant in $\Q_p$. The proof identifies the kernel
+and image of the total differentials in \eqref{eq:augmented} and
+gives an $S$-linear isomorphism to $\Sh_J(S)\otimes_D\ex r V$.
+Its composite with the inclusion into
+$\Sh_J(S)\otimes_D\ex r L$ reads the overlap by $\mu$ as in
+Lemma~\ref{lem:support}.
 
-The comparison with power series, polynomial balancing, flatness
-and reduction are also checked. For Section~\ref{ss:19} the formal
-proof constructs the coset coordinates for the completed rings
-and proves both decompositions. It treats the finite case and the
-dense cyclic case of Proposition~\ref{prop:cyclic}. The latter uses
-the direct retraction above. For an arbitrary finitely generated
-dense subgroup of an open copy of $D$, the localized exactness
-argument remains in the text.
+For example, at denominator level $N$ the last three numerators
+$u,v,w$ satisfy
+\[
+ \partial u=f^Nt,\qquad \partial v=h^Nt,\qquad
+ \partial w=f^Nv-h^Nu.
+\]
+They represent $(t,u/f^N,v/h^N,-w/(fh)^N)$. This minus sign
+explains the sign change between numerator and overlap coordinates.
+Clearing denominators gives the inverse comparison on homology.
+The proof checks changes of basis, coefficient reduction and
+enlargement of support on representatives. It also proves exactness
+at all three interior terms of \eqref{eq:row} on the localized modules.
+
+\head{Curves and lines}
+The proof of \texttt{CurveDescent.formal\_curve} uses a finitely
+generated $D$-module of rank at most two embedded additively into
+the multiplicative group of the Laurent field. For the lemma in
+Section~\ref{ss:9}, take the $D$-span of the principal units with
+their continuous powers. Integral linear independence is exactly
+multiplicative independence. The formal result dispenses with the
+choice of a generator outside $K^p$. The proof bounds saturation
+by integer-valued homomorphisms obtained from norms and degrees.
+It evaluates logarithmic derivatives on separating derivations
+and uses finite extension degrees to control their ranks. Thus it
+proves the estimate without constructing a projective model.
+For a height-one prime the formal argument can work directly in
+a finite extension of a Laurent field.
+
+The localization argument uses corrected degree-one words on the
+full complex. Their differentials are divisible by the required
+power of $f$, and multiplication on the diagonal gives the vectors
+in $W_\ell$. Wedges of these words supply the divided boundaries
+at a line. The comparison uses integral coefficients even when
+the least valuation on that line is positive. In particular, the
+proof of \eqref{eq:image} takes the image of the tensor of the
+inclusion of $B$. It does not presume this map stays injective
+modulo $p^a$. The formalization proves the stalk decomposition,
+the connecting images and the surjectivity in Lemma~\ref{lem:lift}
+on the two localized charts. This route proves the same conclusions
+as the local calculation in Section~\ref{sec:local}.
+
+\head{From the lattice to the tensor}
+The statement \texttt{PlaneDiagonal.supported\_tensor} starts with
+an arbitrary finitely generated dense subgroup of the plane.
+It provides the coordinate change, the series-ring isomorphism on
+the two axes and the left action on the ordinary algebraic tensor.
+The support map has kernel given by the lines and saturated image.
+In particular Theorem~\ref{th:formula} has no additional geometric
+hypothesis. The library also proves the rank obstruction and the
+mixed elementary divisors. The isomorphism in
+\texttt{PowerPlane.integral\_grid} specifies $T_{jk}$ on every
+negative monomial, with the two indices shifted by one in Lean.
+
+For open subgroups the formal proof constructs coset coordinates
+on the completed rings and proves the tensor decomposition. For
+Proposition~\ref{prop:cyclic} it proves the one-variable calculation
+for every finitely generated dense subgroup, together with the
+finite case and the separate retraction for a cyclic generator.
 
 For Theorem~\ref{th:two}, the formal proof constructs the ambient
 group and verifies the transfer and index bounds.
@@ -129,8 +183,11 @@ one-generator exclusion do not use the plane classification.
 
 \head{Finite checks}
 The companion calculations test every nonzero coefficient array on
-a $2\times2$ grid for $m=2,3,4,5,8,9$, giving $12\,727$ tests of
-a maximal position. For the lattice in Section~\ref{ss:18} they
+a $2\times2$ grid for $m=2,3,4,5,8,9$. With the marked maximal
+position fixed, the number of other freely chosen coefficients is
+$0,2,2$ or $3$. An array with two maximal positions is tested
+twice. The number of tests for each modulus is
+$(m-1)(1+2m^2+m^3)$, giving $12\,727$ in total. For the lattice in Section~\ref{ss:18} they
 check the $4\,080$ choices with $p\in\{2,3,5\}$, $2\le r\le5$
 and $0\le a'_i\le3$. For the finite action, the inputs $(p,b)$ are
 \[
@@ -143,3 +200,12 @@ geometric sums and the operators $A_0^k C_i$ give the predicted
 multiples $p^2N$ at the selected positions and zero elsewhere.
 These are $19\,008$ comparisons over the eight inputs, each with
 six input indices, six choices of $i$ and $d$ basis positions.
+
+The Lean proofs give all three counts and the underlying identities.
+In the last test the monomial $T^k$ is represented by the difference
+of the two unit vectors at $k$ and $k+q/p$ modulo $q$. The columns
+for $0\le k<d$ are independent, and the cyclotomic relation reduces
+the other columns to them. This identifies the output uniquely after
+the commutator, both geometric sums and the final translations.
+The Python programs run separately. No Lean proof relies on their
+output, and no formal claim is made about the Python implementation.

@@ -1,5 +1,5 @@
 Torsion in algebraic tensor products of completed group rings
-Version 1.2.0
+Version 1.3.0
 
 Copyright 2026–2027 Chen Yanxi for the new material.
 
@@ -13,9 +13,9 @@ The paper checks build on the author's earlier software in
 planar-cosine-sums. Version 1.1.0 adapts the checking and packaging
 tools from the author's record-lattice-triangles v1.1.0. The margin
 checker follows A279609-RH. Source locations are in docs/contributions.md.
-This edition extends the prime-power construction, the general tensor
-argument, the results on lines, cosets and transfer, and the proof of
-the exact two-generator minimum.
+This edition adds the full comparison with homology supported at the
+origin, the classification by lines, the results in dimensions one
+and two, explicit generators and formal proofs for the finite tests.
 Mathlib is a separately licensed external dependency and is not bundled.
 
 This project adapts source code from Left to Solve.

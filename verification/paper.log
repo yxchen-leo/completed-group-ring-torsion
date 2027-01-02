@@ -1,33 +1,42 @@
-PASS tectonic GroupRingTorsion.pdf (213039 bytes)
+PASS tectonic GroupRingTorsion.pdf (227149 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic GroupRingTorsion.pdf (213039 bytes)
+PASS tectonic GroupRingTorsion.pdf (227149 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP GroupRingTorsion-arXiv.zip 95 files SHA256 08a8ac422046bebd6642448aed94057ba6c6e264ef05b69e8ee584db5fc3ca3f
-The TeX-only archive also rebuilt to a byte-identical PDF with the recorded environment.
+ZIP GroupRingTorsion-arXiv.zip 373 files SHA256 aa48c3fbfad0ddff0207fa090e59ffb567d0b7cf5f9b912c58a16aa0cd634236
+
+Independent rebuilds from TeX-only and ancillary archives
+PASS tectonic GroupRingTorsion.pdf (227149 bytes)
+No missing characters, overfull boxes or unresolved references in final log.
+PDF a5e7c2fec78ffd796c8754f21eca869e9fd10dd5e587ba87ef5334e985f97a8c rebuild a5e7c2fec78ffd796c8754f21eca869e9fd10dd5e587ba87ef5334e985f97a8c
+PASS tectonic GroupRingTorsion.pdf (227149 bytes)
+No missing characters, overfull boxes or unresolved references in final log.
+Ancillary PDF a5e7c2fec78ffd796c8754f21eca869e9fd10dd5e587ba87ef5334e985f97a8c
 
 Layout check using Poppler
-US Letter, 22 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+US Letter, 24 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
 01  28.75  28.40  48.15  25.40
 02  28.58  28.40  27.69  42.16
 03  28.75  28.40  27.69  42.69
 04  28.58  28.40  27.69  35.28
 05  28.58  28.40  27.69  41.45
 06  28.75  28.40  27.69  36.51
-07  28.58  28.40  27.69  33.16
-08  28.58  28.40  27.69  39.33
-09  28.58  28.40  27.69  52.39
-10  28.58  28.40  27.69  35.81
-11  28.58  28.40  27.69  32.10
-12  28.75  28.40  27.69  39.16
-13  28.58  28.40  27.69  38.81
-14  28.58  28.40  27.69  40.22
-15  28.58  28.58  27.69  54.33
-16  28.58  28.40  27.69  35.28
-17  28.75  28.40  27.69  39.69
-18  28.58  28.75  27.69  32.81
-19  28.58  28.40  27.69  42.69
-20  28.58  28.40  27.69  56.44
-21  28.58  28.40  27.69  34.92
-22  28.75  28.40  27.69  51.86
+07  28.58  28.40  27.69  40.57
+08  28.58  28.40  27.69  41.63
+09  28.75  28.40  27.69  32.10
+10  28.58  28.40  27.69  36.69
+11  28.58  28.40  27.69  36.87
+12  28.75  28.40  27.69  35.28
+13  28.75  28.40  27.69  34.92
+14  28.58  28.40  27.69  37.57
+15  28.75  28.40  27.69  36.34
+16  28.58  28.40  27.69  37.75
+17  28.58  28.40  27.69  41.27
+18  28.75  28.40  27.69  39.69
+19  28.58  28.75  27.69  32.81
+20  28.58  28.40  27.69  42.69
+21  28.58  28.40  27.69  51.86
+22  28.58  28.40  27.69  34.92
+23  28.58  28.40  27.69  35.81
+24  28.75  28.40  27.69  76.20
 All page margins passed, including the running heads and page numbers.

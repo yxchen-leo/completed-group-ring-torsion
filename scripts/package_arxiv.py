@@ -30,15 +30,16 @@ Run from this directory in a shell with Lean available through elan.
     cd lean
     lake exe cache get
     cd ..
-    python scripts/check_lean.py
+    python scripts/check_lean.py --jobs 2
     python scripts/check_computations.py
 
-The first check rebuilds the Lean files, reports axioms, compares the
-statements and replays the exported proof dependencies. The second checks
-the finite calculations described in computations/README.md.
+The Lean check verifies that the source and audit names agree,
+rebuilds the sources, reports axioms, compares the statements and replays
+the exported proof dependencies. The last check runs the finite tests in
+computations/README.md.
 
 Further documentation and a theorem index are available at
-https://github.com/yxchen-leo/completed-group-ring-torsion/tree/v1.2.0
+https://github.com/yxchen-leo/completed-group-ring-torsion/tree/v1.3.0
 """
 
 
@@ -63,7 +64,7 @@ def gather() -> dict[str, bytes]:
              "lean/lakefile.toml", "lean/lake-manifest.json", "lean/comparator.json",
              "lean/audit.json", "scripts/CheckTypes.lean", "scripts/check_axioms.py",
              "scripts/check_comparator.py", "scripts/check_lean.py",
-             "scripts/check_computations.py"]
+             "scripts/check_computations.py", "scripts/index_theorems.py"]
     files += ["computations/check.py", "computations/expected.txt", "computations/finite_action.py",
               "verification/provenance.json"]
     files.extend(p.relative_to(ROOT).as_posix() for p in (ROOT / "lean").glob("*.lean"))
@@ -73,7 +74,7 @@ def gather() -> dict[str, bytes]:
             raise SystemExit(f"Invalid package source {name}")
         parts["anc/" + name] = file.read_bytes()
     count = len(json.loads(parts["anc/lean/comparator.json"])["theorem_names"])
-    if count != len(re.findall(rb"(?m)^\s*sorry\s*$", parts["anc/lean/Challenge.lean"])):
+    if count != len(re.findall(rb"(?m):= by sorry$", parts["anc/lean/Challenge.lean"])):
         raise SystemExit("The comparison count disagrees with the question file")
     parts["anc/README.md"] = ANC.format(count=count).encode("utf-8")
     return parts
@@ -84,7 +85,7 @@ def package(out: Path, test: bool, engine: str, cached: bool) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(out, "w", compression=ZIP_STORED) as archive:
         for name in sorted(parts):
-            info = ZipInfo(name, (2027, 1, 1, 0, 0, 0))
+            info = ZipInfo(name, (2027, 1, 2, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, parts[name])
